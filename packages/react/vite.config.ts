@@ -9,11 +9,12 @@ export default defineConfig({
     },
     rolldownOptions: {
       // Keep the client entry intact when re-exporting it from the server-safe root.
-      external: ["./client.js", /^react(-dom)?(\/|$)/],
+      external: ["@radix-ui/react-dropdown-menu", "./client.js", /^react(-dom)?(\/|$)/],
       // The built entry directive is verified by scripts/verify-build.mjs.
       checks: { moduleLevelDirective: false },
       output: {
         entryFileNames: "[name].js",
+        chunkFileNames: "shared-[name].js",
       },
     },
   },

@@ -16,7 +16,8 @@ export function inspectArchive(pack, archive) {
   })
   assert.equal(manifest.types, manifest.exports["."].types)
   assert.doesNotMatch(JSON.stringify(manifest), /@compass\/|workspace:/)
-  for (const field of ["dependencies", "optionalDependencies", "bundledDependencies"]) {
+  assert.deepEqual(manifest.dependencies, { "@radix-ui/react-dropdown-menu": "2.3.3" })
+  for (const field of ["optionalDependencies", "bundledDependencies"]) {
     assert.equal(manifest[field], undefined, "Review runtime dependencies before packing")
   }
   const files = pack.files.map((file) => file.path)
@@ -28,7 +29,7 @@ export function inspectArchive(pack, archive) {
   const licenses = ["instrument-sans", "newsreader", "ibm-plex-mono"].map(
     (name) => "dist/files/" + name + "-LICENSE.txt",
   )
-  const js = ["dist/index.js", "dist/theme.js", "dist/client.js"]
+  const js = ["dist/index.js", "dist/theme.js", "dist/client.js", "dist/shared-IconButton.js"]
   const declarations = [
     "index",
     "theme/Compass",
@@ -41,6 +42,10 @@ export function inspectArchive(pack, archive) {
     "components/actions/Link/Link",
     "components/actions/ToggleButton/index",
     "components/actions/ToggleButton/ToggleButton",
+    "components/actions/ButtonGroup/index",
+    "components/actions/ButtonGroup/ButtonGroup",
+    "components/actions/SplitButton/index",
+    "components/actions/SplitButton/SplitButton",
   ].map((path) => "dist/" + path + ".d.ts")
   assert.deepEqual(
     files.sort(),
