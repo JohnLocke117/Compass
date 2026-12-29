@@ -24,6 +24,10 @@ assert.match(markup, /^<button [^>]*type="button"/)
 const classes = markup.match(/class="([^"]+)"/)?.[1].split(" ")
 assert(classes?.length, "Button must include its CSS Module classes")
 const styles = await readFile(new URL("styles.css", dist), "utf8")
+const defined = new Set([...styles.matchAll(/(--compass-[\w-]+)\s*:/g)].map((match) => match[1]))
+for (const [, token] of styles.matchAll(/var\(\s*(--compass-[\w-]+)/g)) {
+  assert(defined.has(token), "Undefined Compass token: " + token)
+}
 for (const name of classes) assert(styles.includes("." + name), "Missing Button CSS: " + name)
 assert(!files.some((file) => /\.(stories|test)\./.test(file)), "Tests or stories leaked into dist")
 

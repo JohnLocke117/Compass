@@ -7,12 +7,13 @@ import {
   useState,
   type ComponentPropsWithRef,
 } from "react"
+import { DismissableLayer } from "@radix-ui/react-dismissable-layer"
 import { createPortal } from "react-dom"
-import { useFloating, autoUpdate, flip, shift, size } from "@floating-ui/react-dom"
+import { useFloating, autoUpdate, flip, offset, shift, size } from "@floating-ui/react-dom"
 import { CompassScope } from "../../../theme/Compass"
 import { FieldFrame, useField, type FieldOptions } from "../../inputs/Field"
 import { IconButton } from "../../actions/IconButton"
-import { Chevron, OptionMark, type SelectionOption } from "../Options"
+import { Chevron, OptionMark, optionOffset, type SelectionOption } from "../Options"
 import list from "../Options.module.css"
 import styles from "./Combobox.module.css"
 
@@ -20,7 +21,15 @@ export interface ComboboxProps
   extends
     Omit<
       ComponentPropsWithRef<"input">,
-      "type" | "size" | "children" | "value" | "defaultValue" | "role" | "list" | "readOnly"
+      | "type"
+      | "size"
+      | "children"
+      | "dangerouslySetInnerHTML"
+      | "value"
+      | "defaultValue"
+      | "role"
+      | "list"
+      | "readOnly"
     >,
     FieldOptions {
   options: readonly SelectionOption[]
@@ -63,6 +72,8 @@ export function Combobox({
           option.label.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
         )
   const enabled = shown.filter((option) => !option.disabled)
+  // Disabling an editing field discards transient input, even if blur never fires.
+  if (props.disabled && expanded) close()
   const open = expanded && !props.disabled
   const active = open ? enabled.find((option) => option.value === highlight) : undefined
   const activeId = active ? listId + "-" + shown.indexOf(active) : undefined
@@ -71,6 +82,7 @@ export function Combobox({
     placement: "bottom-start",
     whileElementsMounted: autoUpdate,
     middleware: [
+      offset(optionOffset),
       flip(),
       shift(),
       size({
@@ -219,17 +231,14 @@ export function Combobox({
         portal &&
         createPortal(
           <CompassScope>
-            <div
+            {/* Register above a parent modal. The input still owns Escape and focus. */}
+            <DismissableLayer
               ref={refs.setFloating}
               style={floatingStyles}
               className={[list.list, styles.panel].join(" ")}
               data-size={frame.size}
             >
-              <div
-                role="listbox"
-                id={listId}
-                aria-label={typeof props.label === "string" ? props.label : "Options"}
-              >
+              <div role="listbox" id={listId} aria-labelledby={control.id + "-label"}>
                 {shown.map((option, index) => (
                   <div
                     role="option"
@@ -257,7 +266,7 @@ export function Combobox({
                   {emptyMessage}
                 </div>
               )}
-            </div>
+            </DismissableLayer>
           </CompassScope>,
           portal,
         )}

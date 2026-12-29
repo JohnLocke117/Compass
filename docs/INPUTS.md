@@ -18,7 +18,7 @@ import "compass-ui/styles.css"
 
 Use defaultValue for uncontrolled fields. For controlled fields update value from the native onChange event. NumberInput leaves parsing to the browser. Read valueAsNumber or preserve the string while editing. Its optional stepper uses native min, max and step and emits an input event when the number changes. Use direct entry for step="any".
 
-SearchInput displays the optional shortcut hint only when empty. The application owns shortcut registration. Clear returns focus to the search field. PasswordInput starts masked and labels its visibility button for the next action. TextArea starts at three rows, resizes vertically and shows a counter when maxLength is provided.
+SearchInput displays the optional shortcut hint only when empty. The application owns shortcut registration. Clear returns focus to the search field. PasswordInput starts masked and labels its visibility button for the next action. TextArea starts at three rows, resizes vertically and shows a counter when maxLength is provided. The counter follows feedback in the accessible description.
 
 ## Labels and validation
 

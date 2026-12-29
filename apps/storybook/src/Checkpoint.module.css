@@ -40,3 +40,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.review {
+  background: var(--compass-color-bg-surface);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--compass-space-8);
+  gap: var(--compass-space-12);
+}

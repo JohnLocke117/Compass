@@ -12,6 +12,7 @@ export default defineConfig({
       external: [
         "@radix-ui/react-tabs",
         "@radix-ui/react-dialog",
+        "@radix-ui/react-dismissable-layer",
         "@radix-ui/react-popover",
         "@radix-ui/react-tooltip",
         "@floating-ui/react-dom",

@@ -24,7 +24,7 @@ type Selection = {
 type Layout = "compact" | "separated" | "joined"
 export type ButtonGroupProps = Omit<
   ComponentPropsWithRef<"div">,
-  "children" | "defaultValue" | "role"
+  "children" | "dangerouslySetInnerHTML" | "defaultValue" | "role"
 > &
   ({ "aria-label": string } | { "aria-labelledby": string }) &
   (

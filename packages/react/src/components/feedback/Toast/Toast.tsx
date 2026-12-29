@@ -3,7 +3,7 @@ import { NotificationQueue, useNotification } from "../NotificationQueue"
 import * as T from "@radix-ui/react-toast"
 import { createPortal } from "react-dom"
 import { useState, useEffect, type ComponentPropsWithRef, type ReactNode } from "react"
-import { CompassScope } from "../../../theme/Compass"
+import { CompassScope, useCompass } from "../../../theme/Compass"
 import { Dismiss } from "../../Dismiss"
 import { Mark, type FeedbackTone } from "../Notice"
 import shared from "../Notice.module.css"
@@ -58,6 +58,7 @@ export function Toast({
   ...props
 }: ToastProps) {
   const [local, setLocal] = useState(defaultOpen)
+  const { mode, resolvedMode } = useCompass()
   const visible = useNotification(open ?? local)
   if (!visible) return null
   return (
@@ -68,6 +69,8 @@ export function Toast({
         onOpenChange?.(next)
       }}
       {...props}
+      data-compass-mode={resolvedMode}
+      data-compass-preference={mode}
       type={priority}
       className={[shared.notice, shared[tone], s.root, className].filter(Boolean).join(" ")}
     >

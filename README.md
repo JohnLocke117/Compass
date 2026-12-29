@@ -123,4 +123,5 @@ To keep the original width and accessible name, the spinner replaces an icon or 
 
 See the [Actions](docs/ACTIONS.md), [Inputs](docs/INPUTS.md), [Selection](docs/SELECTION.md), [Feedback](docs/FEEDBACK.md), [Surfaces](docs/SURFACES.md), [Navigation](docs/NAVIGATION.md) and [Data Display](docs/DATA-DISPLAY.md)
 guides. Open Patterns in Storybook to review registration, report settings, search, export activity, access settings, queues and collections.
+See the [Checkpoint D review and migration notes](docs/CHECKPOINT-D.md) for the seven-family Document Access flow.
 See the [architecture](docs/ARCHITECTURE.md) and [roadmap](docs/ROADMAP.md) for the next phases.

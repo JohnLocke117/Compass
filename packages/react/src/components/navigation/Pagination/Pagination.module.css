@@ -77,3 +77,8 @@
   color: var(--compass-color-text-primary);
   overflow-wrap: anywhere;
 }
+@media (forced-colors: active) {
+  .item[aria-current] {
+    border: var(--compass-border-width-strong) solid LinkText;
+  }
+}

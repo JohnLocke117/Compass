@@ -65,3 +65,13 @@
     inset-inline-start: 66.666%;
   }
 }
+@media (forced-colors: active) {
+  .segment {
+    forced-color-adjust: none;
+    color: Highlight;
+  }
+  .segment::after,
+  .indeterminate .segment::before {
+    background: GrayText;
+  }
+}

@@ -4,7 +4,7 @@ import { FieldFrame, useField, type FieldOptions } from "../Field"
 import { IconButton } from "../../actions/IconButton"
 export interface PasswordInputProps
   extends
-    Omit<ComponentPropsWithRef<"input">, "size" | "type" | "children">,
+    Omit<ComponentPropsWithRef<"input">, "size" | "type" | "children" | "dangerouslySetInnerHTML">,
     Omit<FieldOptions, "size"> {
   size?: "sm" | "md"
 }

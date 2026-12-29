@@ -60,3 +60,25 @@ const inert: TableHeaderCellProps = { sort: "ascending", children: "Price" }
 // @ts-expect-error A missing value cannot contain a number.
 const missing: TableCellProps = { kind: "missing", children: 0 }
 void [rail, inert, missing]
+
+import type {
+  ButtonProps,
+  CheckboxProps,
+  DialogContentProps,
+  TextAreaProps,
+  SplitButtonProps,
+} from "compass-ui"
+// Component-owned markup and void controls must not accept a second content source.
+type NoRawMarkup<T> = "dangerouslySetInnerHTML" extends keyof T ? never : true
+const safeContent: NoRawMarkup<ButtonProps> &
+  NoRawMarkup<LinkProps> &
+  NoRawMarkup<SplitButtonProps> &
+  NoRawMarkup<TextAreaProps> &
+  NoRawMarkup<TextFieldProps> &
+  NoRawMarkup<CheckboxProps> &
+  NoRawMarkup<ComboboxProps> &
+  NoRawMarkup<SelectProps> &
+  NoRawMarkup<DialogContentProps> &
+  NoRawMarkup<NavigationItemProps> &
+  NoRawMarkup<TableCellProps> = true
+void safeContent

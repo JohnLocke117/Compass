@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import {
+  Combobox,
   Dialog,
   NavigationGroup,
   Tabs,
@@ -51,7 +52,16 @@ export function Controls() {
               <Dialog.Trigger>
                 <Button>Open dialog</Button>
               </Dialog.Trigger>
-              <Dialog.Content heading="Settings">Preferences</Dialog.Content>
+              <Dialog.Content heading="Settings">
+                <Combobox
+                  label="Region preference"
+                  options={[
+                    { label: "East", value: "east" },
+                    { label: "West", value: "west" },
+                  ]}
+                  defaultValue="east"
+                />
+              </Dialog.Content>
             </Dialog.Root>
             <Drawer.Root>
               <Drawer.Trigger>

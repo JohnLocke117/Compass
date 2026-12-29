@@ -1,7 +1,10 @@
 import type { ComponentPropsWithRef } from "react"
 import styles from "./FieldMessage.module.css"
 export type FieldFeedback = "helper" | "error" | "warning" | "success" | "checking" | "counter"
-export interface FieldMessageProps extends ComponentPropsWithRef<"span"> {
+export interface FieldMessageProps extends Omit<
+  ComponentPropsWithRef<"span">,
+  "dangerouslySetInnerHTML"
+> {
   feedback?: FieldFeedback
 }
 const paths = {

@@ -2,7 +2,7 @@ import type { ComponentPropsWithRef, ReactNode } from "react"
 import styles from "./Link.module.css"
 
 export type LinkTreatment = "inline" | "prominent" | "back" | "next" | "external"
-export type LinkProps = ComponentPropsWithRef<"a"> & {
+export type LinkProps = Omit<ComponentPropsWithRef<"a">, "dangerouslySetInnerHTML"> & {
   href: string
   children: ReactNode
 } & (

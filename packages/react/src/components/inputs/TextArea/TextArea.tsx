@@ -4,7 +4,10 @@ import { useEffect, useRef, useImperativeHandle, useState, type ComponentPropsWi
 import { FieldFrame, useField, type FieldOptions } from "../Field"
 export interface TextAreaProps
   extends
-    Omit<ComponentPropsWithRef<"textarea">, "children" | "value" | "defaultValue">,
+    Omit<
+      ComponentPropsWithRef<"textarea">,
+      "children" | "dangerouslySetInnerHTML" | "value" | "defaultValue"
+    >,
     Omit<FieldOptions, "size"> {
   value?: string
   defaultValue?: string
@@ -35,6 +38,11 @@ export function TextArea({
     <FieldFrame {...frame} counter={max == null ? null : (value?.length ?? length) + " / " + max}>
       <textarea
         {...control}
+        aria-describedby={
+          [control["aria-describedby"], max != null && control.id + "-counter"]
+            .filter(Boolean)
+            .join(" ") || undefined
+        }
         value={value}
         defaultValue={defaultValue}
         rows={rows}
