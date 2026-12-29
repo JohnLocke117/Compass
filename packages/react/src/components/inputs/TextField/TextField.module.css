@@ -1,0 +1,6 @@
+input.code.code {
+  font:
+    var(--compass-type-mono-code-font-size)/var(--compass-type-mono-code-line-height)
+      var(--compass-type-mono-code-font-family),
+    monospace;
+}

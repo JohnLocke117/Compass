@@ -1,0 +1,123 @@
+.target {
+  --_side: var(--compass-size-control-md);
+  --_diameter: var(--compass-size-icon-md);
+  --_travel: var(--compass-space-16);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  flex: none;
+  width: var(--_side);
+  height: var(--_side);
+}
+.target[data-size="sm"] {
+  --_side: var(--compass-size-control-sm);
+  --_diameter: var(--compass-size-icon-sm);
+  --_travel: var(--compass-space-12);
+}
+.target[data-size="lg"] {
+  --_side: var(--compass-size-control-lg);
+  --_diameter: var(--compass-size-icon-lg);
+  --_travel: var(--compass-space-20);
+}
+.target[data-kind="switch"] {
+  width: calc(var(--_side) + var(--_travel));
+}
+.target .input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+.mark {
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: var(--_diameter);
+  block-size: var(--_diameter);
+  background: var(--compass-color-bg-surface);
+  color: var(--compass-color-text-inverse);
+  border-radius: var(--compass-radius-sm);
+  box-shadow: inset 0 0 0 var(--compass-border-width-default) var(--compass-color-border-control);
+}
+.input:enabled:hover + .mark {
+  box-shadow: inset 0 0 0 var(--compass-border-width-strong) var(--compass-color-border-strong);
+}
+.input:is(:checked, :indeterminate) + .mark {
+  background: var(--compass-color-text-primary);
+  box-shadow: none;
+}
+.input:enabled:active + .mark {
+  background: var(--compass-color-action-primary-bg-pressed);
+}
+.mark svg {
+  width: 100%;
+}
+.input:not(:checked, :indeterminate) + .mark svg,
+.input:indeterminate + .mark path:first-child,
+.input:not(:indeterminate) + .mark path:last-child {
+  display: none;
+}
+.target:not([data-kind="checkbox"]) .mark {
+  border-radius: var(--compass-radius-full);
+}
+.input[type="radio"]:checked + .mark {
+  background: var(--compass-color-bg-surface);
+  color: var(--compass-color-text-primary);
+  box-shadow: inset 0 0 0 var(--compass-border-width-strong) currentColor;
+}
+.input[type="radio"]:checked + .mark::before {
+  content: "";
+  width: 50%;
+  height: 50%;
+  border-radius: inherit;
+  background: currentColor;
+}
+.input[role="switch"] + .mark {
+  width: calc(var(--_diameter) + var(--_travel));
+}
+.input[role="switch"] + .mark::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--compass-space-2) + var(--compass-border-width-default));
+  width: calc(var(--_diameter) - var(--compass-space-4) - var(--compass-space-2));
+  aspect-ratio: 1;
+  border-radius: inherit;
+  background: var(--compass-color-border-strong);
+}
+.input[role="switch"]:checked + .mark::before {
+  margin-inline-start: var(--_travel);
+  background: currentColor;
+}
+.input:disabled {
+  cursor: not-allowed;
+}
+.input:disabled + .mark {
+  color: var(--compass-color-action-disabled-fg);
+  background: var(--compass-color-action-disabled-bg);
+  box-shadow: inset 0 0 0 var(--compass-border-width-default) var(--compass-color-text-disabled);
+}
+.input[aria-invalid="true"] + .mark {
+  box-shadow: inset 0 0 0 var(--compass-border-width-strong)
+    var(--compass-color-status-error-border);
+}
+.input:focus-visible + .mark {
+  outline: var(--compass-border-width-strong) solid var(--compass-color-border-focus);
+  outline-offset: var(--compass-space-2);
+}
+@media (forced-colors: active) {
+  .mark {
+    display: none;
+  }
+  .target .input {
+    opacity: 1;
+    position: static;
+    width: var(--_diameter);
+    height: var(--_diameter);
+  }
+}

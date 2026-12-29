@@ -5,7 +5,10 @@ export type ButtonAppearance = "primary" | "secondary" | "soft" | "quiet"
 export type ButtonIntent = "default" | "accent" | "destructive"
 export type ButtonSize = "sm" | "md" | "lg"
 
-export interface ButtonProps extends ComponentPropsWithRef<"button"> {
+export interface ButtonProps extends Omit<
+  ComponentPropsWithRef<"button">,
+  "dangerouslySetInnerHTML"
+> {
   appearance?: ButtonAppearance
   intent?: ButtonIntent
   size?: ButtonSize
@@ -66,7 +69,9 @@ export function Button({
           {loading ? <Spinner /> : leadingIcon}
         </span>
       )}
-      <span className={overlay ? styles.concealed : undefined}>{children}</span>
+      {children != null && (
+        <span className={overlay ? styles.concealed : undefined}>{children}</span>
+      )}
       {trailingIcon && (
         <span className={styles.icon} aria-hidden="true">
           {loading && !leadingIcon ? <Spinner /> : trailingIcon}

@@ -1,0 +1,33 @@
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--compass-space-8);
+  color: var(--compass-color-text-secondary);
+  overflow-wrap: anywhere;
+  font:
+    var(--compass-type-caption-font-size)/var(--compass-type-caption-line-height)
+      var(--compass-type-caption-font-family),
+    sans-serif;
+}
+.message svg {
+  flex: none;
+  width: var(--compass-size-icon-sm);
+}
+.message[data-feedback="counter"] {
+  font:
+    var(--compass-type-mono-meta-font-size)/var(--compass-type-mono-meta-line-height)
+      var(--compass-type-mono-meta-font-family),
+    monospace;
+}
+.message[data-feedback="error"] {
+  color: var(--compass-color-status-error-text);
+}
+.message[data-feedback="warning"] {
+  color: var(--compass-color-status-warning-text);
+}
+.message[data-feedback="success"] {
+  color: var(--compass-color-status-success-text);
+}
+.message[data-feedback="checking"] {
+  color: var(--compass-color-text-primary);
+}

@@ -20,7 +20,8 @@ Linux machines that need system libraries.
 
 Run `npm run test:consumers` with Chromium installed and ports 6121 and 6122 free. CI
 runs `node tests/consumers/check.mjs` after the library build. Both paths pack the React
-workspace once, inspect the archive, and install it offline by absolute file path. Each host
+workspace once, inspect the archive, and install it by absolute file path. npm prefers cached
+runtime dependencies and can fetch missing transitive packages. Each host
 uses a separate temporary directory outside the workspace. The fixture lockfiles pin only
 host dependencies and the Tailwind compiler. Their initial `npm ci` can require network access.
 Regenerate a fixture lock with `npm install --prefix tests/consumers/vite --package-lock-only`
@@ -73,3 +74,15 @@ images in the HTML report or the CI failure artifact before accepting a change. 
 baselines. For an approved revision, target the individual test with `-g` and
 `--update-snapshots=changed`. Review the resulting files and rerun without update flags.
 CI retains reports, baselines, traces and failure images for seven days on failure.
+
+Checkpoint D captures the open Combobox over the document editor in each mode. The browser suite also checks component and pattern previews at 320 px for page overflow, duplicate IDs, missing description, label and control references, and nested interactive descendants. Chromium exercises forced colors. The packed consumers test keyboard dismissal and pointer selection inside Dialog.
+Checkpoint C captures Queue Directory and Collection Browser in both modes at 960 px. Review the selected row, sort direction, current page, route rule and tab underline.
+Checkpoint B captures Export Activity and Access Settings at 960 px and the open Select inside a Dialog in each mode.
+Checkpoint A captures Report Settings and Search and Filter in both modes at 960 px wide.
+The visual tests retain the actual captures in the Playwright output for platform review.
+Compare these with the rendered stories before approving new macOS or Linux images.
+The Checkpoint D Linux captures use a 0.016 color threshold with zero mismatched pixels allowed. Repeated Ubuntu runs differed by up to four channel levels at two pixels where the clear icon strokes cross.
+The remaining checkpoint captures and Linux Light IconButton comparison use a 0.01 color threshold
+with zero mismatched pixels allowed. Ubuntu runners produced a two-level color variation
+at a single rounded corner in the Light IconButton image. Other baselines retain the
+default exact color comparison.

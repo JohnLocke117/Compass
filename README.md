@@ -1,7 +1,7 @@
 # Compass
 
-Compass is a shared UI kit for React applications. Phase 4.8 validates the packed library in standalone Vite and Next.js apps.
-All workspaces are private. The local `compass-ui` entry exports Button and the theme API.
+Compass is a shared UI kit for React applications. The packed library is verified in standalone Vite and Next.js apps.
+All workspaces are private. The local `compass-ui` entry exports Actions, Inputs, Selection, Feedback, Surfaces, Navigation, Data Display and the theme API.
 
 ## Local development
 
@@ -119,12 +119,9 @@ Keep interactive children out of the button. Loading sets `aria-busy` and disabl
 button, taking it out of the tab order. Focus does not automatically return when loading ends.
 To keep the original width and accessible name, the spinner replaces an icon or covers the label.
 
-## Phase 5.1 handoff
+## Component guides
 
-Review the remaining Actions in the Compass Design Kit against Button. Build and verify
-each component independently in Storybook and the isolated consumers. Xenon and Project
-Halo will receive complete UI rewrites after the Compass maturity review. Their current
-interfaces impose no compatibility requirements.
-
-Start with the [Phase 5 handoff](docs/PHASE-5-HANDOFF.md), [architecture](docs/ARCHITECTURE.md)
-and [roadmap](docs/ROADMAP.md).
+See the [Actions](docs/ACTIONS.md), [Inputs](docs/INPUTS.md), [Selection](docs/SELECTION.md), [Feedback](docs/FEEDBACK.md), [Surfaces](docs/SURFACES.md), [Navigation](docs/NAVIGATION.md) and [Data Display](docs/DATA-DISPLAY.md)
+guides. Open Patterns in Storybook to review registration, report settings, search, export activity, access settings, queues and collections.
+See the [Checkpoint D review and migration notes](docs/CHECKPOINT-D.md) for the seven-family Document Access flow.
+See the [architecture](docs/ARCHITECTURE.md) and [roadmap](docs/ROADMAP.md) for the next phases.

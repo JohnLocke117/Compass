@@ -1,0 +1,51 @@
+.link {
+  color: var(--compass-color-text-primary);
+  font:
+    var(--compass-type-link-default-font-weight)
+      var(--compass-type-link-default-font-size)/var(--compass-type-link-default-line-height)
+      var(--compass-type-link-default-font-family),
+    sans-serif;
+  text-decoration: var(--compass-type-link-default-text-decoration);
+  overflow-wrap: anywhere;
+}
+.sm {
+  font-size: var(--compass-type-link-compact-font-size);
+  line-height: var(--compass-type-link-compact-line-height);
+}
+.lg {
+  font-size: var(--compass-type-link-large-font-size);
+  line-height: var(--compass-type-link-large-line-height);
+}
+.prominent,
+.external,
+.link:hover {
+  color: var(--compass-color-accent-text-default);
+}
+.prominent:hover,
+.external:hover {
+  color: var(--compass-color-accent-text-hover);
+}
+.link:active {
+  color: var(--compass-color-accent-text-pressed);
+}
+.link:focus-visible {
+  outline: var(--compass-border-width-strong) solid var(--compass-color-border-focus);
+  outline-offset: var(--compass-space-2);
+  border-radius: var(--compass-radius-md);
+}
+.next,
+.back {
+  text-decoration: none;
+}
+.link svg {
+  width: var(--compass-size-icon-md);
+  vertical-align: middle;
+  margin-inline-start: var(--compass-space-8);
+}
+.back svg {
+  margin-inline: 0 var(--compass-space-8);
+}
+.back:dir(ltr) svg,
+.next:dir(rtl) svg {
+  transform: scaleX(-1);
+}

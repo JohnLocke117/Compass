@@ -1,0 +1,63 @@
+.root {
+  display: flex;
+  position: relative;
+  box-sizing: border-box;
+  align-items: center;
+  gap: var(--compass-space-8);
+  padding: 0 var(--compass-space-12);
+  min-height: var(--compass-size-row-md);
+  width: 100%;
+  border: 0;
+  border-radius: var(--compass-radius-md);
+  background: transparent;
+  color: var(--compass-color-text-secondary);
+  text-align: start;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  font:
+    var(--compass-type-label-default-font-weight)
+      var(--compass-type-label-default-font-size)/var(--compass-type-label-default-line-height)
+      var(--compass-type-label-default-font-family),
+    sans-serif;
+  letter-spacing: var(--compass-type-label-default-letter-spacing);
+}
+.root:hover,
+.root[aria-expanded="true"] {
+  color: var(--compass-color-text-primary);
+}
+.root:hover,
+.root:focus-visible {
+  background: var(--compass-color-bg-canvas);
+}
+.root:active {
+  background: var(--compass-color-action-quiet-bg-pressed);
+}
+.root:focus-visible {
+  outline: var(--compass-border-width-strong) solid var(--compass-color-border-focus);
+  outline-offset: var(--compass-border-width-strong);
+}
+.root:is(:disabled, [aria-disabled="true"]) {
+  background: none;
+  color: var(--compass-color-text-disabled);
+  cursor: default;
+}
+.icon,
+.icon svg {
+  display: block;
+  flex: none;
+  width: var(--_icon, var(--compass-size-icon-md));
+  height: var(--_icon, var(--compass-size-icon-md));
+}
+.arrow {
+  margin-inline-start: auto;
+  flex: none;
+  width: var(--compass-size-icon-md);
+  height: var(--compass-size-icon-md);
+}
+.root[aria-expanded="true"] .arrow {
+  transform: rotate(180deg);
+}
+.panel {
+  padding-inline-start: var(--compass-space-16);
+}

@@ -1,0 +1,43 @@
+.viewport {
+  position: fixed;
+  z-index: 1100;
+  inset-inline-end: var(--compass-space-16);
+  bottom: var(--compass-space-16);
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--compass-space-12);
+  width: min(360px, 100% - var(--compass-space-32));
+  max-height: calc(100dvh - var(--compass-space-32));
+  overflow: auto;
+  list-style: none;
+}
+.root {
+  pointer-events: auto;
+}
+.root:focus-visible,
+.action:focus-visible {
+  outline: var(--compass-border-width-strong) solid var(--compass-color-border-focus);
+  outline-offset: calc(-1 * var(--compass-border-width-strong));
+}
+.action {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  min-height: var(--compass-size-control-sm);
+  background: none;
+  color: var(--_ink);
+  font:
+    var(--compass-type-link-compact-medium-font-weight)
+      var(--compass-type-link-compact-medium-font-size)/var(
+        --compass-type-link-compact-medium-line-height
+      )
+      var(--compass-type-link-compact-medium-font-family),
+    sans-serif;
+  letter-spacing: var(--compass-type-link-compact-medium-letter-spacing);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.action:hover {
+  text-decoration-thickness: var(--compass-border-width-strong);
+}
