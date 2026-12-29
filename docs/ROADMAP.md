@@ -1,6 +1,6 @@
 # Compass roadmap
 
-**Phase 4 complete through 4.8 · Next up is Phase 5.1, remaining Actions**
+**Phase 5.1–5.3 implemented · Checkpoint A review before 5.4**
 
 Build Compass independently as the source of truth for shared UI. The first milestone is complete. The same packed `compass-ui` Button works in isolated Vite and Next.js consumers. The next milestone is a cohesive library across all seven families in Minimal Light and Dark with Vermilion.
 
@@ -12,7 +12,7 @@ Build Compass independently as the source of truth for shared UI. The first mile
 | 2 · Foundations | Colour, typography, rhythm, sizing, geometry and elevation | Complete |
 | 3 · Component design | Seven Penpot families and cross-family consolidation | Complete |
 | 4 · Engineering foundations | Build and verify the packed Button in isolated consumers | Complete |
-| 5 · Component implementation | Implement and review seven component families | Next |
+| 5 · Component implementation | Implement and review seven component families | In progress |
 | 6 · Distribution and automation | Make versioning, publishing and consumer updates repeatable | Planned |
 | 7 · Adoption and stability | Rewrite both product UIs with Compass and stabilize 1.0 | Deferred until maturity |
 | 8 · Additional themes | Use ASCII to validate presentation boundaries | Deferred |
@@ -38,16 +38,16 @@ The former 4.9 pilots are retired, including local experiments in product reposi
 
 | Step | Scope |
 | --- | --- |
-| 5.1 | Remaining Actions, starting with a review of the Penpot family against the implemented Button |
-| 5.2 | Inputs |
-| 5.3 | Selection |
+| 5.1 | [Actions](ACTIONS.md) including [IconButton](ICON-BUTTON.md) · implemented |
+| 5.2 | [Inputs](INPUTS.md) · implemented |
+| 5.3 | [Selection](SELECTION.md) · implemented |
 | 5.4 | Feedback and Status |
 | 5.5 | Surfaces and Overlays |
 | 5.6 | Navigation |
 | 5.7 | Data Display |
 | 5.8 | Review consistency, composition, accessibility and the public API across families |
 
-For 5.1, inventory the remaining Actions and document when each control should be used. Review icon-only actions and navigation links against native button and anchor semantics. Resolve gaps in Penpot before implementing each component.
+At Checkpoint A, review the [composed Storybook patterns](SELECTION.md#checkpoint-a-review) and manual accessibility behaviour across the first three families. Checkpoint B covers 5.4–5.5, Checkpoint C covers 5.6–5.7 and Checkpoint D covers 5.8.
 
 Apply the [component checklist](../AGENTS.md) to each batch. Demonstrate supported combinations in Storybook, review both modes, verify accessibility and interactions, and check the packed public API in the existing [isolated consumers](../tests/README.md#packed-consumers). Keep the fixtures generic. The current product layouts and styles are outside the acceptance criteria.
 

@@ -12,6 +12,10 @@ for (const mode of ["light", "dark"]) {
     await group.getByRole("button", { name: "Add" }).focus()
     await page.keyboard.press("Shift+Tab")
     await expect(group.getByRole("button", { name: "Copy" })).toBeFocused()
-    await expect(group).toHaveScreenshot(`icon-button-${mode}-${process.platform}.png`)
+    // Linux runners differ by up to two channel levels at a rounded corner.
+    // Retain zero allowed mismatched pixels after the color comparison.
+    await expect(group).toHaveScreenshot(`icon-button-${mode}-${process.platform}.png`, {
+      threshold: mode === "light" && process.platform === "linux" ? 0.01 : 0,
+    })
   })
 }

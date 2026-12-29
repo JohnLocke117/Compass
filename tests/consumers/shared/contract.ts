@@ -13,3 +13,30 @@ const missingIcon: IconButtonProps = { "aria-label": "Copy" }
 // @ts-expect-error Use Button for labelled content.
 const labelled: IconButtonProps = { "aria-label": "Copy", icon, children: "Copy" }
 void [unnamed, missingIcon, labelled]
+
+import type {
+  LinkProps,
+  ToggleButtonProps,
+  SelectionOption,
+  SelectProps,
+  ComboboxProps,
+  TextFieldProps,
+  ButtonGroupProps,
+} from "compass-ui"
+// @ts-expect-error Links require a destination.
+const destination: LinkProps = { children: "Guide" }
+// @ts-expect-error Icon-only toggles require an accessible name.
+const toggle: ToggleButtonProps = { icon }
+// @ts-expect-error Field controls require a persistent label.
+const input: TextFieldProps = { placeholder: "Title" }
+const group: ButtonGroupProps = {
+  type: "multiple",
+  "aria-label": "Topics",
+  options: [],
+  // @ts-expect-error Multiple selection uses an array.
+  value: "one",
+}
+const options: readonly SelectionOption[] = [{ value: "a", label: "Alpha" }]
+const fixed: SelectProps = { label: "Format", options }
+const editable: ComboboxProps = { label: "Region", options }
+void [destination, toggle, input, group, fixed, editable]

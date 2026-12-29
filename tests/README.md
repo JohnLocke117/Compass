@@ -74,3 +74,11 @@ images in the HTML report or the CI failure artifact before accepting a change. 
 baselines. For an approved revision, target the individual test with `-g` and
 `--update-snapshots=changed`. Review the resulting files and rerun without update flags.
 CI retains reports, baselines, traces and failure images for seven days on failure.
+
+Checkpoint A captures Report Settings and Search and Filter in both modes at 960 px wide.
+The visual tests retain the actual captures in the Playwright output for platform review.
+Compare these with the rendered stories before approving new macOS or Linux images.
+The checkpoint captures and Linux Light IconButton comparison use a 0.01 color threshold
+with zero mismatched pixels allowed. Ubuntu runners produced a two-level color variation
+at a single rounded corner in the Light IconButton image. Other baselines retain the
+default exact color comparison.

@@ -15,6 +15,8 @@ test.describe(mode + " server render", () => {
     await expect(page.getByLabel("Title")).toHaveValue("Draft")
     await expect(page.getByRole("spinbutton", { name: "Quantity" })).toHaveValue("1")
     await expect(page.getByRole("searchbox")).toHaveCSS("height", "40px")
+    await expect(page.getByRole("combobox", { name: "Format" })).toHaveText("Text")
+    await expect(page.getByRole("combobox", { name: "Locale" })).toHaveValue("French")
     const add = page.getByRole("button", { name: "Add" })
     await expect(add).toBeDisabled()
     await expect(add).toHaveCSS("width", "40px")

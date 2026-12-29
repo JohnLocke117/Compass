@@ -1,0 +1,19 @@
+.row {
+  display: flex;
+  align-items: center;
+  color: var(--compass-color-text-primary);
+  font:
+    var(--compass-type-body-default-font-size)/var(--compass-type-body-default-line-height)
+      var(--compass-type-body-default-font-family),
+    sans-serif;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.row:has([data-size="sm"]) {
+  font-size: var(--compass-type-body-compact-font-size);
+  line-height: var(--compass-type-body-compact-line-height);
+}
+.row:has(input:disabled) {
+  cursor: not-allowed;
+  color: var(--compass-color-text-disabled);
+}

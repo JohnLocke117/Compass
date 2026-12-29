@@ -1,0 +1,266 @@
+"use client"
+import {
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type ComponentPropsWithRef,
+} from "react"
+import { createPortal } from "react-dom"
+import { useFloating, autoUpdate, flip, shift, size } from "@floating-ui/react-dom"
+import { CompassScope } from "../../../theme/Compass"
+import { FieldFrame, useField, type FieldOptions } from "../../inputs/Field"
+import { IconButton } from "../../actions/IconButton"
+import { Chevron, OptionMark, type SelectionOption } from "../Options"
+import list from "../Options.module.css"
+import styles from "./Combobox.module.css"
+
+export interface ComboboxProps
+  extends
+    Omit<
+      ComponentPropsWithRef<"input">,
+      "type" | "size" | "children" | "value" | "defaultValue" | "role" | "list" | "readOnly"
+    >,
+    FieldOptions {
+  options: readonly SelectionOption[]
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  emptyMessage?: string
+  clearLabel?: string
+}
+
+export function Combobox({
+  options,
+  value,
+  defaultValue = "",
+  onValueChange,
+  emptyMessage = "No matching options",
+  clearLabel = "Clear selection",
+  ref,
+  name,
+  onChange,
+  onKeyDown,
+  onBlur,
+  onClick,
+  autoComplete = "off",
+  ...props
+}: ComboboxProps) {
+  const { frame, control } = useField(props)
+  const listId = useId()
+  const input = useRef<HTMLInputElement>(null)
+  const [local, setLocal] = useState(defaultValue)
+  const [query, setQuery] = useState<string | null>(null)
+  const [highlight, setHighlight] = useState<string | null>(null)
+  const [expanded, setExpanded] = useState(false)
+  const current = value ?? local
+  const selected = options.find((option) => option.value === current)
+  const shown =
+    query === null
+      ? options
+      : options.filter((option) =>
+          option.label.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
+        )
+  const enabled = shown.filter((option) => !option.disabled)
+  const open = expanded && !props.disabled
+  const active = open ? enabled.find((option) => option.value === highlight) : undefined
+  const activeId = active ? listId + "-" + shown.indexOf(active) : undefined
+  const { refs, floatingStyles } = useFloating({
+    open,
+    placement: "bottom-start",
+    whileElementsMounted: autoUpdate,
+    middleware: [
+      flip(),
+      shift(),
+      size({
+        apply({ rects, availableHeight, elements }) {
+          elements.floating.style.width = rects.reference.width + "px"
+          elements.floating.style.setProperty("--_available", Math.max(0, availableHeight) + "px")
+        },
+      }),
+    ],
+  })
+  useImperativeHandle(ref, () => input.current!, [])
+  useEffect(() => {
+    const owner = input.current?.form
+    if (!owner) return
+    const reset = (e: Event) =>
+      queueMicrotask(() => {
+        if (e.defaultPrevented) return
+        if (value === undefined) setLocal(defaultValue)
+        setExpanded(false)
+        setQuery(null)
+        setHighlight(null)
+      })
+    owner.addEventListener("reset", reset)
+    return () => owner.removeEventListener("reset", reset)
+  }, [props.form, defaultValue, value])
+  useEffect(() => {
+    if (activeId)
+      input.current?.ownerDocument.getElementById(activeId)?.scrollIntoView?.({ block: "nearest" })
+  }, [activeId])
+  function close() {
+    setExpanded(false)
+    setQuery(null)
+    setHighlight(null)
+  }
+  function choose(next: string) {
+    close()
+    if (value === undefined) setLocal(next)
+    if (current !== next) onValueChange?.(next)
+    input.current?.focus()
+  }
+  function show() {
+    setExpanded(true)
+    setHighlight(selected?.value ?? null)
+    input.current?.select()
+  }
+  const portal = open ? input.current?.ownerDocument.body : null
+  return (
+    <FieldFrame {...frame}>
+      <div className={styles.combo} ref={refs.setReference}>
+        <input
+          {...control}
+          ref={input}
+          autoComplete={autoComplete}
+          type="text"
+          role="combobox"
+          aria-expanded={open}
+          aria-autocomplete="list"
+          aria-controls={open ? listId : undefined}
+          aria-activedescendant={activeId}
+          value={query ?? selected?.label ?? ""}
+          onBlur={(event) => {
+            onBlur?.(event)
+            close()
+          }}
+          onClick={(event) => {
+            onClick?.(event)
+            if (!event.defaultPrevented && !open) show()
+          }}
+          onChange={(event) => {
+            onChange?.(event)
+            if (event.defaultPrevented) return
+            const next = event.currentTarget.value
+            setQuery(next)
+            setExpanded(true)
+            setHighlight(null)
+          }}
+          onKeyDown={(event) => {
+            onKeyDown?.(event)
+            if (event.defaultPrevented || event.nativeEvent.isComposing) return
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+              event.preventDefault()
+              if (!open) {
+                show()
+                if (selected && !selected.disabled) return
+              }
+              const index = enabled.findIndex((option) => option === active)
+              const next =
+                event.key === "ArrowDown"
+                  ? Math.min(index + 1, enabled.length - 1)
+                  : index < 0
+                    ? enabled.length - 1
+                    : Math.max(0, index - 1)
+              setHighlight(enabled[next]?.value ?? null)
+            } else if (open && event.key === "Enter") {
+              event.preventDefault()
+              if (active) choose(active.value)
+            } else if (open && event.key === "Escape") {
+              event.preventDefault()
+              event.stopPropagation()
+              close()
+            }
+          }}
+        />
+        {name && (
+          <input
+            type="hidden"
+            name={name}
+            value={current}
+            disabled={props.disabled}
+            form={props.form}
+          />
+        )}
+        {(query || selected) && (
+          <IconButton
+            disabled={props.disabled}
+            aria-label={clearLabel}
+            size={frame.size}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => choose("")}
+            icon={
+              <svg viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.75">
+                <path d="m6 6 12 12M6 18 18 6" />
+              </svg>
+            }
+          />
+        )}
+        <button
+          type="button"
+          className={styles.disclosure}
+          tabIndex={-1}
+          aria-label={open ? "Hide options" : "Show options"}
+          aria-expanded={open}
+          aria-controls={open ? listId : undefined}
+          disabled={props.disabled}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => {
+            input.current?.focus()
+            if (open) close()
+            else show()
+          }}
+        >
+          <Chevron open={open} />
+        </button>
+      </div>
+      {open &&
+        portal &&
+        createPortal(
+          <CompassScope>
+            <div
+              ref={refs.setFloating}
+              style={floatingStyles}
+              className={[list.list, styles.panel].join(" ")}
+              data-size={frame.size}
+            >
+              <div
+                role="listbox"
+                id={listId}
+                aria-label={typeof props.label === "string" ? props.label : "Options"}
+              >
+                {shown.map((option, index) => (
+                  <div
+                    role="option"
+                    key={option.value}
+                    id={listId + "-" + index}
+                    className={list.option}
+                    aria-disabled={!!option.disabled}
+                    aria-selected={option === selected}
+                    data-highlighted={active === option ? "" : undefined}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onPointerMove={() => {
+                      if (!option.disabled) setHighlight(option.value)
+                    }}
+                    onClick={() => {
+                      if (!option.disabled) choose(option.value)
+                    }}
+                  >
+                    <OptionMark selected={option === selected} />
+                    <span title={option.label}>{option.label}</span>
+                  </div>
+                ))}
+              </div>
+              {!shown.length && (
+                <div role="status" className={styles.empty}>
+                  {emptyMessage}
+                </div>
+              )}
+            </div>
+          </CompassScope>,
+          portal,
+        )}
+    </FieldFrame>
+  )
+}
