@@ -1,5 +1,5 @@
 import { Metric } from "@johnlocke117/compass-ui"
-export default { title: "Components/Data display/Metric", component: Metric }
+export default { title: "Components/Data Display/Metric", component: Metric }
 function Example() {
   return (
     <div className="examples fields">

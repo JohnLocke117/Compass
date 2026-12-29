@@ -1,5 +1,5 @@
 import { CodeBlock } from "@johnlocke117/compass-ui"
-export default { title: "Components/Data display/CodeBlock", component: CodeBlock }
+export default { title: "Components/Data Display/CodeBlock", component: CodeBlock }
 function Example() {
   return (
     <div className="examples fields">

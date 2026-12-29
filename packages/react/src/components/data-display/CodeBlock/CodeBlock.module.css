@@ -30,6 +30,7 @@
   outline: var(--compass-border-width-strong) solid var(--compass-color-border-focus);
   outline-offset: var(--compass-space-2);
 }
+.root > pre,
 .root code {
   font:
     var(--compass-type-mono-code-font-size)/var(--compass-type-mono-code-line-height)
