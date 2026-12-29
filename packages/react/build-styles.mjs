@@ -13,7 +13,9 @@ const styles =
   "\n@media (prefers-color-scheme: dark) {\n" +
   darkBlock.replace(dark, root + ', [data-compass-preference="system"]') +
   "}\n"
-await writeFile("dist/styles.css", styles)
+// Vite has already emitted the component CSS Modules into the public stylesheet.
+const components = await readFile("dist/styles.css", "utf8")
+await writeFile("dist/styles.css", styles + components)
 
 const families = {
   "instrument-sans": [400, 500, 600],

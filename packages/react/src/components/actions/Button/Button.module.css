@@ -1,0 +1,220 @@
+.button {
+  --_height: var(--compass-size-control-md);
+  --_icon: var(--compass-size-icon-md);
+  --_padding: var(--compass-space-16);
+  --_gap: var(--compass-space-8);
+  --_edge: transparent;
+  --_bg: transparent;
+  --_fg: var(--compass-color-text-primary);
+
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  box-sizing: border-box;
+  min-height: var(--_height);
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: var(--_padding);
+  /* Keep the single-line inset when the label wraps, including 24px large icons. */
+  padding-block: calc((var(--_height) - max(1lh, var(--_icon))) / 2);
+  gap: var(--_gap);
+  border: 0;
+  border-radius: var(--compass-radius-sm);
+  background: var(--_bg);
+  color: var(--_fg);
+  box-shadow: inset 0 0 0 var(--compass-border-width-default) var(--_edge);
+  font:
+    var(--compass-type-label-default-font-weight)
+      var(--compass-type-label-default-font-size)/var(--compass-type-label-default-line-height)
+      var(--compass-type-label-default-font-family),
+    sans-serif;
+  letter-spacing: var(--compass-type-label-default-letter-spacing);
+  text-align: center;
+  text-transform: var(--compass-type-label-default-text-transform);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.sm {
+  --_height: var(--compass-size-control-sm);
+  --_padding: var(--compass-space-12);
+  --_gap: var(--compass-space-4);
+  --_icon: var(--compass-size-icon-sm);
+  font-size: var(--compass-type-label-small-font-size);
+  line-height: var(--compass-type-label-small-line-height);
+}
+.lg {
+  --_height: var(--compass-size-control-lg);
+  --_padding: var(--compass-space-20);
+  --_icon: var(--compass-size-icon-lg);
+}
+
+.primary {
+  --_bg: var(--compass-color-action-primary-bg-default);
+  --_fg: var(--compass-color-action-primary-fg);
+}
+.secondary {
+  --_edge: var(--compass-color-border-control);
+}
+.soft {
+  --_bg: var(--compass-color-bg-subtle);
+}
+.quiet {
+  --_fg: var(--compass-color-action-quiet-fg);
+}
+
+.primary:enabled:hover {
+  --_bg: var(--compass-color-action-primary-bg-hover);
+}
+.primary:enabled:active {
+  --_bg: var(--compass-color-action-primary-bg-pressed);
+}
+:is(.secondary, .quiet):enabled:hover {
+  --_bg: var(--compass-color-action-quiet-bg-hover);
+}
+.secondary:enabled:is(:hover, :active) {
+  --_edge: var(--compass-color-border-strong);
+}
+:is(.secondary, .quiet):enabled:active,
+.soft:enabled:hover {
+  --_bg: var(--compass-color-action-quiet-bg-pressed);
+}
+.soft:enabled:active {
+  --_bg: var(--compass-color-action-soft-bg-pressed);
+}
+
+.accent {
+  --_fg: var(--compass-color-accent-text-default);
+}
+.accent.primary {
+  --_bg: var(--compass-color-accent-solid);
+  --_fg: var(--compass-color-accent-on-solid);
+}
+.accent.secondary {
+  --_edge: currentColor;
+}
+.accent.soft {
+  --_bg: var(--compass-color-accent-surface);
+}
+.accent.primary:enabled:hover {
+  --_bg: var(--compass-color-accent-text-hover);
+}
+.accent:not(.primary):enabled:hover {
+  --_bg: var(--compass-color-accent-surface);
+  --_fg: var(--compass-color-accent-text-hover);
+}
+.accent:is(.soft, .secondary):enabled:hover {
+  --_edge: currentColor;
+}
+.button.accent:enabled:active {
+  --_bg: var(--compass-color-accent-text-pressed);
+  --_fg: var(--compass-color-accent-on-solid);
+  --_edge: transparent;
+}
+
+.destructive {
+  --_fg: var(--compass-color-status-error-text);
+}
+.destructive.primary {
+  --_bg: var(--compass-color-status-error-border);
+  --_fg: var(--compass-color-bg-canvas);
+}
+.destructive.secondary {
+  --_edge: currentColor;
+}
+.destructive.soft {
+  --_bg: var(--compass-color-status-error-surface);
+}
+.destructive.primary:enabled:hover {
+  --_bg: var(--compass-color-status-error-border);
+  --_edge: var(--compass-color-text-primary);
+}
+.destructive:not(.primary):enabled:hover {
+  --_bg: var(--compass-color-status-error-surface);
+}
+.destructive:is(.secondary, .soft):enabled:hover,
+.destructive.primary:enabled:active {
+  --_edge: var(--compass-color-status-error-text);
+  --_bg: var(--compass-color-status-error-surface);
+  --_fg: var(--compass-color-status-error-text);
+}
+.destructive:not(.primary):enabled:active {
+  --_bg: var(--compass-color-status-error-border);
+  --_fg: var(--compass-color-bg-canvas);
+  --_edge: transparent;
+}
+
+.button:focus-visible {
+  outline: var(--compass-border-width-strong) solid var(--compass-color-bg-canvas);
+  box-shadow: var(--compass-focus-ring);
+}
+:is(.secondary, .quiet):focus-visible:not(:hover, :active) {
+  background: var(--compass-color-bg-canvas);
+}
+
+.button:disabled:not(.loading) {
+  --_fg: var(--compass-color-action-disabled-fg);
+  --_edge: transparent;
+  cursor: not-allowed;
+}
+:is(.primary, .soft):disabled:not(.loading) {
+  --_bg: var(--compass-color-action-disabled-bg);
+}
+.secondary:disabled:not(.loading) {
+  --_edge: var(--compass-color-border-subtle);
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--_icon);
+  height: var(--_icon);
+}
+.icon > svg:not(.spinner) {
+  width: 100%;
+  height: 100%;
+}
+.loading {
+  cursor: progress;
+}
+.concealed {
+  opacity: 0;
+}
+.spinner {
+  display: block;
+  box-sizing: border-box;
+  /* The Penpot indicator is 14px in every icon slot. */
+  width: calc(var(--compass-size-icon-sm) - var(--compass-border-width-strong));
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--compass-radius-full);
+}
+.button > .spinner {
+  position: absolute;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: spin 0.8s linear infinite;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (forced-colors: active) {
+  .button {
+    border: var(--compass-border-width-default) solid ButtonText;
+  }
+  .button:disabled {
+    border-color: GrayText;
+  }
+  .button:focus-visible {
+    outline-color: Highlight;
+  }
+}

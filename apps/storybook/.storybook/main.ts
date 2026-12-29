@@ -20,7 +20,7 @@ const fontNotices: Plugin = {
 
 export default {
   framework: "@storybook/react-vite",
-  features: { sidebarOnboardingChecklist: false },
+  features: { sidebarOnboardingChecklist: false, docgenServer: false },
   storySorts: [{ order: ["Introduction", "Foundations", "Components", "Patterns", "Playground"] }],
   stories: ["../src/**/*.stories.tsx", "../../../packages/react/src/**/*.stories.tsx"],
   typescript: { reactDocgen: false },
