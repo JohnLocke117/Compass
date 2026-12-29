@@ -1,4 +1,4 @@
-import { Button, CompassProvider, IconButton } from "compass-ui"
+import { Button, CompassProvider, IconButton, Link, ToggleButton } from "compass-ui"
 import { Controls } from "./Controls"
 
 // This stays a Server Component in the Next.js fixture.
@@ -17,6 +17,12 @@ export function Example() {
           }
         />
         <Controls />
+        <ToggleButton disabled defaultPressed>
+          Pin
+        </ToggleButton>
+        <Link href="#details" tabIndex={-1}>
+          Details
+        </Link>
       </CompassProvider>
     </main>
   )

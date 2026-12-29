@@ -235,3 +235,9 @@
   grid-template-columns: repeat(4, 1fr);
   height: var(--compass-size-control-lg);
 }
+
+.examples {
+  padding: var(--compass-space-24);
+  max-width: var(--compass-size-reading-max);
+  margin: auto;
+}

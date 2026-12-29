@@ -10,6 +10,8 @@ test.describe(mode + " server render", () => {
     const response = await page.goto("/")
     expect(response?.status()).toBe(200)
     await expect(page.getByRole("button", { name: "Server rendered" })).toBeDisabled()
+    await expect(page.getByRole("button", { name: "Pin", pressed: true })).toBeDisabled()
+    await expect(page.getByRole("link", { name: "Details" })).toHaveAttribute("href", "#details")
     const add = page.getByRole("button", { name: "Add" })
     await expect(add).toBeDisabled()
     await expect(add).toHaveCSS("width", "40px")

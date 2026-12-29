@@ -3,12 +3,13 @@ import { defineConfig } from "vite"
 export default defineConfig({
   build: {
     lib: {
-      entry: { index: "src/index.ts", theme: "src/theme/Compass.tsx" },
+      entry: { client: "src/client.ts", index: "src/index.ts", theme: "src/theme/Compass.tsx" },
       cssFileName: "styles",
       formats: ["es"],
     },
     rolldownOptions: {
-      external: [/^react(-dom)?(\/|$)/],
+      // Keep the client entry intact when re-exporting it from the server-safe root.
+      external: ["./client.js", /^react(-dom)?(\/|$)/],
       // The built entry directive is verified by scripts/verify-build.mjs.
       checks: { moduleLevelDirective: false },
       output: {
