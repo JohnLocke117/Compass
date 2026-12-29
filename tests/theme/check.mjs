@@ -79,6 +79,7 @@ try {
         [id, value],
         { timeout: 3000 },
       )
+    assert.equal(await page.locator('script[nonce="test"]').count(), 1)
     const expected = stored === "light" ? light : dark
     assert.equal(await color("outside"), dark)
     assert.equal(await color("saved"), expected)
@@ -86,6 +87,7 @@ try {
     assert.equal(await color("night"), dark)
     await page.addScriptTag({ type: "module", url: "/client.js" })
     await page.locator("#portal").waitFor({ timeout: 5000 })
+    await page.locator('script[nonce="test"]').waitFor({ state: "detached", timeout: 3000 })
     assert.equal(await color("portal"), light)
     assert.equal(await color("saved"), expected)
     const fixed = stored === "light" || stored === "dark" ? stored + "/" + stored : null
