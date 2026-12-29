@@ -1,0 +1,5 @@
+package-lock.json
+**/generated/
+packages/tokens/source/penpot/
+docs/
+AGENTS.md
