@@ -74,6 +74,18 @@ const initialize = `(function(){
   } catch {}
 })()`
 
+// React only executes the inline initializer when parsing server HTML.
+// Keep it for the matching hydration render and omit it on client-only mounts.
+const serverSnapshot = () => true
+const clientSnapshot = () => false
+
+function PreferenceScript({ nonce }: { nonce: string | undefined }) {
+  const hydrating = useSyncExternalStore(idle, clientSnapshot, serverSnapshot)
+  return hydrating ? (
+    <script nonce={nonce} dangerouslySetInnerHTML={{ __html: initialize }} />
+  ) : null
+}
+
 function Boundary({
   theme = "minimal",
   accent = "vermilion",
@@ -98,7 +110,7 @@ function Boundary({
         data-compass-storage={storageKey}
         suppressHydrationWarning={Boolean(storageKey)}
       >
-        {storageKey && <script nonce={nonce} dangerouslySetInnerHTML={{ __html: initialize }} />}
+        {storageKey && <PreferenceScript nonce={nonce} />}
         {children}
       </div>
     </Context.Provider>

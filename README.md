@@ -1,6 +1,6 @@
 # Compass
 
-Compass is a shared UI kit for React applications. Phase 4.4 adds Minimal themes and optional fonts.
+Compass is a shared UI kit for React applications. Phase 4.5 adds the Storybook catalogue.
 All workspaces are private. The local `compass-ui` entry exports the theme API.
 
 ## Local development
@@ -18,24 +18,26 @@ npm run build
 npm run theme:check
 ```
 
-| Command                | Purpose                                                                         |
-| ---------------------- | ------------------------------------------------------------------------------- |
-| `npm run format`       | Format authored code, manifests, configuration and READMEs                      |
-| `npm run format:check` | Check formatting without writing                                                |
-| `npm run lint`         | Lint source and tooling                                                         |
-| `npm run typecheck`    | Check tokens and React with strict TypeScript                                   |
-| `npm run check`        | Run formatting, lint, type and token checks                                     |
-| `npm run tokens:check` | Validate the snapshot and exercise token transforms and failure cases           |
-| `npm run build`        | Compile tokens, build React ESM and declarations, then verify the local package |
-| `npm run theme:check`  | Run the built package in installed Google Chrome using Playwright Core          |
+| Command                   | Purpose                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| `npm run format`          | Format authored code, manifests, configuration and READMEs                      |
+| `npm run format:check`    | Check formatting without writing                                                |
+| `npm run lint`            | Lint source and tooling                                                         |
+| `npm run typecheck`       | Check tokens, React and stories with strict TypeScript                          |
+| `npm run check`           | Run formatting, lint, type and token checks                                     |
+| `npm run tokens:check`    | Validate the snapshot and exercise token transforms and failure cases           |
+| `npm run build`           | Compile tokens, build React ESM and declarations, then verify the local package |
+| `npm run theme:check`     | Run the built package in installed Google Chrome using Playwright Core          |
+| `npm run storybook`       | Build Compass and start [Storybook](http://127.0.0.1:6006/)                     |
+| `npm run storybook:build` | Build Compass and the static catalogue                                          |
 
-CI runs the clean install, checks, build and Chrome verification on pull requests and pushes to dev and main.
+CI runs the clean install, checks, library build, Chrome verification and static catalogue build on pull requests and pushes to dev and main.
 
 ## Workspaces
 
 - `packages/tokens` generates framework-independent CSS and typed values from the [Penpot snapshot](packages/tokens/README.md).
 - `packages/react` owns `compass-ui`, the only planned distribution. Vite builds `dist/index.js` with React 19 and React DOM external. TypeScript then emits `dist/index.d.ts`. The smoke check resolves the local package by name and checks for private workspace references.
-- `apps/storybook` reserves the catalogue workspace for Phase 4.5.
+- `apps/storybook` hosts the [catalogue and interactive examples](apps/storybook/README.md).
 
 Keep generated output out of Git. Future consumer fixtures will live outside the workspace list and install the local archive.
 
@@ -87,10 +89,11 @@ export function App() {
   [SIL Open Font License](https://openfontlicense.org/open-font-license-official-text/) notices
   ship together in `dist/files`. Keep the notices with redistributed fonts.
 
-## Phase 4.5 handoff
+## Phase 4.6 handoff
 
-Configure Storybook to load the built styles, preview both modes side by side and demonstrate
-provider-free usage, persistence and scoped portals.
+Add Vitest, React Testing Library, Storybook browser interactions, axe-core and Playwright
+coverage. Demonstrate a failing case and its correction. Pin visual rendering conditions
+before reviewing screenshots.
 
 See the [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md) and
 [scaffold acceptance criteria](docs/PHASE-4.2-HANDOFF.md).
