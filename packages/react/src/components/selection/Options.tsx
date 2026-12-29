@@ -1,4 +1,8 @@
 import styles from "./Options.module.css"
+// Penpot 03.3 / 09 places the options 12 px below both controls.
+// Floating UI and Radix positioning APIs take numeric CSS pixel offsets.
+export const optionOffset = 12
+
 export interface SelectionOption {
   value: string
   label: string

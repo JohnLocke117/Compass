@@ -4,7 +4,9 @@ import styles from "./TextField.module.css"
 import field from "../Field.module.css"
 
 export interface TextFieldProps
-  extends Omit<ComponentPropsWithRef<"input">, "size" | "type" | "children">, FieldOptions {
+  extends
+    Omit<ComponentPropsWithRef<"input">, "size" | "type" | "children" | "dangerouslySetInnerHTML">,
+    FieldOptions {
   type?: "text" | "email" | "url" | "tel"
   startAdornment?: ReactNode
   code?: boolean

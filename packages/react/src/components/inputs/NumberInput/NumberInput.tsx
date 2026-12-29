@@ -6,7 +6,10 @@ import field from "../Field.module.css"
 import styles from "./NumberInput.module.css"
 export interface NumberInputProps
   extends
-    Omit<ComponentPropsWithRef<"input">, "size" | "type" | "children" | "value" | "defaultValue">,
+    Omit<
+      ComponentPropsWithRef<"input">,
+      "size" | "type" | "children" | "dangerouslySetInnerHTML" | "value" | "defaultValue"
+    >,
     FieldOptions {
   unit?: string
   stepper?: boolean

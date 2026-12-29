@@ -4,7 +4,9 @@ import { FieldFrame, useField, type FieldOptions } from "../Field"
 import { IconButton } from "../../actions/IconButton"
 import styles from "./SearchInput.module.css"
 export interface SearchInputProps
-  extends Omit<ComponentPropsWithRef<"input">, "size" | "type" | "children">, FieldOptions {
+  extends
+    Omit<ComponentPropsWithRef<"input">, "size" | "type" | "children" | "dangerouslySetInnerHTML">,
+    FieldOptions {
   shortcut?: ReactNode
   clearLabel?: string
 }

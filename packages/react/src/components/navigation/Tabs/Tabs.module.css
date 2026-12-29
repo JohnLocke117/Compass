@@ -78,3 +78,10 @@
 .panel:focus-visible {
   outline: var(--compass-border-width-strong) solid var(--compass-color-border-focus);
 }
+@media (forced-colors: active) {
+  .item[aria-selected="true"] {
+    text-decoration: underline;
+    text-decoration-thickness: var(--compass-border-width-strong);
+    text-underline-offset: var(--compass-space-4);
+  }
+}

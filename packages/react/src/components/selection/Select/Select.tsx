@@ -6,7 +6,7 @@ import { useState, useRef, useImperativeHandle, useEffect, type ComponentPropsWi
 import * as Primitive from "@radix-ui/react-select"
 import { CompassScope } from "../../../theme/Compass"
 import { FieldFrame, useField, type FieldOptions } from "../../inputs/Field"
-import { Chevron, OptionMark, type SelectionOption } from "../Options"
+import { Chevron, OptionMark, optionOffset, type SelectionOption } from "../Options"
 import styles from "./Select.module.css"
 import list from "../Options.module.css"
 
@@ -14,7 +14,13 @@ export interface SelectProps
   extends
     Omit<
       ComponentPropsWithRef<"button">,
-      "children" | "type" | "value" | "defaultValue" | "role" | "onChange"
+      | "children"
+      | "dangerouslySetInnerHTML"
+      | "type"
+      | "value"
+      | "defaultValue"
+      | "role"
+      | "onChange"
     >,
     FieldOptions {
   options: readonly SelectionOption[]
@@ -42,6 +48,7 @@ export function Select({
   const [local, setLocal] = useState(defaultValue)
   const [open, setOpen] = useState(false)
   const [content, setContent] = useState<HTMLDivElement | null>(null)
+  if (disabled && open) setOpen(false)
   useInertBackground(open ? content : null)
   const trigger = useRef<HTMLButtonElement>(null)
   useImperativeHandle(ref, () => trigger.current!, [])
@@ -88,9 +95,10 @@ export function Select({
             <Primitive.Content
               ref={setContent}
               position="popper"
+              sideOffset={optionOffset}
               className={[list.list, styles.panel].join(" ")}
               data-size={frame.size}
-              aria-label={typeof props.label === "string" ? props.label : "Options"}
+              aria-labelledby={control.id + "-label"}
             >
               <Primitive.Viewport>
                 {options.map((option) => (

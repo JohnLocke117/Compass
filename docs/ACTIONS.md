@@ -50,6 +50,6 @@ Single selection uses native radios, with joined, compact or separated layouts. 
 </SplitButton>
 ```
 
-Native button props and the ref target the primary action. Disabled applies to both targets. The trigger is disabled when the list is empty. Tab moves between targets. Enter or Space opens the menu, arrows move between commands and Escape returns focus. Use open and onOpenChange for controlled visibility.
+Native button props and the ref target the primary action. Disabled applies to both targets. The trigger is disabled when the list is empty. Disabled and empty menus stay closed even when open is requested. Tab moves between targets. Enter or Space opens the menu, arrows move between commands and Escape returns focus. Use open and onOpenChange for controlled visibility.
 
-The menu uses Radix Dropdown Menu with a themed portal. The kit shows separate menu examples alongside the open split action. The compact command list uses existing surface, border, elevation and keyboard focus tokens. It is private to SplitButton pending the overlays review.
+The menu uses Radix Dropdown Menu with a themed portal. The kit shows separate menu examples alongside the open split action. The compact command list uses existing surface, border, elevation and keyboard focus tokens. It is private to SplitButton.

@@ -1,6 +1,6 @@
 "use client"
 import * as Menu from "@radix-ui/react-dropdown-menu"
-import type { ComponentPropsWithRef, ReactNode } from "react"
+import { useState, type ComponentPropsWithRef, type ReactNode } from "react"
 import { CompassScope } from "../../../theme/Compass"
 import { Button, type ButtonSize } from "../Button"
 import { IconButton } from "../IconButton"
@@ -12,7 +12,10 @@ export interface SplitButtonCommand {
   disabled?: boolean
   onSelect: () => void
 }
-export interface SplitButtonProps extends ComponentPropsWithRef<"button"> {
+export interface SplitButtonProps extends Omit<
+  ComponentPropsWithRef<"button">,
+  "dangerouslySetInnerHTML"
+> {
   children: ReactNode
   appearance?: "primary" | "secondary" | "soft"
   size?: ButtonSize
@@ -36,6 +39,9 @@ export function SplitButton({
   className,
   ...action
 }: SplitButtonProps) {
+  const unavailable = disabled || !commands.length
+  const [local, setLocal] = useState(!unavailable && !!defaultOpen)
+  if (unavailable && local) setLocal(false)
   return (
     <span className={styles.split} data-tone={appearance}>
       <Button
@@ -49,16 +55,18 @@ export function SplitButton({
       </Button>
       <Menu.Root
         modal={false}
-        {...(open !== undefined ? { open } : {})}
-        {...(defaultOpen !== undefined ? { defaultOpen } : {})}
-        {...(onOpenChange ? { onOpenChange } : {})}
+        open={!unavailable && (open ?? local)}
+        onOpenChange={(next) => {
+          if (open === undefined) setLocal(next)
+          onOpenChange?.(next)
+        }}
       >
         <Menu.Trigger asChild>
           <IconButton
             size={size}
             appearance={appearance}
             className={styles.trigger}
-            disabled={disabled || !commands.length}
+            disabled={unavailable}
             aria-label={menuLabel}
             icon={
               <svg

@@ -178,3 +178,13 @@
     border-inline-end: var(--compass-border-width-default) solid var(--compass-color-border-subtle);
   }
 }
+/* A pinned cell must not cover a later column's keyboard target after scrolling. */
+.pin:has(tr > :not(:first-child) :focus-visible) tr > :first-child {
+  position: static;
+}
+@media (forced-colors: active) {
+  .heading,
+  .cell {
+    border-block-end: var(--compass-border-width-default) solid CanvasText;
+  }
+}

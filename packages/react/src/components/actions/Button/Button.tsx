@@ -5,7 +5,10 @@ export type ButtonAppearance = "primary" | "secondary" | "soft" | "quiet"
 export type ButtonIntent = "default" | "accent" | "destructive"
 export type ButtonSize = "sm" | "md" | "lg"
 
-export interface ButtonProps extends ComponentPropsWithRef<"button"> {
+export interface ButtonProps extends Omit<
+  ComponentPropsWithRef<"button">,
+  "dangerouslySetInnerHTML"
+> {
   appearance?: ButtonAppearance
   intent?: ButtonIntent
   size?: ButtonSize

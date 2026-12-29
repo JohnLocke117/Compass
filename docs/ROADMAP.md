@@ -1,8 +1,8 @@
 # Compass roadmap
 
-**Phase 5.1–5.7 implemented · Checkpoint C review before 5.8**
+**Phase 5 engineering complete · Checkpoint D manual review pending**
 
-Build Compass independently as the source of truth for shared UI. The first milestone is complete. The same packed `compass-ui` Button works in isolated Vite and Next.js consumers. The next milestone is a cohesive library across all seven families in Minimal Light and Dark with Vermilion.
+Build Compass independently as the source of truth for shared UI. The first milestone is complete. The same packed `compass-ui` Button works in isolated Vite and Next.js consumers. All seven families are implemented in Minimal Light and Dark with Vermilion. See the [Checkpoint D review](CHECKPOINT-D.md) for migration notes and remaining manual checks.
 
 ## Milestones
 
@@ -12,7 +12,7 @@ Build Compass independently as the source of truth for shared UI. The first mile
 | 2 · Foundations | Colour, typography, rhythm, sizing, geometry and elevation | Complete |
 | 3 · Component design | Seven Penpot families and cross-family consolidation | Complete |
 | 4 · Engineering foundations | Build and verify the packed Button in isolated consumers | Complete |
-| 5 · Component implementation | Implement and review seven component families | In progress |
+| 5 · Component implementation | Implement and review seven component families | Engineering complete |
 | 6 · Distribution and automation | Make versioning, publishing and consumer updates repeatable | Planned |
 | 7 · Adoption and stability | Rewrite both product UIs with Compass and stabilize 1.0 | Deferred until maturity |
 | 8 · Additional themes | Use ASCII to validate presentation boundaries | Deferred |
@@ -45,9 +45,9 @@ The former 4.9 pilots are retired, including local experiments in product reposi
 | 5.5 | [Surfaces and Overlays](SURFACES.md) · implemented |
 | 5.6 | [Navigation](NAVIGATION.md) · implemented |
 | 5.7 | [Data Display](DATA-DISPLAY.md) · implemented |
-| 5.8 | Review consistency, composition, accessibility and the public API across families |
+| 5.8 | [Cross-family consistency, composition, accessibility and public API review](CHECKPOINT-D.md) · implemented |
 
-At Checkpoint A, review the [composed Storybook patterns](SELECTION.md#checkpoint-a-review) and manual accessibility behaviour across the first three families. [Checkpoint B](SURFACES.md#checkpoint-b-review) covers 5.4–5.5, [Checkpoint C](DATA-DISPLAY.md#checkpoint-c-review) covers 5.6–5.7 and Checkpoint D covers 5.8.
+At Checkpoint A, review the [composed Storybook patterns](SELECTION.md#checkpoint-a-review) and manual accessibility behaviour across the first three families. [Checkpoint B](SURFACES.md#checkpoint-b-review) covers 5.4–5.5, [Checkpoint C](DATA-DISPLAY.md#checkpoint-c-review) covers 5.6–5.7 and [Checkpoint D](CHECKPOINT-D.md) covers 5.8.
 
 Apply the [component checklist](../AGENTS.md) to each batch. Demonstrate supported combinations in Storybook, review both modes, verify accessibility and interactions, and check the packed public API in the existing [isolated consumers](../tests/README.md#packed-consumers). Keep the fixtures generic. The current product layouts and styles are outside the acceptance criteria.
 

@@ -31,6 +31,7 @@ export function NavigationItem({
   const link = (
     <a
       {...props}
+      href={disabled ? undefined : props.href}
       role={disabled ? "link" : props.role}
       aria-disabled={disabled || undefined}
       tabIndex={disabled ? -1 : props.tabIndex}

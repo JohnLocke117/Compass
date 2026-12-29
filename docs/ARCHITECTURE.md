@@ -1,6 +1,6 @@
 # Compass engineering architecture
 
-**Checkpoint C · Private package `compass-ui`**
+**Checkpoint D · Private package `compass-ui`**
 
 Compass is the source of truth for shared UI. The Compass Design Kit in Penpot records approved visual decisions. The repository defines tokens, component behaviour, public APIs and tests. Storybook demonstrates the supported combinations. Atlas records the reasoning behind decisions. Applications own routing, data, authentication and business logic.
 
@@ -108,7 +108,7 @@ Use Vite Library Mode for ESM and CSS Modules, with `tsc --emitDeclarationOnly` 
 
 Development Storybook uses workspace source for quick feedback. Production verification runs `npm pack` on the React workspace and installs that exact archive outside workspace resolution. Inspect JS, declarations, CSS, fonts, licences and metadata. Exclude source snapshots, private dependencies, stories, tests and tooling. Track compressed size and unused imports before setting budgets.
 
-Interactive exports go through the explicit client entry. The server-compatible root re-exports that entry without bundling it into static code. Shared code stays server-compatible. Radix Dialog, Dropdown Menu, Popover, Select, Tabs, Toast, Tooltip and Floating UI React DOM are external runtime dependencies. The archive checks verify the exact dependency list, emitted entries and client directives.
+Interactive exports go through the explicit client entry. The server-compatible root re-exports that entry without bundling it into static code. Shared code stays server-compatible. Radix Dialog, Dismissable Layer, Dropdown Menu, Popover, Select, Tabs, Toast, Tooltip and Floating UI React DOM are external runtime dependencies. The archive checks verify the exact dependency list, emitted entries and client directives.
 
 ## 6. Quality and distribution
 

@@ -12,6 +12,10 @@ export interface FieldOptions {
   message?: ReactNode
 }
 
+function hasMessage(message: ReactNode) {
+  return message != null && typeof message !== "boolean" && message !== ""
+}
+
 export function useField<
   T extends FieldOptions & {
     id?: string | undefined
@@ -32,7 +36,8 @@ export function useField<
   } = props
   const invalid = feedback === "error" || props["aria-invalid"]
   const description =
-    [props["aria-describedby"], message && id + "-message"].filter(Boolean).join(" ") || undefined
+    [props["aria-describedby"], hasMessage(message) && id + "-message"].filter(Boolean).join(" ") ||
+    undefined
   return {
     frame: { id, label, size, feedback, message, optional: !!optional && !props.required },
     control: { ...attrs, id, "aria-invalid": invalid, "aria-describedby": description },
@@ -51,19 +56,19 @@ export function FieldFrame({
 }: FieldOptions & { id: string; children: ReactNode; counter?: ReactNode }) {
   return (
     <div className={styles.field} data-size={size}>
-      <FieldLabel htmlFor={id} optional={!!optional}>
+      <FieldLabel id={id + "-label"} htmlFor={id} optional={!!optional}>
         {label}
       </FieldLabel>
       <div className={styles.row} data-feedback={feedback}>
         {children}
       </div>
-      {message && (
+      {hasMessage(message) && (
         <FieldMessage id={id + "-message"} feedback={feedback ?? "helper"}>
           {message}
         </FieldMessage>
       )}
       {counter != null && (
-        <FieldMessage className={styles.count} feedback="counter">
+        <FieldMessage id={id + "-counter"} className={styles.count} feedback="counter">
           {counter}
         </FieldMessage>
       )}

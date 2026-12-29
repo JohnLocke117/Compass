@@ -13,3 +13,17 @@ it("keeps the primary action independent from the menu trigger", async () => {
   expect(action).toHaveBeenCalledTimes(1)
   expect(screen.getByRole("button", { name: "More" }).hasAttribute("disabled")).toBe(true)
 })
+it("does not expose commands through a controlled open menu while disabled", () => {
+  render(
+    <SplitButton
+      open
+      disabled
+      menuLabel="More"
+      commands={[{ id: "save", label: "Save copy", onSelect: vi.fn() }]}
+    >
+      Save
+    </SplitButton>,
+  )
+  expect(screen.getByRole("button", { name: "More" }).getAttribute("aria-expanded")).toBe("false")
+  expect(screen.queryByRole("menu")).toBeNull()
+})

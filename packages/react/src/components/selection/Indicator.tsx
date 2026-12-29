@@ -4,7 +4,7 @@ import styles from "./Indicator.module.css"
 
 export interface IndicatorProps extends Omit<
   ComponentPropsWithRef<"input">,
-  "size" | "children" | "type" | "role"
+  "size" | "children" | "dangerouslySetInnerHTML" | "type" | "role"
 > {
   size?: ButtonSize
 }

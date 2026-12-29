@@ -18,6 +18,7 @@ export function inspectArchive(pack, archive) {
   assert.doesNotMatch(JSON.stringify(manifest), /@compass\/|workspace:/)
   assert.deepEqual(manifest.dependencies, {
     "@radix-ui/react-tabs": "1.2.8",
+    "@radix-ui/react-dismissable-layer": "1.3.1",
     "@radix-ui/react-dialog": "1.3.8",
     "@radix-ui/react-popover": "1.5.1",
     "@radix-ui/react-tooltip": "1.5.3",
@@ -145,7 +146,10 @@ export function inspectArchive(pack, archive) {
   for (const path of assets) assert.equal(read(path).toString("ascii", 0, 4), "wOF2")
   for (const path of licenses) assert.match(read(path).toString(), /SIL OPEN FONT LICENSE/i)
   for (const path of [...js, ...declarations, "dist/styles.css", "dist/fonts.css"]) {
-    assert.doesNotMatch(read(path).toString(), /@compass\/|workspace:/, path)
+    const source = read(path).toString()
+    if (path.endsWith(".d.ts"))
+      assert.doesNotMatch(source, /@radix-ui\/|@floating-ui\/|\.module\.css/, path)
+    assert.doesNotMatch(source, /@compass\/|workspace:/, path)
   }
   const entry = read(js[0]).toString()
   assert.doesNotMatch(entry, /^\s*["']use client["']/)

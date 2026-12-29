@@ -47,3 +47,23 @@ it("preserves the controlled value and ignores an uncommitted query in form data
   expect(change).toHaveBeenCalledWith("en")
   expect(screen.getByDisplayValue("French")).toBeTruthy()
 })
+it("names the popup from rich label content and discards edits when disabled", async () => {
+  const user = userEvent.setup()
+  const field = (disabled: boolean) => (
+    <Combobox
+      disabled={disabled}
+      label={<strong>Region</strong>}
+      options={[{ value: "a", label: "Alpine" }]}
+      defaultValue="a"
+    />
+  )
+  const { rerender } = render(field(false))
+  const input = screen.getByRole<HTMLInputElement>("combobox")
+  await user.clear(input)
+  await user.type(input, "Al")
+  expect(screen.getByRole("listbox", { name: "Region" })).toBeTruthy()
+  rerender(field(true))
+  rerender(field(false))
+  expect(screen.queryByRole("listbox")).toBeNull()
+  expect(input.value).toBe("Alpine")
+})

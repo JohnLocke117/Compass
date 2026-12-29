@@ -1,6 +1,9 @@
 import type { ComponentPropsWithRef } from "react"
 import styles from "./FieldLabel.module.css"
-export interface FieldLabelProps extends ComponentPropsWithRef<"label"> {
+export interface FieldLabelProps extends Omit<
+  ComponentPropsWithRef<"label">,
+  "dangerouslySetInnerHTML"
+> {
   optional?: boolean
 }
 export function FieldLabel({ optional = false, className, children, ...props }: FieldLabelProps) {

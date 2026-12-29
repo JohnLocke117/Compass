@@ -22,8 +22,7 @@
     sans-serif;
   letter-spacing: var(--compass-type-label-default-letter-spacing);
 }
-.root:hover,
-.root[aria-expanded="true"] {
+.root:hover {
   color: var(--compass-color-text-primary);
 }
 .root:hover,
@@ -73,6 +72,9 @@
   text-overflow: ellipsis;
   overflow: hidden;
 }
+.root[aria-disabled="true"] .count {
+  color: inherit;
+}
 .count {
   margin-inline-start: auto;
   color: var(--compass-color-text-secondary);
@@ -111,4 +113,10 @@
   width: var(--compass-border-width-strong);
   background: currentColor;
   border-radius: var(--compass-radius-xs);
+}
+@media (forced-colors: active) {
+  .root[aria-current]::before {
+    forced-color-adjust: none;
+    background: LinkText;
+  }
 }
