@@ -6,6 +6,6 @@ for (const mode of ["light", "dark"]) {
     await openStory(page, "components-actions-button--variants")
     const sheet = page.locator(`.sheet[data-compass-mode="${mode}"]`)
     await expect(sheet.getByRole("button")).toHaveCount(36)
-    await expect(sheet).toHaveScreenshot(`button-${mode}.png`)
+    await expect(sheet).toHaveScreenshot(`button-${mode}-${process.platform}.png`)
   })
 }
