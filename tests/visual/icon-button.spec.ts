@@ -12,6 +12,6 @@ for (const mode of ["light", "dark"]) {
     await group.getByRole("button", { name: "Add" }).focus()
     await page.keyboard.press("Shift+Tab")
     await expect(group.getByRole("button", { name: "Copy" })).toBeFocused()
-    await expect(group).toHaveScreenshot("icon-button-" + mode + ".png")
+    await expect(group).toHaveScreenshot(`icon-button-${mode}-${process.platform}.png`)
   })
 }
