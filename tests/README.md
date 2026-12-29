@@ -20,7 +20,8 @@ Linux machines that need system libraries.
 
 Run `npm run test:consumers` with Chromium installed and ports 6121 and 6122 free. CI
 runs `node tests/consumers/check.mjs` after the library build. Both paths pack the React
-workspace once, inspect the archive, and install it offline by absolute file path. Each host
+workspace once, inspect the archive, and install it by absolute file path. npm prefers cached
+runtime dependencies and can fetch missing transitive packages. Each host
 uses a separate temporary directory outside the workspace. The fixture lockfiles pin only
 host dependencies and the Tailwind compiler. Their initial `npm ci` can require network access.
 Regenerate a fixture lock with `npm install --prefix tests/consumers/vite --package-lock-only`

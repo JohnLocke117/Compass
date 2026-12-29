@@ -16,6 +16,8 @@ assert.deepEqual(
     "IconButton",
     "Link",
     "ToggleButton",
+    "ButtonGroup",
+    "SplitButton",
     "useCompass",
   ].sort(),
 )

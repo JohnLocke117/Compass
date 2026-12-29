@@ -40,7 +40,7 @@ try {
       cwd,
       "npm",
       "install",
-      "--offline",
+      "--prefer-offline",
       "--ignore-scripts",
       "--no-save",
       "--no-audit",

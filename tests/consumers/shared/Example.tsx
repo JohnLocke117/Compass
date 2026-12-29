@@ -1,4 +1,12 @@
-import { Button, CompassProvider, IconButton, Link, ToggleButton } from "compass-ui"
+import {
+  ButtonGroup,
+  SplitButton,
+  Button,
+  CompassProvider,
+  IconButton,
+  Link,
+  ToggleButton,
+} from "compass-ui"
 import { Controls } from "./Controls"
 
 // This stays a Server Component in the Next.js fixture.
@@ -17,6 +25,19 @@ export function Example() {
           }
         />
         <Controls />
+        <ButtonGroup
+          type="single"
+          aria-label="View"
+          disabled
+          defaultValue="grid"
+          options={[
+            { value: "grid", label: "Grid" },
+            { value: "list", label: "List" },
+          ]}
+        />
+        <SplitButton disabled menuLabel="More actions" commands={[]}>
+          Export
+        </SplitButton>
         <ToggleButton disabled defaultPressed>
           Pin
         </ToggleButton>
