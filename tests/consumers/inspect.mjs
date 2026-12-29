@@ -34,6 +34,8 @@ export function inspectArchive(pack, archive) {
     "theme/Compass",
     "components/actions/Button/index",
     "components/actions/Button/Button",
+    "components/actions/IconButton/index",
+    "components/actions/IconButton/IconButton",
   ].map((path) => "dist/" + path + ".d.ts")
   assert.deepEqual(
     files.sort(),

@@ -1,0 +1,26 @@
+.page {
+  padding: var(--compass-space-24);
+  display: grid;
+  justify-items: start;
+  gap: var(--compass-space-16);
+}
+.page h2 {
+  font-size: var(--compass-type-body-default-font-size);
+  margin: 0;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--compass-space-12);
+  padding: var(--compass-space-8);
+}
+.row > span {
+  flex: 0 0 var(--compass-space-96);
+  color: var(--compass-color-text-secondary);
+}
+@container (width < 420px) {
+  .row > span {
+    flex-basis: 100%;
+  }
+}

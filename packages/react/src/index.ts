@@ -13,3 +13,5 @@ export type {
   ButtonIntent,
   ButtonSize,
 } from "./components/actions/Button"
+export { IconButton } from "./components/actions/IconButton"
+export type { IconButtonProps } from "./components/actions/IconButton"

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
-import { Button, CompassScope, useCompass, type ButtonProps } from "compass-ui"
+import { Button, IconButton, CompassScope, useCompass, type ButtonProps } from "compass-ui"
 
 export function Controls() {
   const { resolvedMode, setMode } = useCompass()
@@ -19,7 +19,16 @@ export function Controls() {
       {ready &&
         createPortal(
           <CompassScope>
-            <Button onClick={() => ref.current?.focus()}>Return focus</Button>
+            <IconButton
+              appearance="primary"
+              aria-label="Return focus"
+              onClick={() => ref.current?.focus()}
+              icon={
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 12h16M12 4l-8 8 8 8" fill="none" stroke="currentColor" />
+                </svg>
+              }
+            />
           </CompassScope>,
           document.body,
         )}
