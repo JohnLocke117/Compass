@@ -1,0 +1,8 @@
+/* Override Button's label padding regardless of CSS Module emission order. */
+.square[type] {
+  flex: none;
+  width: var(--_height);
+  height: var(--_height);
+  max-width: none;
+  padding: 0;
+}

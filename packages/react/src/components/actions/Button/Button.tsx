@@ -66,7 +66,9 @@ export function Button({
           {loading ? <Spinner /> : leadingIcon}
         </span>
       )}
-      <span className={overlay ? styles.concealed : undefined}>{children}</span>
+      {children != null && (
+        <span className={overlay ? styles.concealed : undefined}>{children}</span>
+      )}
       {trailingIcon && (
         <span className={styles.icon} aria-hidden="true">
           {loading && !leadingIcon ? <Spinner /> : trailingIcon}
