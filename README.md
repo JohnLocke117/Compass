@@ -126,5 +126,5 @@ each component independently in Storybook and the isolated consumers. Xenon and 
 Halo will receive complete UI rewrites after the Compass maturity review. Their current
 interfaces impose no compatibility requirements.
 
-See the [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md) and
-[scaffold acceptance criteria](docs/PHASE-4.2-HANDOFF.md).
+Start with the [Phase 5 handoff](docs/PHASE-5-HANDOFF.md), [architecture](docs/ARCHITECTURE.md)
+and [roadmap](docs/ROADMAP.md).

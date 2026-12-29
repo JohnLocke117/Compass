@@ -35,4 +35,6 @@ Report changed files, checks run, failures, skipped checks and the next unresolv
 
 ## Delivery
 
+Until the user changes this arrangement, leave commits, pushes, pull requests and merges to the user. For implementation work, verify locally and leave changes unstaged. Summarize the changes, checks and any remaining risks for manual review.
+
 Normal flow is feature branch → dev → main. Keep generated release changes synchronized back into dev. Review before publishing. An implementation task alone does not authorize npm staging, publication, tags, deployments or edits in product repositories. Never commit credentials. Verify package ownership, release authority, visibility, licence and bundled asset rights before the first registry action. Do not install an unverified public package as a substitute for the local Compass archive.
