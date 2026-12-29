@@ -1,0 +1,3 @@
+.content {
+  padding-bottom: max(var(--_panel-padding, var(--compass-space-24)), env(safe-area-inset-bottom));
+}

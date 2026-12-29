@@ -1,0 +1,18 @@
+.hint {
+  box-sizing: border-box;
+  padding: var(--compass-space-8) var(--compass-space-12);
+  border-radius: var(--compass-radius-md);
+  background: var(--compass-color-bg-inverse);
+  color: var(--compass-color-text-inverse);
+  overflow-wrap: anywhere;
+  max-width: min(32ch, var(--radix-tooltip-content-available-width));
+  font:
+    var(--compass-type-label-default-font-weight)
+      var(--compass-type-label-default-font-size)/var(--compass-type-label-default-line-height)
+      var(--compass-type-label-default-font-family),
+    sans-serif;
+  letter-spacing: var(--compass-type-label-default-letter-spacing);
+}
+.arrow {
+  fill: var(--compass-color-bg-inverse);
+}

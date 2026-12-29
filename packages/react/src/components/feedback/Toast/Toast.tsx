@@ -1,9 +1,10 @@
 "use client"
+import { NotificationQueue, useNotification } from "../NotificationQueue"
 import * as T from "@radix-ui/react-toast"
 import { createPortal } from "react-dom"
 import { useState, useEffect, type ComponentPropsWithRef, type ReactNode } from "react"
 import { CompassScope } from "../../../theme/Compass"
-import { IconButton } from "../../actions/IconButton"
+import { Dismiss } from "../../Dismiss"
 import { Mark, type FeedbackTone } from "../Notice"
 import shared from "../Notice.module.css"
 import s from "./Toast.module.css"
@@ -18,7 +19,7 @@ export function ToastProvider({ children, viewportLabel, ...props }: ToastProvid
   useEffect(() => setHost(document.body), [])
   return (
     <T.Provider {...props}>
-      {children}
+      <NotificationQueue>{children}</NotificationQueue>
       {host &&
         createPortal(
           <CompassScope>
@@ -49,12 +50,23 @@ export function Toast({
   action,
   children,
   className,
+  open,
+  defaultOpen = true,
+  onOpenChange,
   priority = "background",
   dismissLabel = "Dismiss",
   ...props
 }: ToastProps) {
+  const [local, setLocal] = useState(defaultOpen)
+  const visible = useNotification(open ?? local)
+  if (!visible) return null
   return (
     <T.Root
+      open
+      onOpenChange={(next) => {
+        if (open === undefined) setLocal(next)
+        onOpenChange?.(next)
+      }}
       {...props}
       type={priority}
       className={[shared.notice, shared[tone], s.root, className].filter(Boolean).join(" ")}
@@ -72,15 +84,7 @@ export function Toast({
         )}
       </div>
       <T.Close asChild>
-        <IconButton
-          size="sm"
-          aria-label={dismissLabel}
-          icon={
-            <svg viewBox="0 0 16 16">
-              <path d="M3 3l10 10M13 3 3 13" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
-          }
-        />
+        <Dismiss label={dismissLabel} />
       </T.Close>
     </T.Root>
   )

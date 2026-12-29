@@ -1,7 +1,7 @@
 # Compass
 
 Compass is a shared UI kit for React applications. The packed library is verified in standalone Vite and Next.js apps.
-All workspaces are private. The local `compass-ui` entry exports Actions, Inputs, Selection and the theme API.
+All workspaces are private. The local `compass-ui` entry exports Actions, Inputs, Selection, Feedback, Surfaces and the theme API.
 
 ## Local development
 
@@ -119,8 +119,8 @@ Keep interactive children out of the button. Loading sets `aria-busy` and disabl
 button, taking it out of the tab order. Focus does not automatically return when loading ends.
 To keep the original width and accessible name, the spinner replaces an icon or covers the label.
 
-## Checkpoint A
+## Component guides
 
-See the [Actions](docs/ACTIONS.md), [Inputs](docs/INPUTS.md) and [Selection](docs/SELECTION.md)
-guides. Open Patterns in Storybook to review registration, report settings and search.
+See the [Actions](docs/ACTIONS.md), [Inputs](docs/INPUTS.md), [Selection](docs/SELECTION.md), [Feedback](docs/FEEDBACK.md) and [Surfaces](docs/SURFACES.md)
+guides. Open Patterns in Storybook to review registration, report settings, search, export activity and access settings.
 See the [architecture](docs/ARCHITECTURE.md) and [roadmap](docs/ROADMAP.md) for the next phases.

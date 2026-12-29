@@ -17,6 +17,9 @@ export function inspectArchive(pack, archive) {
   assert.equal(manifest.types, manifest.exports["."].types)
   assert.doesNotMatch(JSON.stringify(manifest), /@compass\/|workspace:/)
   assert.deepEqual(manifest.dependencies, {
+    "@radix-ui/react-dialog": "1.3.8",
+    "@radix-ui/react-popover": "1.5.1",
+    "@radix-ui/react-tooltip": "1.5.3",
     "@radix-ui/react-dropdown-menu": "2.3.3",
     "@radix-ui/react-select": "2.5.3",
     "@radix-ui/react-toast": "1.3.8",
@@ -39,6 +42,10 @@ export function inspectArchive(pack, archive) {
     "index",
     "theme/Compass",
     "client",
+    "components/feedback/NotificationQueue",
+    "components/surfaces/Modal",
+    "components/Dismiss",
+    "components/useInertBackground",
     "components/feedback/Notice",
     "components/selection/Indicator",
     "components/selection/Options",
@@ -95,6 +102,16 @@ export function inspectArchive(pack, archive) {
     "components/feedback/Alert/Alert",
     "components/feedback/Toast/index",
     "components/feedback/Toast/Toast",
+    "components/surfaces/Card/index",
+    "components/surfaces/Card/Card",
+    "components/surfaces/Dialog/index",
+    "components/surfaces/Dialog/Dialog",
+    "components/surfaces/Drawer/index",
+    "components/surfaces/Drawer/Drawer",
+    "components/surfaces/Tooltip/index",
+    "components/surfaces/Tooltip/Tooltip",
+    "components/surfaces/Popover/index",
+    "components/surfaces/Popover/Popover",
   ].map((path) => "dist/" + path + ".d.ts")
   assert.deepEqual(
     files.sort(),
