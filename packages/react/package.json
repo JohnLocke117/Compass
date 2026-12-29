@@ -11,17 +11,22 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./fonts.css": "./dist/fonts.css"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "vite build && tsc -p tsconfig.build.json"
+    "build": "vite build && tsc -p tsconfig.build.json && node build-styles.mjs"
   },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "@fontsource/instrument-sans": "6.0.0",
+    "@fontsource/newsreader": "6.0.2",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "react": "19.3.1",

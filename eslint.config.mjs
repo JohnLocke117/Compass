@@ -13,6 +13,18 @@ export default defineConfig(
   ]),
   js.configs.recommended,
   {
+    files: ["tests/theme/*.mjs"],
+    languageOptions: {
+      globals: {
+        document: "readonly",
+        window: "readonly",
+        localStorage: "readonly",
+        getComputedStyle: "readonly",
+        console: "readonly",
+      },
+    },
+  },
+  {
     files: ["**/*.{ts,tsx}"],
     extends: [tseslint.configs.recommended],
   },
