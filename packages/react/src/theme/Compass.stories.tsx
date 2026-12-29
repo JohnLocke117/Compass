@@ -1,5 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { CompassProvider, CompassScope, useCompass, type CompassMode } from "compass-ui"
+import {
+  CompassProvider,
+  CompassScope,
+  useCompass,
+  type CompassMode,
+} from "@johnlocke117/compass-ui"
 
 export default { title: "Components/Theme" } satisfies Meta
 
@@ -73,7 +78,7 @@ function Defaults() {
       <h1>Without a provider</h1>
       <p>This preview uses the system preference directly. The mode toolbar has no effect here.</p>
       <div className="surface">Your system is using {resolvedMode} mode.</div>
-      <pre>{'import "compass-ui/styles.css"'}</pre>
+      <pre>{'import "@johnlocke117/compass-ui/styles.css"'}</pre>
       <p>
         The stylesheet supplies custom properties without changing the page background or resetting
         host styles.

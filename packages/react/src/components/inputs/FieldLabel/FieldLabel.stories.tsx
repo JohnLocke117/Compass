@@ -1,4 +1,4 @@
-import { FieldLabel } from "compass-ui"
+import { FieldLabel } from "@johnlocke117/compass-ui"
 export default { title: "Components/Inputs/FieldLabel", component: FieldLabel }
 export const Requirements = {
   render: () => (

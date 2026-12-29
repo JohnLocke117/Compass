@@ -25,7 +25,7 @@ runtime dependencies and can fetch missing transitive packages. Each host
 uses a separate temporary directory outside the workspace. The fixture lockfiles pin only
 host dependencies and the Tailwind compiler. Their initial `npm ci` can require network access.
 Regenerate a fixture lock with `npm install --prefix tests/consumers/vite --package-lock-only`
-or substitute `next` or `tailwind`. Never add a registry dependency for `compass-ui`.
+or substitute `next` or `tailwind`. Never add a registry dependency for `@johnlocke117/compass-ui`.
 
 The Vite app checks declarations with strict TypeScript and prerenders its server bundle.
 Next.js runs its production type check and renders the App Router page on request. Its

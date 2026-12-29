@@ -1,5 +1,5 @@
-import { Card } from "compass-ui"
-import { Button } from "compass-ui"
+import { Card } from "@johnlocke117/compass-ui"
+import { Button } from "@johnlocke117/compass-ui"
 const summary = {
   heading: "Weekly report",
   description: "Activity across all workspaces.",

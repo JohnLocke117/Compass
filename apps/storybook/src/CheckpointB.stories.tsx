@@ -15,7 +15,7 @@ import {
   Toast,
   ToastProvider,
   Tooltip,
-} from "compass-ui"
+} from "@johnlocke117/compass-ui"
 export default { title: "Patterns/Checkpoint B" }
 
 function Activity() {

@@ -1,7 +1,7 @@
 import { useId, useRef } from "react"
 import { createPortal } from "react-dom"
 import type { Meta } from "@storybook/react-vite"
-import { CompassScope, useCompass } from "compass-ui"
+import { CompassScope, useCompass } from "@johnlocke117/compass-ui"
 export default { title: "Patterns" } satisfies Meta
 
 export function ScopedPortal() {

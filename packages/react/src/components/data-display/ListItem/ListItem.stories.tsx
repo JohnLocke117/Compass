@@ -1,4 +1,4 @@
-import { ListItem, Button, Status } from "compass-ui"
+import { ListItem, Button, Status } from "@johnlocke117/compass-ui"
 import { Folder } from "lucide-react"
 export default { title: "Components/Data Display/ListItem" }
 export const Examples = {

@@ -1,5 +1,5 @@
 import type { Meta } from "@storybook/react-vite"
-import { useCompass } from "compass-ui"
+import { useCompass } from "@johnlocke117/compass-ui"
 import { useLayoutEffect, useRef, useState } from "react"
 import { names, css, typeNames, typeStyle, variable } from "./tokens"
 

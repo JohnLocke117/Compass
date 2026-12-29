@@ -1,4 +1,4 @@
-import { Button, Select } from "compass-ui"
+import { Button, Select } from "@johnlocke117/compass-ui"
 const options = [
   { value: "draft", label: "Draft" },
   { value: "private", label: "Private", disabled: true },

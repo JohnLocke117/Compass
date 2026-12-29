@@ -1,5 +1,5 @@
-import { Drawer } from "compass-ui"
-import { Button, Link, Status } from "compass-ui"
+import { Drawer } from "@johnlocke117/compass-ui"
+import { Button, Link, Status } from "@johnlocke117/compass-ui"
 export default { title: "Components/Surfaces/Drawer", component: Drawer }
 export const Examples = {
   render: () => (

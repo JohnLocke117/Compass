@@ -13,7 +13,7 @@ Read [AGENTS.md](../AGENTS.md), the [architecture](ARCHITECTURE.md), the [roadma
 Phase 4 closed at 4.8. [PR #9](https://github.com/JohnLocke117/Compass/pull/9) revised the roadmap on `dev` at `0624cb2`. The [post-merge CI run](https://github.com/JohnLocke117/Compass/actions/runs/52523285682) passed. Recheck the current checkout before relying on this baseline.
 
 - Compass defines shared UI. Penpot records approved visuals, the repository defines the public contract and Storybook demonstrates behaviour. Use native web semantics, accessibility guidance and reusable interaction needs to resolve API questions.
-- The private `compass-ui` package includes Button, CompassProvider, CompassScope and useCompass. Minimal supports Light, Dark and System with Vermilion. Import `compass-ui/styles.css` once and `compass-ui/fonts.css` optionally.
+- The private `@johnlocke117/compass-ui` package includes Button, CompassProvider, CompassScope and useCompass. Minimal supports Light, Dark and System with Vermilion. Import `@johnlocke117/compass-ui/styles.css` once and `@johnlocke117/compass-ui/fonts.css` optionally.
 - [Button](../packages/react/src/components/actions/Button/) is the first implemented component. Review its styles, stories, tests and [root exports](../packages/react/src/index.ts). Use the [browser tests](../tests/browser/button.spec.ts) and [visual tests](../tests/visual/button.spec.ts) as examples.
 - The former product pilots are retired. Leave Xenon and Project Halo untouched, including local experiments. Both UIs will be rewritten using Compass after the Phase 7 maturity review. Their existing screens, styles and APIs impose no compatibility requirements. Distribution belongs to Phase 6. No publishing is authorized.
 

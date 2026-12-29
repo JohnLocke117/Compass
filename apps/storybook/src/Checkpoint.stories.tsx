@@ -17,7 +17,7 @@ import {
   TextArea,
   TextField,
   ToggleButton,
-} from "compass-ui"
+} from "@johnlocke117/compass-ui"
 import styles from "./Checkpoint.module.css"
 export default { title: "Patterns/Checkpoint A" }
 

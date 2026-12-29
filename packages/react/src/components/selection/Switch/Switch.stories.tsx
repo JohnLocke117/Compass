@@ -1,4 +1,4 @@
-import { Switch } from "compass-ui"
+import { Switch } from "@johnlocke117/compass-ui"
 
 export default { title: "Components/Selection/Switch", component: Switch }
 function Controls() {

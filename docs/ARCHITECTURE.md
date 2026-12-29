@@ -1,6 +1,6 @@
 # Compass engineering architecture
 
-**Checkpoint D · Private package `compass-ui`**
+**Phase 6 · React package `@johnlocke117/compass-ui`**
 
 Compass is the source of truth for shared UI. The Compass Design Kit in Penpot records approved visual decisions. The repository defines tokens, component behaviour, public APIs and tests. Storybook demonstrates the supported combinations. Atlas records the reasoning behind decisions. Applications own routing, data, authentication and business logic.
 
@@ -15,13 +15,13 @@ Use npm workspaces, one root lockfile and explicit root scripts. Keep product re
 | Location | Responsibility | Distribution |
 | --- | --- | --- |
 | `packages/tokens` | Penpot snapshots, validation, transforms, CSS and typed output | Private, framework independent |
-| `packages/react` | Components, theme, compiled styles, optional font assets, public types | Sole release candidate, named `compass-ui` |
+| `packages/react` | Components, theme, compiled styles, optional font assets, public types | Sole release candidate, named `@johnlocke117/compass-ui` |
 | `apps/storybook` | Development server, global controls, foundations, patterns | Private workspace, static site build |
 | `tests/consumers/` | Isolated Vite React and Next.js App Router fixtures | Outside workspace linking |
 | `tests/browser/` and `tests/visual/` | Cross-browser journeys and visual baselines | Test only |
 | `scripts/` and `.github/workflows/` | Shared checks, packaging, release automation | Repository tooling |
 
-Tokens feed React at build time. Storybook consumes React. The published archive must resolve without unpublished workspace packages. Keep React and React DOM external, including JSX runtime subpaths. Declare React 19 peers and install development copies for tooling. Test the advertised range before release. Keep the root, tokens and Storybook private. Keep the React package private during scaffolding and review removal of that guard before distribution.
+Tokens feed React at build time. Storybook consumes React. The published archive must resolve without unpublished workspace packages. Keep React and React DOM external, including JSX runtime subpaths. Declare React 19 peers and install development copies for tooling. Test the advertised range before release. Keep the root, tokens and Storybook private. Only the React package is configured for public distribution.
 
 Use strict TypeScript with `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax`, `isolatedModules` and bundler resolution. Use ESLint and Prettier consistently. npm scripts coordinate builds until measurements justify a task orchestrator.
 
@@ -53,9 +53,9 @@ Primitive values feed semantic roles. Components use semantic variables and priv
 Keep visual theme, mode preference and accent independent. Initially support only `minimal`, `light | dark | system` and `vermilion`. Resolve system preference to light or dark. Render `data-compass-theme`, `data-compass-mode` and `data-compass-accent` on the theme boundary. Provide safe defaults for provider-free rendering. Use scoped CSS without a global reset, body styling or consumer Tailwind scanning.
 
 ```tsx
-import { Button, CompassProvider } from "compass-ui"
-import "compass-ui/styles.css"
-import "compass-ui/fonts.css" // optional once redistribution is verified
+import { Button, CompassProvider } from "@johnlocke117/compass-ui"
+import "@johnlocke117/compass-ui/styles.css"
+import "@johnlocke117/compass-ui/fonts.css" // optional once redistribution is verified
 
 <CompassProvider theme="minimal" defaultMode="system" accent="vermilion">
   <Button>Save changes</Button>
@@ -118,4 +118,4 @@ Use Storybook and the isolated consumers as the validation environments during i
 
 Run Chromium on PRs and add Firefox and WebKit for releases. Verify the archive in clean Vite and Next.js consumers without required Tailwind, then test Tailwind coexistence. Verify CSS, assets, types, React identity, SSR, hydration, portals, both modes and keyboard behaviour.
 
-Keep CI, package release and static Storybook deployment independent. Use Changesets for consumer-facing changes. During 0.x use patches for compatible fixes and minors for additions or breaking changes with migration notes. From 1.0 use SemVer including documented visual guarantees. Public npm and MIT are proposed, pending owner approval. Confirm availability and rights for the unscoped name `compass-ui` before any registry action. See [the roadmap](ROADMAP.md) for release gates and the criteria for starting product rewrites.
+Keep CI, package release and static Storybook deployment independent. Use Changesets for consumer-facing changes. During 0.x use patches for compatible fixes and minors for additions or breaking changes with migration notes. From 1.0 use SemVer including documented visual guarantees. Use public npm and MIT for `@johnlocke117/compass-ui`. The reviewed dev-to-main merge triggers release CI and automatic publication. Verify npm ownership independently from GitHub. See [release procedure](RELEASE.md). See [the roadmap](ROADMAP.md) for release gates and the criteria for starting product rewrites.

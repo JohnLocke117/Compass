@@ -1,5 +1,5 @@
-import { Popover } from "compass-ui"
-import { Button, Checkbox } from "compass-ui"
+import { Popover } from "@johnlocke117/compass-ui"
+import { Button, Checkbox } from "@johnlocke117/compass-ui"
 export default { title: "Components/Surfaces/Popover", component: Popover }
 export const Examples = {
   render: () => (

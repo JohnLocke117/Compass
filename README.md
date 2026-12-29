@@ -1,7 +1,7 @@
 # Compass
 
 Compass is a shared UI kit for React applications. The packed library is verified in standalone Vite and Next.js apps.
-All workspaces are private. The local `compass-ui` entry exports Actions, Inputs, Selection, Feedback, Surfaces, Navigation, Data Display and the theme API.
+Only the React workspace is publishable. See the [release procedure](docs/RELEASE.md). The local `@johnlocke117/compass-ui` entry exports Actions, Inputs, Selection, Feedback, Surfaces, Navigation, Data Display and the theme API.
 
 ## Local development
 
@@ -41,7 +41,7 @@ CI runs the checks and Chromium tests on pull requests and pushes to dev and mai
 ## Workspaces
 
 - `packages/tokens` generates framework-independent CSS and typed values from the [Penpot snapshot](packages/tokens/README.md).
-- `packages/react` owns `compass-ui`, the only planned distribution. Vite builds `dist/index.js` with React 19 and React DOM external. TypeScript then emits `dist/index.d.ts`. The smoke check resolves the local package by name and checks for private workspace references.
+- `packages/react` owns `@johnlocke117/compass-ui`, the only npm distribution. Vite builds `dist/index.js` with React 19 and React DOM external. TypeScript then emits `dist/index.d.ts`. The smoke check resolves the local package by name and checks for private workspace references.
 - `apps/storybook` hosts the [catalogue and interactive examples](apps/storybook/README.md).
 
 Keep generated output out of Git. The [consumer fixtures](tests/README.md#packed-consumers) install the local archive outside the workspace.
@@ -53,9 +53,9 @@ without a provider. Only Compass custom properties are set on the document. The 
 page styling. Add a provider for interactive mode switching.
 
 ```tsx
-import { CompassProvider, CompassScope, useCompass } from "compass-ui"
-import "compass-ui/styles.css"
-import "compass-ui/fonts.css" // optional
+import { CompassProvider, CompassScope, useCompass } from "@johnlocke117/compass-ui"
+import "@johnlocke117/compass-ui/styles.css"
+import "@johnlocke117/compass-ui/fonts.css" // optional
 
 function ModeSwitch() {
   const { mode, resolvedMode, setMode } = useCompass()
@@ -97,8 +97,8 @@ export function App() {
 ## Button
 
 ```tsx
-import { Button } from "compass-ui"
-import "compass-ui/styles.css"
+import { Button } from "@johnlocke117/compass-ui"
+import "@johnlocke117/compass-ui/styles.css"
 
 export function SaveButton({ saving }: { saving: boolean }) {
   return (

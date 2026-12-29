@@ -1,6 +1,6 @@
-import { Toast } from "compass-ui"
+import { Toast } from "@johnlocke117/compass-ui"
 import { useState } from "react"
-import { Button, ToastProvider, type FeedbackTone } from "compass-ui"
+import { Button, ToastProvider, type FeedbackTone } from "@johnlocke117/compass-ui"
 function Demo() {
   const [current, set] = useState<FeedbackTone>()
   const [restored, restore] = useState(false)

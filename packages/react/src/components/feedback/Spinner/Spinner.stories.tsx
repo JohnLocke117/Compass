@@ -1,4 +1,4 @@
-import { Spinner } from "compass-ui"
+import { Spinner } from "@johnlocke117/compass-ui"
 
 export default { title: "Components/Feedback/Spinner", component: Spinner }
 export const Examples = {

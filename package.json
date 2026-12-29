@@ -28,10 +28,13 @@
     "test:unit": "npm test -w packages/react",
     "test:browser": "npm run storybook:build && playwright test --project=chromium",
     "test:release": "npm run storybook:build && playwright test",
-    "test:consumers": "npm run build && node tests/consumers/check.mjs"
+    "test:consumers": "npm run build && node tests/consumers/check.mjs",
+    "changeset": "changeset",
+    "release:version": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@changesets/cli": "3.2.0",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",

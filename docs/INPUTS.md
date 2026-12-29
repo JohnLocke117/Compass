@@ -3,8 +3,8 @@
 Use a visible label. The field generates a unique ID unless you supply one. Native attributes, event handlers and refs reach the editable element. The control uses the size prop for sm, md or lg and defaults to md. PasswordInput supports sm and md. TextArea uses rows instead.
 
 ```tsx
-import { TextField, TextArea, PasswordInput, SearchInput, NumberInput } from "compass-ui"
-import "compass-ui/styles.css"
+import { TextField, TextArea, PasswordInput, SearchInput, NumberInput } from "@johnlocke117/compass-ui"
+import "@johnlocke117/compass-ui/styles.css"
 
 <TextField label="Name" name="name" required feedback="error" message="Enter your name" />
 <TextField label="Address" startAdornment="https://" name="host" />

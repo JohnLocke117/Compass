@@ -33,7 +33,7 @@ import {
   IconButton,
   Link,
   ToggleButton,
-} from "compass-ui"
+} from "@johnlocke117/compass-ui"
 import { Controls } from "./Controls"
 
 // This stays a Server Component in the Next.js fixture.

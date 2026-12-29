@@ -1,6 +1,6 @@
 # Selection
 
-Import the components and the SelectionOption type from `compass-ui`. Load `compass-ui/styles.css` once.
+Import the components and the SelectionOption type from `@johnlocke117/compass-ui`. Load `@johnlocke117/compass-ui/styles.css` once.
 
 ## Native indicators
 

@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Button, PasswordInput, TextField, Link } from "compass-ui"
+import { Button, PasswordInput, TextField, Link } from "@johnlocke117/compass-ui"
 export default { title: "Patterns/Registration" }
 function Registration() {
   const [error, setError] = useState(false)

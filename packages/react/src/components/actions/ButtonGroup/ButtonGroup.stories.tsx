@@ -1,4 +1,4 @@
-import { ButtonGroup, Button } from "compass-ui"
+import { ButtonGroup, Button } from "@johnlocke117/compass-ui"
 import { AlignLeft, AlignRight, AlignCenter } from "lucide-react"
 const options = [
   { value: "day", label: "Day" },

@@ -1,6 +1,6 @@
 # Actions
 
-Import from `compass-ui` and load `compass-ui/styles.css` once. See [IconButton](ICON-BUTTON.md) for icon-only commands.
+Import from `@johnlocke117/compass-ui` and load `@johnlocke117/compass-ui/styles.css` once. See [IconButton](ICON-BUTTON.md) for icon-only commands.
 
 ## Link
 

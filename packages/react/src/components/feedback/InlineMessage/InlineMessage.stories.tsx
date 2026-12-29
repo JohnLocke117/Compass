@@ -1,4 +1,4 @@
-import { InlineMessage } from "compass-ui"
+import { InlineMessage } from "@johnlocke117/compass-ui"
 
 export default { title: "Components/Feedback/InlineMessage", component: InlineMessage }
 export const Examples = {
