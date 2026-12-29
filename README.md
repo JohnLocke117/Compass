@@ -18,23 +18,25 @@ npm run check
 npm test
 ```
 
-| Command                   | Purpose                                                                         |
-| ------------------------- | ------------------------------------------------------------------------------- |
-| `npm run format`          | Format authored code, manifests, configuration and READMEs                      |
-| `npm run format:check`    | Check formatting without writing                                                |
-| `npm run lint`            | Lint source and tooling                                                         |
-| `npm run typecheck`       | Check tokens, React and stories with strict TypeScript                          |
-| `npm run check`           | Run formatting, lint, type and token checks                                     |
-| `npm run tokens:check`    | Validate the snapshot and exercise token transforms and failure cases           |
-| `npm run build`           | Compile tokens, build React ESM and declarations, then verify the local package |
-| `npm run theme:check`     | Check SSR, first paint and hydration with pinned Chromium                       |
-| `npm test`                | Run unit, browser and hydration checks                                          |
-| `npm run test:unit`       | Run Vitest and React Testing Library                                            |
-| `npm run test:browser`    | Build Storybook and run Chromium interactions, axe and visual checks            |
-| `npm run test:release`    | Build Storybook and run Chromium, Firefox and WebKit                            |
-| `npm run test:consumers`  | Pack once and verify Vite and Next.js with and without Tailwind                 |
-| `npm run storybook`       | Build Compass and start [Storybook](http://127.0.0.1:6006/)                     |
-| `npm run storybook:build` | Build Compass and the static catalogue                                          |
+| Command                     | Purpose                                                                         |
+| --------------------------- | ------------------------------------------------------------------------------- |
+| `npm run format`            | Format authored code, manifests, configuration and READMEs                      |
+| `npm run format:check`      | Check formatting without writing                                                |
+| `npm run lint`              | Lint source and tooling                                                         |
+| `npm run typecheck`         | Check tokens, React and stories with strict TypeScript                          |
+| `npm run check`             | Run formatting, lint, type, token and registry checks                           |
+| `npm run tokens:check`      | Validate the snapshot and exercise token transforms and failure cases           |
+| `npm run build`             | Compile tokens, build React ESM and declarations, then verify the local package |
+| `npm run theme:check`       | Check SSR, first paint and hydration with pinned Chromium                       |
+| `npm test`                  | Run unit, browser and hydration checks                                          |
+| `npm run test:unit`         | Run Vitest and React Testing Library                                            |
+| `npm run test:browser`      | Build Storybook and run Chromium interactions, axe and visual checks            |
+| `npm run test:release`      | Build Storybook and run Chromium, Firefox and WebKit                            |
+| `npm run test:consumers`    | Pack once and verify Vite and Next.js with and without Tailwind                 |
+| `npm run storybook`         | Build Compass and start [Storybook](http://127.0.0.1:6006/)                     |
+| `npm run storybook:pack`    | Build a checked Storybook archive with a SHA-256 checksum                       |
+| `npm run storybook:preview` | Serve the built site on the loopback interface at port 6107                     |
+| `npm run storybook:build`   | Build Compass and the static catalogue                                          |
 
 CI runs the checks and Chromium tests on pull requests and pushes to dev and main. Pushes to main also exercise Firefox and WebKit. See the [testing guide](tests/README.md) for browser installation and visual review.
 
