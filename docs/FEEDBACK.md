@@ -17,7 +17,7 @@ ProgressBar clamps percentages to 0–100. Paused and error require a value and 
 
 ## Temporary notifications
 
-Mount one ToastProvider per app with the desired theme. Render a Toast per notification and remove it after dismissal. F8 focuses the viewport. Radix handles pause on hover or focus and Escape. The default is five seconds and polite background priority. Keep equivalent recovery available elsewhere and describe it in altText.
+Mount one ToastProvider per app with the desired theme. Include Dialog and Drawer roots inside the provider. Up to three visible notifications stack at the bottom end of the viewport. Others wait in arrival order. Opening a modal queues all notices until it closes, then starts their display timers again. Render a Toast per notification and remove it after dismissal. F8 focuses the viewport. Radix handles pause on hover or focus and Escape. The default is five seconds and polite background priority. Keep equivalent recovery available elsewhere and describe it in altText.
 
 ```tsx
 <ToastProvider>

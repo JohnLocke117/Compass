@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import {
+  Dialog,
+  Drawer,
+  Tooltip,
+  Popover,
   Toast,
   ToastProvider,
   Button,
@@ -40,6 +44,27 @@ export function Controls() {
                 </svg>
               }
             />
+            <Dialog.Root>
+              <Dialog.Trigger>
+                <Button>Open dialog</Button>
+              </Dialog.Trigger>
+              <Dialog.Content heading="Settings">Preferences</Dialog.Content>
+            </Dialog.Root>
+            <Drawer.Root>
+              <Drawer.Trigger>
+                <Button>Inspect</Button>
+              </Drawer.Trigger>
+              <Drawer.Content heading="Details">Metadata</Drawer.Content>
+            </Drawer.Root>
+            <Popover.Root>
+              <Popover.Trigger>
+                <Button>More</Button>
+              </Popover.Trigger>
+              <Popover.Content heading="Options">Actions</Popover.Content>
+            </Popover.Root>
+            <Tooltip label="Keyboard shortcuts">
+              <Button>Help</Button>
+            </Tooltip>
           </CompassScope>,
           document.body,
         )}

@@ -1,12 +1,7 @@
 "use client"
-import {
-  useState,
-  useRef,
-  useImperativeHandle,
-  useLayoutEffect,
-  useEffect,
-  type ComponentPropsWithRef,
-} from "react"
+import { useInertBackground } from "../../useInertBackground"
+
+import { useState, useRef, useImperativeHandle, useEffect, type ComponentPropsWithRef } from "react"
 
 import * as Primitive from "@radix-ui/react-select"
 import { CompassScope } from "../../../theme/Compass"
@@ -47,23 +42,7 @@ export function Select({
   const [local, setLocal] = useState(defaultValue)
   const [open, setOpen] = useState(false)
   const [content, setContent] = useState<HTMLDivElement | null>(null)
-  // Radix hides siblings from the accessibility tree while trapping focus.
-  // Restore interactivity before its close handler returns focus to the trigger.
-  useLayoutEffect(() => {
-    if (open && content?.isConnected) {
-      const background = Array.from(content.ownerDocument.body.children).filter(
-        (node): node is HTMLElement =>
-          node instanceof HTMLElement &&
-          !node.inert &&
-          !node.contains(content) &&
-          !node.matches("[aria-live], [role=status], [role=alert], script, style"),
-      )
-      for (const node of background) node.inert = true
-      return () => {
-        for (const node of background) node.inert = false
-      }
-    }
-  }, [open, content])
+  useInertBackground(open ? content : null)
   const trigger = useRef<HTMLButtonElement>(null)
   useImperativeHandle(ref, () => trigger.current!, [])
   useEffect(() => {
@@ -102,7 +81,9 @@ export function Select({
           <span className={list.label}>{selected?.label ?? placeholder}</span>
           <Chevron open={open} />
         </Primitive.Trigger>
-        <Primitive.Portal>
+        {/* Mount a fresh layer above the parent modal. Radix keeps closed items
+          mounted for form options, so their old host can already be inert. */}
+        <Primitive.Portal key={open ? "active" : "options"}>
           <CompassScope>
             <Primitive.Content
               ref={setContent}

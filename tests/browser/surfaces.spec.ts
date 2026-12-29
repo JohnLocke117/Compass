@@ -1,0 +1,93 @@
+import { expect, test, type Page } from "@playwright/test"
+import { checkAccessibility, openStory } from "./story"
+
+function dark(page: Page) {
+  return page.locator('.sheet[data-compass-mode="dark"]')
+}
+test("Dialog traps focus, restores the opener and lets a nested Select dismiss first", async ({
+  page,
+}) => {
+  await openStory(page, "patterns-checkpoint-b--access-settings")
+  const trigger = dark(page).getByRole("button", { name: "Edit access" })
+  await trigger.focus()
+  await page.keyboard.press("Enter")
+  const modal = page.getByRole("dialog", { name: "Edit access" })
+  await expect(modal).toBeVisible()
+  await expect(page.locator('[data-compass-mode="dark"]').getByRole("dialog")).toBeVisible()
+  await expect(modal.getByRole("button", { name: "Close" })).toBeFocused()
+  await page.keyboard.press("Shift+Tab")
+  await expect(modal.getByRole("button", { name: "Done" })).toBeFocused()
+  await checkAccessibility(page)
+  const combo = modal.getByRole("combobox")
+  await combo.click()
+  await expect(page.getByRole("option", { name: "My team" })).toBeVisible()
+  await checkAccessibility(page)
+  await page.keyboard.press("Escape")
+  await expect(combo).toBeFocused()
+  await modal.getByText("Queue reminder").click()
+  await expect(modal.getByText("Reminder queued")).toBeVisible()
+  await expect(page.getByText("Reminder scheduled")).toHaveCount(0)
+  await page.keyboard.press("Escape")
+  await expect(trigger).toBeFocused()
+  await expect(page.getByText("Reminder scheduled").first()).toBeVisible()
+})
+test("Dialog keeps confirmation safe and long forms usable at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 520 })
+  await openStory(page, "components-surfaces-dialog--examples")
+  await dark(page).getByText("Delete report").click()
+  const dialog = page.getByRole("dialog")
+  const cancel = dialog.getByRole("button", { name: "Cancel" })
+  await expect(cancel).toBeFocused()
+  await expect(dialog).toHaveCSS("width", "288px")
+  await page.mouse.click(4, 4)
+  await expect(dialog).toBeVisible()
+  await cancel.click()
+  await dark(page).getByText("Long form").click()
+  await dialog.getByLabel("Section 12").focus()
+  await expect(dialog.getByRole("heading")).toBeInViewport()
+  await expect(dialog.getByRole("button", { name: "Save" })).toBeInViewport()
+  await expect(dialog.getByLabel("Section 12")).toBeInViewport()
+  await checkAccessibility(page)
+})
+test("Drawer placement, focus and dismissal", async ({ page }) => {
+  await openStory(page, "components-surfaces-drawer--examples")
+  for (const side of ["left", "right", "bottom"]) {
+    const trigger = dark(page).getByRole("button", { name: "Open " + side })
+    await trigger.click()
+    const drawer = page.getByRole("dialog")
+    await expect(drawer).toHaveCSS(side, "0px")
+    await checkAccessibility(page)
+    await drawer.getByText("Done").click()
+    await expect(trigger).toBeFocused()
+  }
+})
+test("Tooltip opens on keyboard focus and closes without moving focus", async ({ page }) => {
+  await openStory(page, "components-surfaces-tooltip--examples")
+  const trigger = dark(page).getByRole("button", { name: "bottom" })
+  await trigger.focus()
+  await expect(page.getByRole("tooltip")).toHaveText("Copy address")
+  await checkAccessibility(page)
+  await page.keyboard.press("Escape")
+  await expect(page.getByRole("tooltip")).toBeHidden()
+  await expect(trigger).toBeFocused()
+})
+test("Popover is labelled, nonmodal and returns focus", async ({ page }) => {
+  await openStory(page, "components-surfaces-popover--examples")
+  for (const layout of ["details", "commands", "options"]) {
+    const trigger = dark(page).getByRole("button", { name: "Show " + layout })
+    await trigger.click()
+    await expect(page.getByRole("dialog", { name: "Report" })).toBeVisible()
+    await checkAccessibility(page)
+    await page.keyboard.press("Escape")
+    await expect(trigger).toBeFocused()
+  }
+})
+test("ToastProvider limits concurrent notifications and advances the queue", async ({ page }) => {
+  await openStory(page, "patterns-checkpoint-b--export-activity")
+  for (let n = 0; n < 4; n++) await dark(page).getByText("Queue copy").click()
+  const dismiss = page.getByRole("button", { name: "Dismiss" })
+  await expect(dismiss).toHaveCount(3)
+  await expect(page.getByText("Copy queued 4")).toHaveCount(0)
+  await dismiss.first().click()
+  await expect(page.getByText("Copy queued 4").first()).toBeVisible()
+})

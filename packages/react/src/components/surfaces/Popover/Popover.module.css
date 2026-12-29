@@ -1,0 +1,67 @@
+.panel {
+  width: 300px;
+  max-width: var(--radix-popover-content-available-width);
+  max-height: var(--radix-popover-content-available-height);
+  overflow: auto;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+  background: var(--compass-color-bg-raised);
+  box-shadow:
+    inset 0 0 0 var(--compass-border-width-default) var(--compass-color-border-subtle),
+    var(--compass-elevation-low);
+  border-radius: var(--compass-radius-md);
+  display: grid;
+  grid-auto-rows: max-content;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--compass-color-text-primary);
+  overflow-wrap: anywhere;
+  font:
+    var(--compass-type-body-compact-font-weight)
+      var(--compass-type-body-compact-font-size)/var(--compass-type-body-compact-line-height)
+      var(--compass-type-body-compact-font-family),
+    sans-serif;
+  letter-spacing: var(--compass-type-body-compact-letter-spacing);
+}
+.details {
+  gap: var(--compass-space-12);
+  padding: var(--compass-space-16);
+}
+.commands,
+.options {
+  padding: var(--compass-space-8);
+}
+.commands > button {
+  justify-content: flex-start;
+  min-height: calc(var(--compass-size-icon-md) + 2 * var(--compass-space-12));
+  padding: var(--compass-space-12);
+}
+.options > label {
+  display: flex;
+  align-items: center;
+  gap: var(--compass-space-8);
+  padding-inline: var(--compass-space-12);
+  min-height: var(--compass-size-control-md);
+  background: var(--compass-color-bg-surface);
+  cursor: pointer;
+}
+.options > label:hover {
+  background: var(--compass-color-bg-subtle);
+}
+.options > label:has(:checked) {
+  background: var(--compass-color-action-quiet-bg-pressed);
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--compass-space-12);
+}
+.title {
+  margin: 0;
+  font:
+    var(--compass-type-title-ui-font-weight)
+      var(--compass-type-title-ui-font-size)/var(--compass-type-title-ui-line-height)
+      var(--compass-type-title-ui-font-family),
+    sans-serif;
+  letter-spacing: var(--compass-type-title-ui-letter-spacing);
+}

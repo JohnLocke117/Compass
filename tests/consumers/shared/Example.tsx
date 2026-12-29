@@ -1,4 +1,5 @@
 import {
+  Card,
   Status,
   InlineMessage,
   Spinner,
@@ -44,6 +45,7 @@ export function Example() {
           }
         />
         <Controls />
+        <Card heading="Updates" description="Version history" />
         <Status>Ready</Status>
         <InlineMessage>Online</InlineMessage>
         <Spinner />

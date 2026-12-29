@@ -39,6 +39,11 @@ assert.deepEqual(
     "Alert",
     "Toast",
     "ToastProvider",
+    "Card",
+    "Dialog",
+    "Drawer",
+    "Tooltip",
+    "Popover",
     "useCompass",
   ].sort(),
 )

@@ -40,3 +40,15 @@ const options: readonly SelectionOption[] = [{ value: "a", label: "Alpha" }]
 const fixed: SelectProps = { label: "Format", options }
 const editable: ComboboxProps = { label: "Region", options }
 void [destination, toggle, input, group, fixed, editable]
+import type { CardProps, ProgressBarProps } from "compass-ui"
+// @ts-expect-error Whole-card links cannot wrap other controls.
+const nested: CardProps = { href: "/", heading: "Home", destination: "Go", children: "Invalid" }
+// @ts-expect-error Unknown progress cannot report a percentage.
+const unknownProgress: ProgressBarProps = {
+  "aria-label": "Sync",
+  state: "indeterminate",
+  value: 30,
+}
+// @ts-expect-error A progress indicator needs an accessible name.
+const unnamedProgress: ProgressBarProps = { value: 60 }
+void [nested, unknownProgress, unnamedProgress]

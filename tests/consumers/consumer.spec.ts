@@ -17,6 +17,11 @@ test.describe(mode + " server render", () => {
     await expect(page.getByRole("searchbox")).toHaveCSS("height", "40px")
     await expect(page.getByRole("combobox", { name: "Format" })).toHaveText("Text")
     await expect(page.getByRole("combobox", { name: "Locale" })).toHaveValue("French")
+    await expect(page.getByRole("progressbar", { name: "Upload" })).toHaveAttribute(
+      "aria-valuenow",
+      "60",
+    )
+    await expect(page.getByText("Version history")).toBeVisible()
     const add = page.getByRole("button", { name: "Add" })
     await expect(add).toBeDisabled()
     await expect(add).toHaveCSS("width", "40px")
@@ -61,5 +66,10 @@ test(mode + " hydration, keyboard and portal inheritance", async ({ page }) => {
   await expect(toggle).toBeFocused()
   await page.keyboard.press("Space")
   for (const button of [toggle, portal]) await expect(button).toHaveCSS("background-color", light)
+  const opener = page.getByRole("button", { name: "Open dialog" })
+  await opener.click()
+  await expect(page.getByRole("dialog", { name: "Settings" })).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(opener).toBeFocused()
   expect(errors).toEqual([])
 })
