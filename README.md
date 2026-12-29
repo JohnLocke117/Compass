@@ -119,11 +119,12 @@ Keep interactive children out of the button. Loading sets `aria-busy` and disabl
 button, taking it out of the tab order. Focus does not automatically return when loading ends.
 To keep the original width and accessible name, the spinner replaces an icon or covers the label.
 
-## Phase 4.9 handoff
+## Phase 5.1 handoff
 
-Use the validated `dist/compass-ui-0.0.0.tgz` from a successful `npm run test:consumers` run
-for the Xenon and Project Halo pilots. Confirm the target branches and workflows in each
-product before integration. Keep product-specific changes in those repositories.
+Review the remaining Actions in the Compass Design Kit against Button. Build and verify
+each component independently in Storybook and the isolated consumers. Xenon and Project
+Halo will receive complete UI rewrites after the Compass maturity review. Their current
+interfaces impose no compatibility requirements.
 
 See the [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md) and
 [scaffold acceptance criteria](docs/PHASE-4.2-HANDOFF.md).

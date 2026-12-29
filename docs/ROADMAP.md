@@ -1,8 +1,8 @@
 # Compass roadmap
 
-**29 December 2026 · Phase 4.7 complete · Phase 4.8 in review**
+**Phase 4 complete through 4.8 · Next up is Phase 5.1, remaining Actions**
 
-Take Minimal Light and Dark with Vermilion through a complete software release. The first milestone is a verified `compass-ui` Button consumed by two applications. Stable 1.0 follows broader adoption and review of the public contract.
+Build Compass independently as the source of truth for shared UI. The first milestone is complete. The same packed `compass-ui` Button works in isolated Vite and Next.js consumers. The next milestone is a cohesive library across all seven families in Minimal Light and Dark with Vermilion.
 
 ## Milestones
 
@@ -11,10 +11,10 @@ Take Minimal Light and Dark with Vermilion through a complete software release. 
 | 1 · Discovery | Product context and visual direction | Complete |
 | 2 · Foundations | Colour, typography, rhythm, sizing, geometry and elevation | Complete |
 | 3 · Component design | Seven Penpot families and cross-family consolidation | Complete |
-| 4 · Engineering foundations | Build, test, distribute and pilot Button | 4.8 in review |
-| 5 · Component implementation | Ship seven component families in usable batches | Planned |
+| 4 · Engineering foundations | Build and verify the packed Button in isolated consumers | Complete |
+| 5 · Component implementation | Implement and review seven component families | Next |
 | 6 · Distribution and automation | Make versioning, publishing and consumer updates repeatable | Planned |
-| 7 · Adoption and stability | Redesign product flows and release 1.0 | Planned |
+| 7 · Adoption and stability | Rewrite both product UIs with Compass and stabilize 1.0 | Deferred until maturity |
 | 8 · Additional themes | Use ASCII to validate presentation boundaries | Deferred |
 | 9 · Expansion | Add patterns, components and themes from demonstrated needs | Future |
 
@@ -31,44 +31,46 @@ The approved [architecture](ARCHITECTURE.md) supersedes earlier proposals that p
 | 4.5 ✓ | Launch Storybook with Introduction, Foundations, Components, Patterns and Playground. Show both modes side by side. Include viewport, theme, accent and motion controls where supported. |
 | 4.6 ✓ | Establish Vitest, RTL, Storybook browser tests, axe-core and Playwright. Demonstrate a meaningful failing case and its correction. Pin visual rendering conditions. |
 | 4.7 ✓ | Implement Button against the approved set. Verify supported combinations, native form behaviour, keyboard, refs, loading, disabled, icons, long labels, focus and Radix trigger composition. Review parity before recording screenshots. |
-| 4.8 | Inspect the packed ESM package, declarations, styles, assets and exports. Install the same archive in isolated Vite and Next.js fixtures. Test production builds, SSR, hydration and optional Tailwind coexistence. |
-| 4.9 | Pilot that archive in Xenon and Project Halo. Capture build and runtime evidence. Keep product-specific work inside those repositories. |
-| 4.10 | Confirm release rights and publish an approved 0.1.0. Install the registry version in both products, deploy independently and verify a real patch upgrade and rollback. |
+| 4.8 ✓ | Inspect the packed ESM package, declarations, styles, assets and exports. Install the same archive in isolated Vite and Next.js fixtures. Test production builds, SSR, hydration and optional Tailwind coexistence. |
+The former 4.9 pilots are retired, including local experiments in product repositories. The distribution work from 4.10 moves to Phase 6. Product adoption moves to Phase 7. Neither publication nor product changes block Phase 5.
 
-## Release and adoption gates
+## Phase 5 · Component implementation
+
+| Step | Scope |
+| --- | --- |
+| 5.1 | Remaining Actions, starting with a review of the Penpot family against the implemented Button |
+| 5.2 | Inputs |
+| 5.3 | Selection |
+| 5.4 | Feedback and Status |
+| 5.5 | Surfaces and Overlays |
+| 5.6 | Navigation |
+| 5.7 | Data Display |
+| 5.8 | Review consistency, composition, accessibility and the public API across families |
+
+For 5.1, inventory the remaining Actions and document when each control should be used. Review icon-only actions and navigation links against native button and anchor semantics. Resolve gaps in Penpot before implementing each component.
+
+Apply the [component checklist](../AGENTS.md) to each batch. Demonstrate supported combinations in Storybook, review both modes, verify accessibility and interactions, and check the packed public API in the existing [isolated consumers](../tests/README.md#packed-consumers). Keep the fixtures generic. The current product layouts and styles are outside the acceptance criteria.
+
+## Phase 6 · Distribution and automation
+
+Choose the first release version based on the reviewed package contents. Keep publication subject to explicit approval and independent of product adoption.
 
 - [ ] Confirm that the owner can publish the unscoped name `compass-ui`. Check npm ownership and availability again immediately before release. If unavailable, bring the conflict back to the owner. Public npm and MIT remain proposals. Confirm distribution rights for fonts, icons and bundled assets.
 - [ ] Use Changesets to prepare a reviewed version PR and changelog. Build the approved revision, inspect the exact archive and validate clean consumers. Keep release authority out of PR jobs.
 - [ ] For the initial release, verify the npm bootstrap process. Staging a new name can create a public placeholder. Obtain explicit authorization before staging. Use maintainer approval with 2FA. Configure stage-only OIDC trusted publishing on GitHub-hosted runners when the package supports it. Verify [trusted publishing](https://docs.npmjs.com/trusted-publishers/) and [staging requirements](https://docs.npmjs.com/staged-publishing/) before setup.
 - [ ] Verify the installed registry version against the approved artifact. Record the tag, release notes, lockfile changes and deployment evidence. Keep the Storybook site workflow separate. Start local, then consider internal `compass.home.arpa` and a public stable catalogue.
-- [ ] Use exact versions and dependency PRs in each product. Validate a compatible patch, roll back one consumer to the previous known-good version and verify recovery. Do not manufacture a meaningless patch just to complete the exercise.
 
-### Pilot candidates
+## Phase 7 · Product rewrites and stability
 
-| Product | Low-risk action | Deployment work to verify |
-| --- | --- | --- |
-| Xenon | Add New Configuration with a leading icon and existing dialog action | Next.js production build and hydration, GHCR, GitOps and Argo CD. Recheck the former Project-Halo-Deployments reference against Deployments. |
-| Project Halo | Inventory Refresh with pending state and dense sizing | Vite production build and real refresh. Confirm or establish the console deployment path. Earlier review found CI only. |
+### Compass maturity review
 
-Reinspect current branches and workflows before integration. Product controls are replaceable. Preserve an independent package contract and verify compatibility in clean fixtures even when product deployments are blocked.
+Review Compass against the following criteria before starting either rewrite. A version number alone does not establish readiness.
 
-## Phases 5–7
+- [ ] All seven families support representative flows such as completing a form, navigating a view and acting on tabular data. Review missing components and unresolved API decisions.
+- [ ] Public APIs, tokens and composition patterns are documented and consistent. Storybook examples cover both modes, common states and interactions.
+- [ ] Visual and automated checks pass. Manual accessibility review covers keyboard and focus, screen readers, zoom, touch and reduced motion.
+- [ ] The packed library passes production, SSR and hydration checks in the isolated consumers. Versioning, distribution and upgrade guidance are repeatable.
 
-Indicative release sequence, adjustable to actual readiness:
+Once ready, plan a complete UI rewrite for each of Xenon and Project Halo. Start from user tasks and domain requirements, then compose new interfaces using Compass. Discard assumptions about the existing layouts, styling and control APIs. Keep product logic and deployment decisions in each product repository.
 
-| Version | Coverage |
-| --- | --- |
-| 0.1 | Button, foundations, working distribution |
-| 0.2 | Remaining Actions |
-| 0.3 | Inputs |
-| 0.4 | Selection |
-| 0.5 | Feedback and Status |
-| 0.6 | Surfaces and Overlays |
-| 0.7 | Navigation |
-| 0.8 | Data Display |
-| 0.9 | Consolidation, API and migration review |
-| 1.0 | Stable, adopted public contract |
-
-For each batch apply the component checklist in [AGENTS.md](../AGENTS.md). Use patch releases for compatible fixes. During 0.x, flag breaking changes in a minor release with migration notes. After 1.0 apply SemVer to supported code, interaction and visual guarantees.
-
-Begin deeper adoption with Xenon provider configuration and Halo workloads and deployments. Refactor forms, navigation, tables, status and overlays around Compass. Stabilize after real product use, accessibility review, documented upgrade paths, repeatable releases and successful rollback. Revisit ASCII only after the Minimal delivery path is proven.
+Use exact versions and dependency PRs in each rewritten product. Validate a real compatible patch, roll back one consumer to the previous known-good version and verify recovery. Review adoption evidence, accessibility and the public contract before declaring 1.0 stable. Revisit ASCII after the Minimal delivery path is proven.
