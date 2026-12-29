@@ -15,3 +15,7 @@ export type {
 } from "./components/actions/Button"
 export { IconButton } from "./components/actions/IconButton"
 export type { IconButtonProps } from "./components/actions/IconButton"
+export { Link } from "./components/actions/Link"
+export type { LinkProps, LinkTreatment } from "./components/actions/Link"
+export { ToggleButton } from "./client.js"
+export type { ToggleButtonProps } from "./components/actions/ToggleButton"

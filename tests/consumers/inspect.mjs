@@ -28,14 +28,19 @@ export function inspectArchive(pack, archive) {
   const licenses = ["instrument-sans", "newsreader", "ibm-plex-mono"].map(
     (name) => "dist/files/" + name + "-LICENSE.txt",
   )
-  const js = ["dist/index.js", "dist/theme.js"]
+  const js = ["dist/index.js", "dist/theme.js", "dist/client.js"]
   const declarations = [
     "index",
     "theme/Compass",
+    "client",
     "components/actions/Button/index",
     "components/actions/Button/Button",
     "components/actions/IconButton/index",
     "components/actions/IconButton/IconButton",
+    "components/actions/Link/index",
+    "components/actions/Link/Link",
+    "components/actions/ToggleButton/index",
+    "components/actions/ToggleButton/ToggleButton",
   ].map((path) => "dist/" + path + ".d.ts")
   assert.deepEqual(
     files.sort(),
@@ -58,6 +63,7 @@ export function inspectArchive(pack, archive) {
   assert.doesNotMatch(entry, /^\s*["']use client["']/)
   assert.match(entry, /from ["']react\/jsx-runtime["']/)
   assert.match(read(js[1]).toString(), /^["']use client["']/)
+  assert.match(read(js[2]).toString(), /^["']use client["']/)
   log(pack.filename, pack.integrity, pack.size, "bytes packed")
   for (const path of [...js, "dist/styles.css"])
     log(path, gzipSync(read(path)).length, "bytes gzip")

@@ -1,0 +1,89 @@
+.toggle {
+  --_height: var(--compass-size-control-md);
+  --_icon: var(--compass-size-icon-md);
+  --_edge: var(--compass-color-border-control);
+  --_weight: var(--compass-border-width-default);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  min-height: var(--_height);
+  max-width: 100%;
+  gap: var(--compass-space-8);
+  padding: var(--compass-space-4) var(--compass-space-16);
+  border: 0;
+  border-radius: var(--compass-radius-sm);
+  background: transparent;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 var(--_weight) var(--_edge);
+  color: var(--compass-color-text-primary);
+  overflow-wrap: anywhere;
+  font:
+    var(--compass-type-label-default-font-weight)
+      var(--compass-type-label-default-font-size)/var(--compass-type-label-default-line-height)
+      var(--compass-type-label-default-font-family),
+    sans-serif;
+}
+.sm {
+  --_height: var(--compass-size-control-sm);
+  --_icon: var(--compass-size-icon-sm);
+  padding-inline: var(--compass-space-12);
+  gap: var(--compass-space-4);
+  font-size: var(--compass-type-label-small-font-size);
+}
+.lg {
+  --_height: var(--compass-size-control-lg);
+  --_icon: var(--compass-size-icon-lg);
+  padding-inline: var(--compass-space-20);
+}
+.square {
+  width: var(--_height);
+  padding: 0;
+  flex: none;
+}
+.glyph,
+.glyph svg {
+  display: block;
+  width: var(--_icon);
+  height: var(--_icon);
+  flex: none;
+}
+.toggle:enabled:hover {
+  --_edge: var(--compass-color-border-strong);
+  background: var(--compass-color-action-quiet-bg-hover);
+}
+.toggle[aria-pressed="true"] {
+  --_edge: currentColor;
+  --_weight: var(--compass-border-width-strong);
+  background: var(--compass-color-bg-subtle);
+}
+.toggle:enabled:active,
+.toggle[aria-pressed="true"]:enabled:hover {
+  background: var(--compass-color-action-quiet-bg-pressed);
+}
+.toggle[aria-pressed="true"]:enabled:active {
+  background: var(--compass-color-action-soft-bg-pressed);
+}
+.toggle:focus-visible {
+  outline: var(--compass-border-width-strong) solid var(--compass-color-border-focus);
+  outline-offset: var(--compass-space-2);
+  position: relative;
+  z-index: 1;
+}
+.toggle:disabled {
+  cursor: not-allowed;
+  --_edge: var(--compass-color-text-disabled);
+  color: var(--compass-color-action-disabled-fg);
+}
+.toggle[aria-pressed="true"]:disabled {
+  background: var(--compass-color-action-disabled-bg);
+}
+@media (forced-colors: active) {
+  .toggle {
+    border: var(--_weight) solid ButtonText;
+  }
+  .toggle[aria-pressed="true"] {
+    border-color: Highlight;
+  }
+}

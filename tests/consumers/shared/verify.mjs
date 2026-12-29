@@ -7,13 +7,18 @@ import * as compass from "compass-ui"
 
 const entry = import.meta.resolve("compass-ui")
 assert.equal(realpathSync(fileURLToPath(entry)), resolve("node_modules/compass-ui/dist/index.js"))
-assert.deepEqual(Object.keys(compass), [
-  "Button",
-  "CompassProvider",
-  "CompassScope",
-  "IconButton",
-  "useCompass",
-])
+assert.deepEqual(
+  Object.keys(compass),
+  [
+    "Button",
+    "CompassProvider",
+    "CompassScope",
+    "IconButton",
+    "Link",
+    "ToggleButton",
+    "useCompass",
+  ].sort(),
+)
 assert.throws(() => import.meta.resolve("compass-ui/dist/index.js"), {
   code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
 })
