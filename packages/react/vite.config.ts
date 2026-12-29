@@ -4,6 +4,7 @@ export default defineConfig({
   build: {
     lib: {
       entry: { index: "src/index.ts", theme: "src/theme/Compass.tsx" },
+      cssFileName: "styles",
       formats: ["es"],
     },
     rolldownOptions: {

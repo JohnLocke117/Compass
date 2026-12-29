@@ -1,5 +1,7 @@
 import assert from "node:assert/strict"
 import { readFile, readdir } from "node:fs/promises"
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
 import { URL } from "node:url"
 import manifest from "../packages/react/package.json" with { type: "json" }
 
@@ -16,7 +18,14 @@ for (const file of files) {
   if (file === "index.d.ts") assert(source.trim(), "Empty public declarations")
   assert.doesNotMatch(source, /["']@compass\//, `Private workspace reference in ${file}`)
 }
-await import("compass-ui")
+const { Button } = await import("compass-ui")
+const markup = renderToStaticMarkup(createElement(Button, null, "Save"))
+assert.match(markup, /^<button [^>]*type="button"/)
+const classes = markup.match(/class="([^"]+)"/)?.[1].split(" ")
+assert(classes?.length, "Button must include its CSS Module classes")
+const styles = await readFile(new URL("styles.css", dist), "utf8")
+for (const name of classes) assert(styles.includes("." + name), "Missing Button CSS: " + name)
+assert(!files.some((file) => /\.(stories|test)\./.test(file)), "Tests or stories leaked into dist")
 
 const entry = await readFile(new URL("index.js", dist), "utf8")
 const theme = await readFile(new URL("theme.js", dist), "utf8")

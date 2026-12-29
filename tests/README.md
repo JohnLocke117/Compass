@@ -40,7 +40,9 @@ en-US, UTC and reduced motion. The visual suite loads the bundled font files and
 animations and carets. The initial text-free baselines capture the two Vermilion strips in
 Foundations. Compare the four swatches against the reviewed Penpot snapshot in order from
 surface through surface hover, solid and graphic. Verify component fidelity in both modes
-before adding any component screenshots. Use the CI platform for text-sensitive comparisons.
+before adding any component screenshots. Button uses separate Darwin and Linux baselines
+because Chromium rasterizes text and corners differently on macOS and Ubuntu. Review changes
+on both platforms. The Linux images from Ubuntu CI are authoritative for pull requests.
 
 Normal runs fail on missing images or changed pixels. Inspect the expected, actual and diff
 images in the HTML report or the CI failure artifact before accepting a change. Use

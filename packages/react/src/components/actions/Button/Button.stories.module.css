@@ -1,0 +1,56 @@
+.page {
+  padding: var(--compass-space-24);
+  display: grid;
+  gap: var(--compass-space-16);
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+.page h2 {
+  font-size: var(--compass-type-body-default-font-size);
+  font-weight: 600;
+  margin: 0;
+}
+.page section {
+  max-width: 100%;
+}
+.matrix {
+  display: grid;
+  gap: var(--compass-space-12);
+  padding-block: var(--compass-space-12);
+}
+.row {
+  display: flex;
+  gap: var(--compass-space-12);
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--compass-color-bg-scrim);
+  opacity: var(--compass-opacity-scrim);
+}
+.dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: var(--compass-space-24);
+  background: var(--compass-color-bg-surface);
+  color: var(--compass-color-text-primary);
+  font-family: var(--compass-type-body-default-font-family), sans-serif;
+}
+
+.intent {
+  flex: 0 0 var(--compass-space-96);
+  color: var(--compass-color-text-secondary);
+  font-family: var(--compass-type-mono-meta-font-family), monospace;
+  font-size: var(--compass-type-mono-meta-font-size);
+}
+@container (width < 540px) {
+  .intent {
+    flex-basis: 100%;
+  }
+}

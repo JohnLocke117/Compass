@@ -6,7 +6,8 @@ building tokens and the React package. Restart after regenerating tokens or chan
 
 - **Introduction** shows the setup and catalogue map.
 - **Foundations** renders live CSS values, all 21 typography styles, dimensions and shadows.
-- **Components** demonstrates the provider, independent preferences, scoped overrides and
+- **Components** includes Button controls, variants, content examples and a Radix dialog trigger.
+  It also demonstrates the provider, independent preferences, scoped overrides and
   provider-free rendering. The provider example saves a separate preference for each preview
   in `compass.storybook.<mode>`.
 - **Patterns** shows how to wrap portal content with the originating theme. The native dialog

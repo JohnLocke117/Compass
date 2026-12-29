@@ -6,3 +6,10 @@ export type {
   ResolvedMode,
   CompassState,
 } from "./theme/Compass"
+export { Button } from "./components/actions/Button"
+export type {
+  ButtonProps,
+  ButtonAppearance,
+  ButtonIntent,
+  ButtonSize,
+} from "./components/actions/Button"

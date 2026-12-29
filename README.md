@@ -1,7 +1,7 @@
 # Compass
 
-Compass is a shared UI kit for React applications. Phase 4.6 adds automated testing and accessibility checks.
-All workspaces are private. The local `compass-ui` entry exports the theme API.
+Compass is a shared UI kit for React applications. Phase 4.7 introduces Button.
+All workspaces are private. The local `compass-ui` entry exports Button and the theme API.
 
 ## Local development
 
@@ -93,11 +93,35 @@ export function App() {
   [SIL Open Font License](https://openfontlicense.org/open-font-license-official-text/) notices
   ship together in `dist/files`. Keep the notices with redistributed fonts.
 
-## Phase 4.7 handoff
+## Button
 
-Review the approved Penpot Button combinations and implement the native Button pilot.
-Verify form behaviour, keyboard activation, focus, loading, icons and Radix composition.
-Check both modes before recording component baselines.
+```tsx
+import { Button } from "compass-ui"
+import "compass-ui/styles.css"
+
+export function SaveButton({ saving }: { saving: boolean }) {
+  return (
+    <Button type="submit" intent="accent" loading={saving}>
+      Save changes
+    </Button>
+  )
+}
+```
+
+Button defaults to `type="button"`, `appearance="primary"`, `intent="default"` and `size="md"`.
+Other appearances are `secondary`, `soft` and `quiet`. Choose `accent` or `destructive` for
+intent and `sm` or `lg` for alternate sizes. Native attributes, handlers and the React 19 ref
+reach the button, including when composed with a Radix trigger using `asChild`.
+
+Use a visible label and pass decorative artwork through `leadingIcon` or `trailingIcon`.
+Keep interactive children out of the button. Loading sets `aria-busy` and disables the native
+button, taking it out of the tab order. Focus does not automatically return when loading ends.
+To keep the original width and accessible name, the spinner replaces an icon or covers the label.
+
+## Phase 4.8 handoff
+
+Inspect package contents and install the same local archive in isolated Vite and Next.js
+fixtures. Verify production builds, SSR, hydration and optional Tailwind coexistence.
 
 See the [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md) and
 [scaffold acceptance criteria](docs/PHASE-4.2-HANDOFF.md).
