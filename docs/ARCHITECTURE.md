@@ -1,10 +1,12 @@
 # Compass engineering architecture
 
-**Phase 4.1 approved · 29 December 2026 · Target package `compass-ui`**
+**Engineering foundations complete through Phase 4.8 · Target package `compass-ui`**
 
-Compass defines the shared UI for current and future products. Penpot owns approved visual decisions. The Compass repository owns their reproducible implementation and public contract. Storybook shows working components. Atlas explains design rationale and product usage. Applications own routing, data, authentication and business logic.
+Compass is the source of truth for shared UI. The Compass Design Kit in Penpot records approved visual decisions. The repository defines tokens, component behaviour, public APIs and tests. Storybook demonstrates the supported combinations. Atlas records the reasoning behind decisions. Applications own routing, data, authentication and business logic.
 
-Xenon and Project Halo are early adopters. Refactor their existing controls when they diverge from Compass. A defect reproducible in a clean supported environment belongs in Compass. Evaluate product requests for general usefulness before adding a shared API.
+Design components from reusable interaction needs, native web semantics, accessibility guidance and the [component checklist](../AGENTS.md). When a design leaves behaviour unclear, test the interaction, document the decision and reconcile the design and implementation before treating it as a shared contract.
+
+Xenon and Project Halo will each receive a complete UI rewrite using Compass after the [maturity review](ROADMAP.md#compass-maturity-review). Their current screens, styles, component APIs and implementation choices impose no compatibility requirements. Exclude legacy adapters, product-specific variants and replicas of those interfaces from Compass. Evaluate future requests against shared use cases and keep product-specific code in the applications.
 
 ## 1. Repository and dependency boundaries
 
@@ -60,7 +62,7 @@ import "compass-ui/fonts.css" // optional once redistribution is verified
 </CompassProvider>
 ```
 
-Proposed React contract for the pilot:
+The React theme API supports these behaviours.
 
 - `CompassProvider` supports uncontrolled `defaultMode` or controlled `mode` with `onModeChange`. A controlled host owns persistence. Support configurable local persistence for uncontrolled use.
 - `useCompass()` exposes `mode`, `resolvedMode` and `setMode`. Subscribe to OS changes only in system mode and clean up listeners.
@@ -110,6 +112,8 @@ Development Storybook uses workspace source for quick feedback. Production verif
 
 Use Vitest and React Testing Library for behaviour, Storybook browser interactions and axe-core for accessible scenarios, and Playwright for visual comparisons and application flows. Target WCAG 2.2 AA. Manually check keyboard, focus restoration, screen readers, zoom, motion and touch. Review browser fidelity against Penpot before recording stable screenshot baselines. Pin fonts, browser, OS, viewport, pixel ratio and animation policy. Upload expected, actual and diff images on failure.
 
+Use Storybook and the isolated consumers as the validation environments during independent development. Reproduce package defects in a clean supported host. Component acceptance and package releases can proceed without a product checkout, pilot or deployment.
+
 Run Chromium on PRs and add Firefox and WebKit for releases. Verify the archive in clean Vite and Next.js consumers without required Tailwind, then test Tailwind coexistence. Verify CSS, assets, types, React identity, SSR, hydration, portals, both modes and keyboard behaviour.
 
-Keep CI, package release and static Storybook deployment independent. Use Changesets for consumer-facing changes. During 0.x use patches for compatible fixes and minors for additions or breaking changes with migration notes. From 1.0 use SemVer including documented visual guarantees. Public npm and MIT are proposed, pending owner approval. Confirm availability and rights for the unscoped name `compass-ui` before any registry action. See [the roadmap](ROADMAP.md) for release gates and product pilots.
+Keep CI, package release and static Storybook deployment independent. Use Changesets for consumer-facing changes. During 0.x use patches for compatible fixes and minors for additions or breaking changes with migration notes. From 1.0 use SemVer including documented visual guarantees. Public npm and MIT are proposed, pending owner approval. Confirm availability and rights for the unscoped name `compass-ui` before any registry action. See [the roadmap](ROADMAP.md) for release gates and the criteria for starting product rewrites.

@@ -78,7 +78,7 @@ try {
       "tests/consumers/playwright.config.ts",
     )
   }
-  // Preserve the exact validated tarball for the product pilots.
+  // Preserve the exact validated tarball for local inspection.
   mkdirSync(join(root, "dist"), { recursive: true })
   copyFileSync(archive, join(root, "dist", pack.filename))
 } finally {
