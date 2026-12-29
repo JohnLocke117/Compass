@@ -1,5 +1,12 @@
 import {
+  Table,
+  TableCell,
+  TableHeaderCell,
+  KeyValueItem,
+  ListItem,
   Card,
+  NavigationItem,
+  Breadcrumbs,
   Status,
   InlineMessage,
   Spinner,
@@ -45,6 +52,26 @@ export function Example() {
           }
         />
         <Controls />
+        <dl>
+          <KeyValueItem label="Region">East</KeyValueItem>
+        </dl>
+        <ul>
+          <ListItem label="December" />
+        </ul>
+        <Table caption="Activity">
+          <thead>
+            <tr>
+              <TableHeaderCell>Jobs</TableHeaderCell>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <TableCell kind="number">42</TableCell>
+            </tr>
+          </tbody>
+        </Table>
+        <NavigationItem layout="history" label="Overview" href="#overview" current tabIndex={-1} />
+        <Breadcrumbs ancestors={[]} current="Overview" />
         <Card heading="Updates" description="Version history" />
         <Status>Ready</Status>
         <InlineMessage>Online</InlineMessage>

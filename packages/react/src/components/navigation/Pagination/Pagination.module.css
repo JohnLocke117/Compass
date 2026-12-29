@@ -1,0 +1,79 @@
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--compass-space-4);
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: var(--compass-size-control-sm);
+  min-width: var(--compass-size-control-sm);
+  padding: 0 var(--compass-space-4);
+  background: transparent;
+  border: 0;
+  border-radius: var(--compass-radius-md);
+  text-decoration: none;
+  color: var(--compass-color-text-secondary);
+  cursor: pointer;
+  font:
+    var(--compass-type-label-default-font-weight)
+      var(--compass-type-label-default-font-size)/var(--compass-type-label-default-line-height)
+      var(--compass-type-label-default-font-family),
+    sans-serif;
+  letter-spacing: var(--compass-type-label-default-letter-spacing);
+}
+.item:hover,
+.item:focus-visible {
+  background: var(--compass-color-bg-subtle);
+  color: var(--compass-color-text-primary);
+}
+.item:active {
+  background: var(--compass-color-action-quiet-bg-pressed);
+}
+.item:focus-visible {
+  outline: var(--compass-border-width-strong) solid var(--compass-color-border-focus);
+  outline-offset: var(--compass-border-width-strong);
+}
+.item:is(:disabled, [aria-disabled="true"]) {
+  color: var(--compass-color-text-disabled);
+  background: none;
+  cursor: default;
+}
+.item[aria-current] {
+  background: var(--compass-color-action-primary-bg-default);
+  color: var(--compass-color-action-primary-fg);
+  font:
+    var(--compass-type-label-strong-font-weight)
+      var(--compass-type-label-strong-font-size)/var(--compass-type-label-strong-line-height)
+      var(--compass-type-label-strong-font-family),
+    sans-serif;
+  letter-spacing: var(--compass-type-label-strong-letter-spacing);
+}
+.item svg {
+  width: var(--compass-size-icon-md);
+  height: var(--compass-size-icon-md);
+}
+.item:dir(rtl) svg {
+  transform: scaleX(-1);
+}
+.gap {
+  text-align: center;
+  width: var(--compass-size-control-sm);
+  color: var(--compass-color-text-secondary);
+}
+.list {
+  font:
+    var(--compass-type-label-default-font-weight)
+      var(--compass-type-label-default-font-size)/var(--compass-type-label-default-line-height)
+      var(--compass-type-label-default-font-family),
+    sans-serif;
+  letter-spacing: var(--compass-type-label-default-letter-spacing);
+  color: var(--compass-color-text-primary);
+  overflow-wrap: anywhere;
+}

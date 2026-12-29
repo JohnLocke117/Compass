@@ -74,3 +74,23 @@ export { Tooltip } from "./client.js"
 export type { TooltipProps } from "./components/surfaces/Tooltip"
 export { Popover } from "./client.js"
 export type { PopoverProps, PopoverContentProps } from "./components/surfaces/Popover"
+export { NavigationItem } from "./client.js"
+export type { NavigationItemProps } from "./components/navigation/NavigationItem"
+export { NavigationGroup } from "./client.js"
+export type { NavigationGroupProps } from "./components/navigation/NavigationGroup"
+export { Tabs } from "./client.js"
+export type { TabItem, TabsProps } from "./components/navigation/Tabs"
+export { Breadcrumbs } from "./client.js"
+export type { Breadcrumb, BreadcrumbsProps } from "./components/navigation/Breadcrumbs"
+export { Pagination } from "./components/navigation/Pagination"
+export type { PaginationProps } from "./components/navigation/Pagination"
+export { Table, TableHeaderCell, TableCell } from "./components/data-display/Table"
+export type {
+  TableProps,
+  TableHeaderCellProps,
+  TableCellProps,
+} from "./components/data-display/Table"
+export { KeyValueItem } from "./components/data-display/KeyValueItem"
+export type { KeyValueItemProps } from "./components/data-display/KeyValueItem"
+export { ListItem } from "./components/data-display/ListItem"
+export type { ListItemProps } from "./components/data-display/ListItem"

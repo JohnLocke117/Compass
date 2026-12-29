@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import {
   Dialog,
+  NavigationGroup,
+  Tabs,
+  Pagination,
   Drawer,
   Tooltip,
   Popover,
@@ -65,6 +68,16 @@ export function Controls() {
             <Tooltip label="Keyboard shortcuts">
               <Button>Help</Button>
             </Tooltip>
+            <NavigationGroup label="Browse">
+              <Pagination next="#more" />
+            </NavigationGroup>
+            <Tabs
+              label="Sections"
+              items={[
+                { label: "Summary", value: "summary", panel: "Summary details" },
+                { label: "History", value: "history", panel: "Recent changes" },
+              ]}
+            />
           </CompassScope>,
           document.body,
         )}

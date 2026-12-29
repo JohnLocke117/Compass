@@ -75,6 +75,7 @@ baselines. For an approved revision, target the individual test with `-g` and
 `--update-snapshots=changed`. Review the resulting files and rerun without update flags.
 CI retains reports, baselines, traces and failure images for seven days on failure.
 
+Checkpoint C captures Queue Directory and Collection Browser in both modes at 960 px. Review the selected row, sort direction, current page, route rule and tab underline.
 Checkpoint B captures Export Activity and Access Settings at 960 px and the open Select inside a Dialog in each mode.
 Checkpoint A captures Report Settings and Search and Filter in both modes at 960 px wide.
 The visual tests retain the actual captures in the Playwright output for platform review.
