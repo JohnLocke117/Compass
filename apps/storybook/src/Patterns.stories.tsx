@@ -1,10 +1,11 @@
-import { useRef } from "react"
+import { useId, useRef } from "react"
 import { createPortal } from "react-dom"
 import type { Meta } from "@storybook/react-vite"
 import { CompassScope, useCompass } from "compass-ui"
 export default { title: "Patterns" } satisfies Meta
 
 export function ScopedPortal() {
+  const titleId = useId()
   const dialog = useRef<HTMLDialogElement>(null)
   const { resolvedMode } = useCompass()
   return (
@@ -19,8 +20,8 @@ export function ScopedPortal() {
       </button>
       {createPortal(
         <CompassScope className="portal">
-          <dialog ref={dialog} className="surface" aria-label="Portal preview">
-            <h2>{resolvedMode} mode</h2>
+          <dialog ref={dialog} className="surface" aria-labelledby={titleId}>
+            <h2 id={titleId}>{resolvedMode} mode</h2>
             <p>The scope inside this portal inherits the trigger’s React context.</p>
             <form method="dialog">
               <button>Close dialog</button>

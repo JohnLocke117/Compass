@@ -24,6 +24,15 @@ export function Colours() {
         Use semantic roles for surfaces, text and actions. The palette below shows their source
         colours.
       </p>
+      <div
+        className="accent-strip"
+        role="img"
+        aria-label="Vermilion surface, hover, solid and graphic colours"
+      >
+        {["surface", "surface-hover", "solid", "graphic"].map((role) => (
+          <span key={role} style={{ background: css("color.accent." + role) }} />
+        ))}
+      </div>
       {["minimal/" + resolvedMode, "accent/vermilion", "core/color"].map((set) => (
         <section key={set}>
           <h2>{set}</h2>

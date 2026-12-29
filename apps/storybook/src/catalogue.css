@@ -229,3 +229,9 @@
 .row {
   flex-wrap: wrap;
 }
+
+.accent-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: var(--compass-size-control-lg);
+}

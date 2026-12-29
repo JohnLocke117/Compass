@@ -1,6 +1,6 @@
 # Compass
 
-Compass is a shared UI kit for React applications. Phase 4.5 adds the Storybook catalogue.
+Compass is a shared UI kit for React applications. Phase 4.6 adds automated testing and accessibility checks.
 All workspaces are private. The local `compass-ui` entry exports the theme API.
 
 ## Local development
@@ -13,9 +13,9 @@ Run these commands from the root using the single checked-in lockfile.
 
 ```sh
 npm ci
+npx playwright install --no-shell chromium
 npm run check
-npm run build
-npm run theme:check
+npm test
 ```
 
 | Command                   | Purpose                                                                         |
@@ -27,11 +27,15 @@ npm run theme:check
 | `npm run check`           | Run formatting, lint, type and token checks                                     |
 | `npm run tokens:check`    | Validate the snapshot and exercise token transforms and failure cases           |
 | `npm run build`           | Compile tokens, build React ESM and declarations, then verify the local package |
-| `npm run theme:check`     | Run the built package in installed Google Chrome using Playwright Core          |
+| `npm run theme:check`     | Check SSR, first paint and hydration with pinned Chromium                       |
+| `npm test`                | Run unit, browser and hydration checks                                          |
+| `npm run test:unit`       | Run Vitest and React Testing Library                                            |
+| `npm run test:browser`    | Build Storybook and run Chromium interactions, axe and visual checks            |
+| `npm run test:release`    | Build Storybook and run Chromium, Firefox and WebKit                            |
 | `npm run storybook`       | Build Compass and start [Storybook](http://127.0.0.1:6006/)                     |
 | `npm run storybook:build` | Build Compass and the static catalogue                                          |
 
-CI runs the clean install, checks, library build, Chrome verification and static catalogue build on pull requests and pushes to dev and main.
+CI runs the checks and Chromium tests on pull requests and pushes to dev and main. Pushes to main also exercise Firefox and WebKit. See the [testing guide](tests/README.md) for browser installation and visual review.
 
 ## Workspaces
 
@@ -89,11 +93,11 @@ export function App() {
   [SIL Open Font License](https://openfontlicense.org/open-font-license-official-text/) notices
   ship together in `dist/files`. Keep the notices with redistributed fonts.
 
-## Phase 4.6 handoff
+## Phase 4.7 handoff
 
-Add Vitest, React Testing Library, Storybook browser interactions, axe-core and Playwright
-coverage. Demonstrate a failing case and its correction. Pin visual rendering conditions
-before reviewing screenshots.
+Review the approved Penpot Button combinations and implement the native Button pilot.
+Verify form behaviour, keyboard activation, focus, loading, icons and Radix composition.
+Check both modes before recording component baselines.
 
 See the [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md) and
 [scaffold acceptance criteria](docs/PHASE-4.2-HANDOFF.md).
