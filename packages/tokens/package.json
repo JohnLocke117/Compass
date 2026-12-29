@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "tsc"
+    "build": "node src/build.ts && tsc -p tsconfig.output.json",
+    "test": "node --test src/*.test.ts"
   }
 }

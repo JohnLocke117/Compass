@@ -1,0 +1,2185 @@
+{
+  "baseline": "Compass · 3.8 · Consolidated and verified",
+  "fileId": "f58314f6-2d68-802a-8009-291c5539265f",
+  "exportedAt": "2026-12-29T10:11:19.768Z",
+  "themes": [
+    {
+      "id": "f5220dbc-9e91-800e-8009-293d4874f5cf",
+      "external-id": "f5220dbc-9e91-800e-8009-293d4874f5cf",
+      "group": "Minimal mode",
+      "name": "Light",
+      "activeSets": [
+        "core/geometry",
+        "minimal/light",
+        "core/sizing",
+        "core/color",
+        "core/typography",
+        "core/spacing"
+      ],
+      "active": true
+    },
+    {
+      "id": "f5220dbc-9e91-800e-8009-293d487562d7",
+      "external-id": "f5220dbc-9e91-800e-8009-293d487562d7",
+      "group": "Minimal mode",
+      "name": "Dark",
+      "activeSets": [
+        "core/geometry",
+        "minimal/dark",
+        "core/sizing",
+        "core/color",
+        "core/typography",
+        "core/spacing"
+      ],
+      "active": false
+    },
+    {
+      "id": "f5220dbc-9e91-800e-8009-293d4875e47c",
+      "external-id": "f5220dbc-9e91-800e-8009-293d4875e47c",
+      "group": "Accent",
+      "name": "Vermilion",
+      "activeSets": [
+        "accent/vermilion"
+      ],
+      "active": true
+    }
+  ],
+  "sets": [
+    {
+      "id": "f5220dbc-9e91-800e-8009-293d11cd7cc9",
+      "name": "core/color",
+      "active": true,
+      "tokens": [
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11cf6964",
+          "name": "color.palette.neutral.0",
+          "type": "color",
+          "value": "#FFFFFF",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e1ecd9",
+          "name": "color.palette.neutral.50",
+          "type": "color",
+          "value": "#FAFAFA",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e25e3a",
+          "name": "color.palette.neutral.100",
+          "type": "color",
+          "value": "#F5F5F5",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e29313",
+          "name": "color.palette.neutral.200",
+          "type": "color",
+          "value": "#DEDEDE",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e30012",
+          "name": "color.palette.neutral.300",
+          "type": "color",
+          "value": "#BDBDBD",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e3781d",
+          "name": "color.palette.neutral.400",
+          "type": "color",
+          "value": "#949494",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e39ec3",
+          "name": "color.palette.neutral.500",
+          "type": "color",
+          "value": "#757575",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e40ebe",
+          "name": "color.palette.neutral.600",
+          "type": "color",
+          "value": "#626262",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e475b8",
+          "name": "color.palette.neutral.700",
+          "type": "color",
+          "value": "#454545",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e4f1d8",
+          "name": "color.palette.neutral.800",
+          "type": "color",
+          "value": "#303030",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e504bc",
+          "name": "color.palette.neutral.900",
+          "type": "color",
+          "value": "#191919",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e59dab",
+          "name": "color.palette.neutral.1000",
+          "type": "color",
+          "value": "#000000",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e5cda5",
+          "name": "color.palette.graphite.50",
+          "type": "color",
+          "value": "#F0ECE8",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e63535",
+          "name": "color.palette.graphite.100",
+          "type": "color",
+          "value": "#D8D3CE",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e68c02",
+          "name": "color.palette.graphite.200",
+          "type": "color",
+          "value": "#ADA9A5",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e6facd",
+          "name": "color.palette.graphite.300",
+          "type": "color",
+          "value": "#918B87",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e74210",
+          "name": "color.palette.graphite.400",
+          "type": "color",
+          "value": "#78736F",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e79ce7",
+          "name": "color.palette.graphite.500",
+          "type": "color",
+          "value": "#5B5652",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e82588",
+          "name": "color.palette.graphite.600",
+          "type": "color",
+          "value": "#3B3836",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e88304",
+          "name": "color.palette.graphite.700",
+          "type": "color",
+          "value": "#2B2826",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e8d152",
+          "name": "color.palette.graphite.800",
+          "type": "color",
+          "value": "#22201F",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e9447d",
+          "name": "color.palette.graphite.900",
+          "type": "color",
+          "value": "#171717",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11e99fca",
+          "name": "color.palette.graphite.950",
+          "type": "color",
+          "value": "#131313",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11ea169c",
+          "name": "color.palette.vermilion.50",
+          "type": "color",
+          "value": "#FCECE8",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11ea4031",
+          "name": "color.palette.vermilion.100",
+          "type": "color",
+          "value": "#FAD4CA",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11eafa78",
+          "name": "color.palette.vermilion.200",
+          "type": "color",
+          "value": "#FFB2A2",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11eb5643",
+          "name": "color.palette.vermilion.300",
+          "type": "color",
+          "value": "#FF907B",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11ebc3a2",
+          "name": "color.palette.vermilion.400",
+          "type": "color",
+          "value": "#FF745C",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11ec285b",
+          "name": "color.palette.vermilion.500",
+          "type": "color",
+          "value": "#F34C2C",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11eca5bb",
+          "name": "color.palette.vermilion.600",
+          "type": "color",
+          "value": "#C9361F",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11ed279e",
+          "name": "color.palette.vermilion.700",
+          "type": "color",
+          "value": "#A92B19",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11ed53bb",
+          "name": "color.palette.vermilion.800",
+          "type": "color",
+          "value": "#7D261B",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11edcff2",
+          "name": "color.palette.vermilion.900",
+          "type": "color",
+          "value": "#54251E",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11ee5b98",
+          "name": "color.palette.vermilion.950",
+          "type": "color",
+          "value": "#31231F",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11ee9b79",
+          "name": "color.palette.success.50",
+          "type": "color",
+          "value": "#E8F5ED",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11ef4a81",
+          "name": "color.palette.success.100",
+          "type": "color",
+          "value": "#C3E8D0",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11efebcc",
+          "name": "color.palette.success.300",
+          "type": "color",
+          "value": "#85C99E",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f03ec6",
+          "name": "color.palette.success.500",
+          "type": "color",
+          "value": "#3E9D68",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f081a3",
+          "name": "color.palette.success.700",
+          "type": "color",
+          "value": "#247447",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f120ec",
+          "name": "color.palette.success.900",
+          "type": "color",
+          "value": "#194B32",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f147a2",
+          "name": "color.palette.success.950",
+          "type": "color",
+          "value": "#203228",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f1e427",
+          "name": "color.palette.warning.50",
+          "type": "color",
+          "value": "#FFF2DF",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f258c5",
+          "name": "color.palette.warning.100",
+          "type": "color",
+          "value": "#FCE0B6",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f2db1d",
+          "name": "color.palette.warning.300",
+          "type": "color",
+          "value": "#F1B76D",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f37e38",
+          "name": "color.palette.warning.500",
+          "type": "color",
+          "value": "#D58A2B",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f3c156",
+          "name": "color.palette.warning.700",
+          "type": "color",
+          "value": "#9A580A",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f478bf",
+          "name": "color.palette.warning.900",
+          "type": "color",
+          "value": "#62370D",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f4dbb3",
+          "name": "color.palette.warning.950",
+          "type": "color",
+          "value": "#372B20",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f56849",
+          "name": "color.palette.error.50",
+          "type": "color",
+          "value": "#FDEBED",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f5e402",
+          "name": "color.palette.error.100",
+          "type": "color",
+          "value": "#FAC9D0",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f669ad",
+          "name": "color.palette.error.300",
+          "type": "color",
+          "value": "#FF8791",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f6fc63",
+          "name": "color.palette.error.500",
+          "type": "color",
+          "value": "#E54859",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f763c7",
+          "name": "color.palette.error.700",
+          "type": "color",
+          "value": "#B42331",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f7c5fd",
+          "name": "color.palette.error.900",
+          "type": "color",
+          "value": "#741F29",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f877cd",
+          "name": "color.palette.error.950",
+          "type": "color",
+          "value": "#382327",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f8d1ae",
+          "name": "color.palette.info.50",
+          "type": "color",
+          "value": "#EAF2FF",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11f9534c",
+          "name": "color.palette.info.100",
+          "type": "color",
+          "value": "#C9DDFF",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11fa05c5",
+          "name": "color.palette.info.300",
+          "type": "color",
+          "value": "#82B4FF",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11faa9bf",
+          "name": "color.palette.info.500",
+          "type": "color",
+          "value": "#3E83E8",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11fb37d5",
+          "name": "color.palette.info.700",
+          "type": "color",
+          "value": "#1C5BC5",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11fb8eba",
+          "name": "color.palette.info.900",
+          "type": "color",
+          "value": "#163B7A",
+          "description": ""
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d11fc6486",
+          "name": "color.palette.info.950",
+          "type": "color",
+          "value": "#1D2C40",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "f5220dbc-9e91-800e-8009-294894186964",
+      "name": "core/typography",
+      "active": true,
+      "tokens": [
+        {
+          "id": "f5220dbc-9e91-800e-8009-2948941ae86a",
+          "name": "type.display",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Newsreader"
+            ],
+            "fontSize": "56",
+            "fontWeight": "500",
+            "letterSpacing": "-1",
+            "lineHeight": "114.2857142857%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": "Hero / feature"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-2948bfa00559",
+          "name": "type.heading.page",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Newsreader"
+            ],
+            "fontSize": "40",
+            "fontWeight": "500",
+            "letterSpacing": "-0.6",
+            "lineHeight": "120%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": "Page title"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-2948bfa25ad1",
+          "name": "type.heading.section",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Newsreader"
+            ],
+            "fontSize": "32",
+            "fontWeight": "500",
+            "letterSpacing": "-0.35",
+            "lineHeight": "125%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": "Section heading"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-2948bfa4612f",
+          "name": "type.heading.subsection",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Newsreader"
+            ],
+            "fontSize": "24",
+            "fontWeight": "500",
+            "letterSpacing": "-0.15",
+            "lineHeight": "133.33333333333331%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": "Editorial subsection"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-2948bfa69bd2",
+          "name": "type.title.ui",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Instrument Sans"
+            ],
+            "fontSize": "20",
+            "fontWeight": "600",
+            "letterSpacing": "0",
+            "lineHeight": "140%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": "Card / dialog title"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-2948bfa86ce6",
+          "name": "type.body.large",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Instrument Sans"
+            ],
+            "fontSize": "18",
+            "fontWeight": "400",
+            "letterSpacing": "0",
+            "lineHeight": "155.55555555555557%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": "Intro / comfortable reading"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-2948bfaa0174",
+          "name": "type.body.default",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Instrument Sans"
+            ],
+            "fontSize": "16",
+            "fontWeight": "400",
+            "letterSpacing": "0",
+            "lineHeight": "150%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": "Default body / forms"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-2948bfabc54d",
+          "name": "type.body.compact",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Instrument Sans"
+            ],
+            "fontSize": "14",
+            "fontWeight": "400",
+            "letterSpacing": "0",
+            "lineHeight": "142.85714285714286%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": "Dense interface / table"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-2948bfad8edf",
+          "name": "type.label.default",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Instrument Sans"
+            ],
+            "fontSize": "14",
+            "fontWeight": "500",
+            "letterSpacing": "0",
+            "lineHeight": "142.85714285714286%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": "Buttons / navigation"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-2948bfafaa61",
+          "name": "type.label.small",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Instrument Sans"
+            ],
+            "fontSize": "12",
+            "fontWeight": "500",
+            "letterSpacing": "0",
+            "lineHeight": "133.33333333333331%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": "Compact labels"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-2948bfb1aa32",
+          "name": "type.caption",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Instrument Sans"
+            ],
+            "fontSize": "12",
+            "fontWeight": "400",
+            "letterSpacing": "0",
+            "lineHeight": "133.33333333333331%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": "Supporting metadata"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-2948bfb379ee",
+          "name": "type.editorial.prose",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Newsreader"
+            ],
+            "fontSize": "20",
+            "fontWeight": "400",
+            "letterSpacing": "0",
+            "lineHeight": "150%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": "Optional long-form prose"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-2948bfb54fcb",
+          "name": "type.mono.metric",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "IBM Plex Mono"
+            ],
+            "fontSize": "32",
+            "fontWeight": "500",
+            "letterSpacing": "0",
+            "lineHeight": "125%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": "Technical metric"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-2948bfb75dbf",
+          "name": "type.mono.code",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "IBM Plex Mono"
+            ],
+            "fontSize": "14",
+            "fontWeight": "400",
+            "letterSpacing": "0",
+            "lineHeight": "142.85714285714286%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": "Code / logs / IDs"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-2948bfb9aff1",
+          "name": "type.mono.meta",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "IBM Plex Mono"
+            ],
+            "fontSize": "12",
+            "fontWeight": "400",
+            "letterSpacing": "0",
+            "lineHeight": "150%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": "Technical metadata"
+        },
+        {
+          "id": "147f76d7-a6bc-8046-8009-29a170546bfa",
+          "name": "type.link.default",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Instrument Sans"
+            ],
+            "fontSize": "16",
+            "fontWeight": "400",
+            "letterSpacing": "0",
+            "lineHeight": "150%",
+            "textCase": "none",
+            "textDecoration": "underline"
+          },
+          "description": ""
+        },
+        {
+          "id": "147f76d7-a6bc-8046-8009-29a17d1c03ad",
+          "name": "type.link.compact",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Instrument Sans"
+            ],
+            "fontSize": "14",
+            "fontWeight": "400",
+            "letterSpacing": "0",
+            "lineHeight": "142.85714285714286%",
+            "textCase": "none",
+            "textDecoration": "underline"
+          },
+          "description": ""
+        },
+        {
+          "id": "147f76d7-a6bc-8046-8009-29a17d1ea039",
+          "name": "type.link.large",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Instrument Sans"
+            ],
+            "fontSize": "18",
+            "fontWeight": "400",
+            "letterSpacing": "0",
+            "lineHeight": "155.55555555555557%",
+            "textCase": "none",
+            "textDecoration": "underline"
+          },
+          "description": ""
+        },
+        {
+          "id": "3836ed32-6936-803f-8009-2ab20ff5ee9b",
+          "name": "type.label.strong",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Instrument Sans"
+            ],
+            "fontSize": "14",
+            "fontWeight": "600",
+            "letterSpacing": "0",
+            "lineHeight": "142.85714285714286%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": ""
+        },
+        {
+          "id": "3836ed32-6936-803f-8009-2ab210002ac8",
+          "name": "type.label.large-strong",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Instrument Sans"
+            ],
+            "fontSize": "16",
+            "fontWeight": "600",
+            "letterSpacing": "0",
+            "lineHeight": "150%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "description": ""
+        },
+        {
+          "id": "3836ed32-6936-803f-8009-2acc16e63416",
+          "name": "type.link.compact-medium",
+          "type": "typography",
+          "value": {
+            "fontFamily": [
+              "Instrument Sans"
+            ],
+            "fontSize": "14",
+            "fontWeight": "500",
+            "letterSpacing": "0",
+            "lineHeight": "142.85714285714286%",
+            "textCase": "none",
+            "textDecoration": "underline"
+          },
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "f5220dbc-9e91-800e-8009-294df9c96a62",
+      "name": "core/spacing",
+      "active": true,
+      "tokens": [
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9cb3734",
+          "name": "space.0",
+          "type": "spacing",
+          "value": "0",
+          "description": "Spacing primitive, 0px"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9ce2c11",
+          "name": "space.2",
+          "type": "spacing",
+          "value": "2",
+          "description": "Spacing primitive, 2px"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9d07f4c",
+          "name": "space.4",
+          "type": "spacing",
+          "value": "4",
+          "description": "Spacing primitive, 4px"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9d296ec",
+          "name": "space.8",
+          "type": "spacing",
+          "value": "8",
+          "description": "Spacing primitive, 8px"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9d4a0c3",
+          "name": "space.12",
+          "type": "spacing",
+          "value": "12",
+          "description": "Spacing primitive, 12px"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9d65387",
+          "name": "space.16",
+          "type": "spacing",
+          "value": "16",
+          "description": "Spacing primitive, 16px"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9d8bd1a",
+          "name": "space.20",
+          "type": "spacing",
+          "value": "20",
+          "description": "Spacing primitive, 20px"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9da9394",
+          "name": "space.24",
+          "type": "spacing",
+          "value": "24",
+          "description": "Spacing primitive, 24px"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9dc9e97",
+          "name": "space.32",
+          "type": "spacing",
+          "value": "32",
+          "description": "Spacing primitive, 32px"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9de944f",
+          "name": "space.40",
+          "type": "spacing",
+          "value": "40",
+          "description": "Spacing primitive, 40px"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9e0bd39",
+          "name": "space.48",
+          "type": "spacing",
+          "value": "48",
+          "description": "Spacing primitive, 48px"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9e26b5d",
+          "name": "space.64",
+          "type": "spacing",
+          "value": "64",
+          "description": "Spacing primitive, 64px"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9e49139",
+          "name": "space.80",
+          "type": "spacing",
+          "value": "80",
+          "description": "Spacing primitive, 80px"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9e6804e",
+          "name": "space.96",
+          "type": "spacing",
+          "value": "96",
+          "description": "Spacing primitive, 96px"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9e8d852",
+          "name": "layout.mobile.margin",
+          "type": "spacing",
+          "value": "{space.16}",
+          "description": "Responsive layout margin"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9eb0f16",
+          "name": "layout.mobile.gutter",
+          "type": "spacing",
+          "value": "{space.16}",
+          "description": "Responsive layout gutter"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9ed7c51",
+          "name": "layout.tablet.margin",
+          "type": "spacing",
+          "value": "{space.24}",
+          "description": "Responsive layout margin"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9efae29",
+          "name": "layout.tablet.gutter",
+          "type": "spacing",
+          "value": "{space.24}",
+          "description": "Responsive layout gutter"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9f23d1f",
+          "name": "layout.desktop.margin",
+          "type": "spacing",
+          "value": "{space.32}",
+          "description": "Responsive layout margin"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9f491ef",
+          "name": "layout.desktop.gutter",
+          "type": "spacing",
+          "value": "{space.24}",
+          "description": "Responsive layout gutter"
+        }
+      ]
+    },
+    {
+      "id": "f5220dbc-9e91-800e-8009-294df9f5fc45",
+      "name": "core/sizing",
+      "active": true,
+      "tokens": [
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9f67764",
+          "name": "size.control.sm",
+          "type": "sizing",
+          "value": "32",
+          "description": "control compact / small"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9f7f9db",
+          "name": "size.control.md",
+          "type": "sizing",
+          "value": "40",
+          "description": "control default / medium"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9f90888",
+          "name": "size.control.lg",
+          "type": "sizing",
+          "value": "48",
+          "description": "control comfortable / large"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9fabd99",
+          "name": "size.icon.sm",
+          "type": "sizing",
+          "value": "16",
+          "description": "icon compact / small"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9fc49e7",
+          "name": "size.icon.md",
+          "type": "sizing",
+          "value": "20",
+          "description": "icon default / medium"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9fe0e1e",
+          "name": "size.icon.lg",
+          "type": "sizing",
+          "value": "24",
+          "description": "icon comfortable / large"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294df9ffc423",
+          "name": "size.row.sm",
+          "type": "sizing",
+          "value": "32",
+          "description": "row compact / small"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294dfa01bde8",
+          "name": "size.row.md",
+          "type": "sizing",
+          "value": "40",
+          "description": "row default / medium"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294dfa0348e8",
+          "name": "size.row.lg",
+          "type": "sizing",
+          "value": "48",
+          "description": "row comfortable / large"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294dfa055387",
+          "name": "size.target.pointer",
+          "type": "sizing",
+          "value": "24",
+          "description": "Minimum pointer target guideline"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294dfa075093",
+          "name": "size.target.touch",
+          "type": "sizing",
+          "value": "48",
+          "description": "Recommended touch target"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294dfa092408",
+          "name": "size.content.max",
+          "type": "sizing",
+          "value": "1280",
+          "description": "General content max width"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294dfa0b3d36",
+          "name": "size.reading.max",
+          "type": "sizing",
+          "value": "720",
+          "description": "Prose max width"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294dfa0d74b7",
+          "name": "layout.mobile.columns",
+          "type": "number",
+          "value": "4",
+          "description": "Grid column count"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294dfa0fa2b7",
+          "name": "layout.tablet.columns",
+          "type": "number",
+          "value": "8",
+          "description": "Grid column count"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294dfa11bd49",
+          "name": "layout.desktop.columns",
+          "type": "number",
+          "value": "12",
+          "description": "Grid column count"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294dfa13c16c",
+          "name": "layout.tablet.min",
+          "type": "number",
+          "value": "640",
+          "description": "Responsive breakpoint, px"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-294dfa167aa6",
+          "name": "layout.desktop.min",
+          "type": "number",
+          "value": "1024",
+          "description": "Responsive breakpoint, px"
+        }
+      ]
+    },
+    {
+      "id": "68c87756-e445-80cf-8009-2965f14967ed",
+      "name": "core/geometry",
+      "active": true,
+      "tokens": [
+        {
+          "id": "68c87756-e445-80cf-8009-2965f14b7f9c",
+          "name": "radius.none",
+          "type": "borderRadius",
+          "value": "0",
+          "description": "Sharp geometry"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-2965f1a8f82a",
+          "name": "radius.xs",
+          "type": "borderRadius",
+          "value": "1",
+          "description": "Optical rounding"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-2965f1aac103",
+          "name": "radius.sm",
+          "type": "borderRadius",
+          "value": "2",
+          "description": "Subtle rounding"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-2965f1acf4c1",
+          "name": "radius.md",
+          "type": "borderRadius",
+          "value": "4",
+          "description": "Soft minimal rounding"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-2965f1aea8f4",
+          "name": "radius.lg",
+          "type": "borderRadius",
+          "value": "8",
+          "description": "Available for future applications"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-2965f1b06490",
+          "name": "radius.xl",
+          "type": "borderRadius",
+          "value": "12",
+          "description": "Available for future applications"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-2965f1b21f89",
+          "name": "radius.full",
+          "type": "borderRadius",
+          "value": "9999",
+          "description": "Full rounding; renderer clamps to available geometry"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-2965f1b42abc",
+          "name": "border.width.none",
+          "type": "borderWidth",
+          "value": "0",
+          "description": "No outline"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-2965f1b66ff0",
+          "name": "border.width.default",
+          "type": "borderWidth",
+          "value": "1",
+          "description": "Standard outline"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-2965f1b8747e",
+          "name": "border.width.strong",
+          "type": "borderWidth",
+          "value": "2",
+          "description": "Focus or deliberate emphasis"
+        }
+      ]
+    },
+    {
+      "id": "f5220dbc-9e91-800e-8009-293d2018682e",
+      "name": "accent/vermilion",
+      "active": true,
+      "tokens": [
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d201a114c",
+          "name": "color.choice.accent.base",
+          "type": "color",
+          "value": "{color.palette.vermilion.500}",
+          "description": "Configurable accent base"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d201b451f",
+          "name": "color.choice.accent.light.graphic",
+          "type": "color",
+          "value": "{color.palette.vermilion.500}",
+          "description": "Selection stripe and highlights (light)"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d201c5284",
+          "name": "color.choice.accent.dark.graphic",
+          "type": "color",
+          "value": "{color.palette.vermilion.400}",
+          "description": "Selection stripe and highlights (dark)"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d201d6977",
+          "name": "color.choice.accent.light.text.default",
+          "type": "color",
+          "value": "{color.palette.vermilion.600}",
+          "description": "Link or selected text (light)"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d201e41f6",
+          "name": "color.choice.accent.dark.text.default",
+          "type": "color",
+          "value": "{color.palette.vermilion.400}",
+          "description": "Link or selected text (dark)"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d201f1917",
+          "name": "color.choice.accent.light.text.hover",
+          "type": "color",
+          "value": "{color.palette.vermilion.700}",
+          "description": "Hovered accent text (light)"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d201ff83a",
+          "name": "color.choice.accent.dark.text.hover",
+          "type": "color",
+          "value": "{color.palette.vermilion.300}",
+          "description": "Hovered accent text (dark)"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2020ec9a",
+          "name": "color.choice.accent.light.text.pressed",
+          "type": "color",
+          "value": "{color.palette.vermilion.800}",
+          "description": "Pressed accent text (light)"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d20219f24",
+          "name": "color.choice.accent.dark.text.pressed",
+          "type": "color",
+          "value": "{color.palette.vermilion.200}",
+          "description": "Pressed accent text (dark)"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d202241b6",
+          "name": "color.choice.accent.light.surface",
+          "type": "color",
+          "value": "{color.palette.vermilion.50}",
+          "description": "Tinted selection background (light)"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d20235848",
+          "name": "color.choice.accent.dark.surface",
+          "type": "color",
+          "value": "{color.palette.vermilion.950}",
+          "description": "Tinted selection background (dark)"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d20240244",
+          "name": "color.choice.accent.light.solid",
+          "type": "color",
+          "value": "{color.palette.vermilion.600}",
+          "description": "Optional solid accent action (light)"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2024d16d",
+          "name": "color.choice.accent.dark.solid",
+          "type": "color",
+          "value": "{color.palette.vermilion.400}",
+          "description": "Optional solid accent action (dark)"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d20258a87",
+          "name": "color.choice.accent.light.on-solid",
+          "type": "color",
+          "value": "{color.palette.neutral.0}",
+          "description": "Text on solid accent (light)"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2026796d",
+          "name": "color.choice.accent.dark.on-solid",
+          "type": "color",
+          "value": "{color.palette.graphite.900}",
+          "description": "Text on solid accent (dark)"
+        }
+      ]
+    },
+    {
+      "id": "f5220dbc-9e91-800e-8009-293d2e193ed5",
+      "name": "minimal/light",
+      "active": true,
+      "tokens": [
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e1a64cf",
+          "name": "color.bg.canvas",
+          "type": "color",
+          "value": "{color.palette.neutral.50}",
+          "description": "Main application canvas"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e1bac6f",
+          "name": "color.bg.sidebar",
+          "type": "color",
+          "value": "{color.palette.neutral.100}",
+          "description": "Navigation and side rails"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e1ca67d",
+          "name": "color.bg.surface",
+          "type": "color",
+          "value": "{color.palette.neutral.0}",
+          "description": "Cards, fields and content panels"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e1d6feb",
+          "name": "color.bg.subtle",
+          "type": "color",
+          "value": "{color.palette.neutral.100}",
+          "description": "Muted content blocks"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e1e4be4",
+          "name": "color.bg.raised",
+          "type": "color",
+          "value": "{color.palette.neutral.0}",
+          "description": "Menu and dialog surfaces"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e1f59fb",
+          "name": "color.bg.inverse",
+          "type": "color",
+          "value": "{color.palette.neutral.900}",
+          "description": "Inverted callouts"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e206c23",
+          "name": "color.bg.scrim",
+          "type": "color",
+          "value": "{color.palette.neutral.1000}",
+          "description": "Overlay base; opacity separate"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e213774",
+          "name": "color.text.primary",
+          "type": "color",
+          "value": "{color.palette.neutral.900}",
+          "description": "Main text, titles and labels"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e21d5a2",
+          "name": "color.text.secondary",
+          "type": "color",
+          "value": "{color.palette.neutral.600}",
+          "description": "Supporting text and metadata"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e22a404",
+          "name": "color.text.placeholder",
+          "type": "color",
+          "value": "{color.palette.neutral.600}",
+          "description": "Empty-field helper text"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e235cbb",
+          "name": "color.text.disabled",
+          "type": "color",
+          "value": "{color.palette.neutral.400}",
+          "description": "Unavailable controls only"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e243565",
+          "name": "color.text.inverse",
+          "type": "color",
+          "value": "{color.palette.neutral.0}",
+          "description": "Text on inverse backgrounds"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e24f4a1",
+          "name": "color.border.subtle",
+          "type": "color",
+          "value": "{color.palette.neutral.200}",
+          "description": "Decorative separators"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e259e2e",
+          "name": "color.border.control",
+          "type": "color",
+          "value": "{color.palette.neutral.500}",
+          "description": "Essential input / control boundary"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e266603",
+          "name": "color.border.strong",
+          "type": "color",
+          "value": "{color.palette.neutral.600}",
+          "description": "Higher-contrast structural boundary"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e2702d9",
+          "name": "color.border.focus",
+          "type": "color",
+          "value": "{color.choice.accent.light.text.default}",
+          "description": "Visible keyboard focus indicator"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e27f9d2",
+          "name": "color.accent.base",
+          "type": "color",
+          "value": "{color.choice.accent.base}",
+          "description": "Original accent / brand anchor"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e28eb30",
+          "name": "color.accent.graphic",
+          "type": "color",
+          "value": "{color.choice.accent.light.graphic}",
+          "description": "Selection stripe and highlights"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e2986b8",
+          "name": "color.accent.text.default",
+          "type": "color",
+          "value": "{color.choice.accent.light.text.default}",
+          "description": "Link or selected text"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e2a2111",
+          "name": "color.accent.text.hover",
+          "type": "color",
+          "value": "{color.choice.accent.light.text.hover}",
+          "description": "Hovered accent text"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e2aea59",
+          "name": "color.accent.text.pressed",
+          "type": "color",
+          "value": "{color.choice.accent.light.text.pressed}",
+          "description": "Pressed accent text"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e2babd6",
+          "name": "color.accent.surface",
+          "type": "color",
+          "value": "{color.choice.accent.light.surface}",
+          "description": "Tinted selection background"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e2c287a",
+          "name": "color.accent.solid",
+          "type": "color",
+          "value": "{color.choice.accent.light.solid}",
+          "description": "Optional solid accent action"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e2cf3ff",
+          "name": "color.accent.on-solid",
+          "type": "color",
+          "value": "{color.choice.accent.light.on-solid}",
+          "description": "Text on solid accent"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e2d8919",
+          "name": "color.action.primary.bg.default",
+          "type": "color",
+          "value": "{color.palette.neutral.900}",
+          "description": "Neutral primary action"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e2e5909",
+          "name": "color.action.primary.bg.hover",
+          "type": "color",
+          "value": "{color.palette.neutral.800}",
+          "description": "Primary hover"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e2ee05b",
+          "name": "color.action.primary.bg.pressed",
+          "type": "color",
+          "value": "{color.palette.neutral.700}",
+          "description": "Primary pressed"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e2f99fe",
+          "name": "color.action.primary.fg",
+          "type": "color",
+          "value": "{color.palette.neutral.0}",
+          "description": "Primary text and icons"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e307e79",
+          "name": "color.action.quiet.bg.hover",
+          "type": "color",
+          "value": "{color.palette.neutral.100}",
+          "description": "Outlined / ghost action hover"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e311a29",
+          "name": "color.action.quiet.bg.pressed",
+          "type": "color",
+          "value": "{color.palette.neutral.200}",
+          "description": "Outlined / ghost action pressed"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e31b8e1",
+          "name": "color.action.quiet.fg",
+          "type": "color",
+          "value": "{color.palette.neutral.900}",
+          "description": "Outlined / ghost text and icons"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e325d92",
+          "name": "color.action.disabled.bg",
+          "type": "color",
+          "value": "{color.palette.neutral.200}",
+          "description": "Disabled action background"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e3308b5",
+          "name": "color.action.disabled.fg",
+          "type": "color",
+          "value": "{color.palette.neutral.500}",
+          "description": "Disabled action text"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e33cd98",
+          "name": "color.status.success.text",
+          "type": "color",
+          "value": "{color.palette.success.700}",
+          "description": "Text and icon"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e34c1f3",
+          "name": "color.status.success.surface",
+          "type": "color",
+          "value": "{color.palette.success.50}",
+          "description": "Tinted feedback background"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e357ab8",
+          "name": "color.status.success.border",
+          "type": "color",
+          "value": "{color.palette.success.700}",
+          "description": "Strong status boundary"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e360a67",
+          "name": "color.status.warning.text",
+          "type": "color",
+          "value": "{color.palette.warning.700}",
+          "description": "Text and icon"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e36f5f5",
+          "name": "color.status.warning.surface",
+          "type": "color",
+          "value": "{color.palette.warning.50}",
+          "description": "Tinted feedback background"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e37b4f3",
+          "name": "color.status.warning.border",
+          "type": "color",
+          "value": "{color.palette.warning.700}",
+          "description": "Strong status boundary"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e386312",
+          "name": "color.status.error.text",
+          "type": "color",
+          "value": "{color.palette.error.700}",
+          "description": "Text and icon"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e38d1f8",
+          "name": "color.status.error.surface",
+          "type": "color",
+          "value": "{color.palette.error.50}",
+          "description": "Tinted feedback background"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e39af57",
+          "name": "color.status.error.border",
+          "type": "color",
+          "value": "{color.palette.error.700}",
+          "description": "Strong status boundary"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e3a785c",
+          "name": "color.status.info.text",
+          "type": "color",
+          "value": "{color.palette.info.700}",
+          "description": "Text and icon"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e3b28c7",
+          "name": "color.status.info.surface",
+          "type": "color",
+          "value": "{color.palette.info.50}",
+          "description": "Tinted feedback background"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d2e3bdb79",
+          "name": "color.status.info.border",
+          "type": "color",
+          "value": "{color.palette.info.700}",
+          "description": "Strong status boundary"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-296aa3159c58",
+          "name": "elevation.low",
+          "type": "shadow",
+          "value": [
+            {
+              "offsetX": "0",
+              "offsetY": "1",
+              "blur": "3",
+              "spread": "0",
+              "color": "rgba(0, 0, 0, 0.08)",
+              "inset": false
+            }
+          ],
+          "description": "E1 — restrained contact shadow"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-296aafcf9328",
+          "name": "elevation.none",
+          "type": "shadow",
+          "value": [
+            {
+              "offsetX": "0",
+              "offsetY": "0",
+              "blur": "0",
+              "spread": "0",
+              "color": "rgba(0, 0, 0, 0)",
+              "inset": false
+            }
+          ],
+          "description": "E0 — flat; visually no shadow"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-296aafd9b106",
+          "name": "elevation.medium",
+          "type": "shadow",
+          "value": [
+            {
+              "offsetX": "0",
+              "offsetY": "4",
+              "blur": "12",
+              "spread": "0",
+              "color": "rgba(0, 0, 0, 0.1)",
+              "inset": false
+            }
+          ],
+          "description": "E2 — floating shadow"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-296aafdf37fc",
+          "name": "elevation.high",
+          "type": "shadow",
+          "value": [
+            {
+              "offsetX": "0",
+              "offsetY": "8",
+              "blur": "24",
+              "spread": "0",
+              "color": "rgba(0, 0, 0, 0.14)",
+              "inset": false
+            }
+          ],
+          "description": "E3 — high overlay shadow"
+        },
+        {
+          "id": "147f76d7-a6bc-8046-8009-29781f43fb05",
+          "name": "color.action.soft.bg.pressed",
+          "type": "color",
+          "value": "{color.palette.neutral.300}",
+          "description": ""
+        },
+        {
+          "id": "147f76d7-a6bc-8046-8009-297a3a7918ff",
+          "name": "focus.ring",
+          "type": "shadow",
+          "value": [
+            {
+              "offsetX": "0",
+              "offsetY": "0",
+              "blur": "0",
+              "spread": "4",
+              "color": "{color.border.focus}",
+              "inset": false
+            },
+            {
+              "offsetX": "0",
+              "offsetY": "0",
+              "blur": "0",
+              "spread": "2",
+              "color": "{color.bg.canvas}",
+              "inset": false
+            }
+          ],
+          "description": ""
+        },
+        {
+          "id": "2541e6eb-d571-8018-8009-2a9a52ed7a04",
+          "name": "opacity.scrim",
+          "type": "opacity",
+          "value": "0.32",
+          "description": ""
+        },
+        {
+          "id": "3836ed32-6936-803f-8009-2ac160526be5",
+          "name": "color.accent.surface-hover",
+          "type": "color",
+          "value": "#FADFD9",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "f5220dbc-9e91-800e-8009-293d38b229a7",
+      "name": "minimal/dark",
+      "active": false,
+      "tokens": [
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38b2ae15",
+          "name": "color.bg.canvas",
+          "type": "color",
+          "value": "{color.palette.graphite.900}",
+          "description": "Main application canvas"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38b44341",
+          "name": "color.bg.sidebar",
+          "type": "color",
+          "value": "{color.palette.graphite.950}",
+          "description": "Navigation and side rails"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38b594b9",
+          "name": "color.bg.surface",
+          "type": "color",
+          "value": "{color.palette.graphite.800}",
+          "description": "Cards, fields and content panels"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38b6fe79",
+          "name": "color.bg.subtle",
+          "type": "color",
+          "value": "{color.palette.graphite.700}",
+          "description": "Muted content blocks"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38b7d6ac",
+          "name": "color.bg.raised",
+          "type": "color",
+          "value": "{color.palette.graphite.700}",
+          "description": "Menu and dialog surfaces"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38b8f4de",
+          "name": "color.bg.inverse",
+          "type": "color",
+          "value": "{color.palette.graphite.50}",
+          "description": "Inverted callouts"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38b9ce22",
+          "name": "color.bg.scrim",
+          "type": "color",
+          "value": "{color.palette.neutral.1000}",
+          "description": "Overlay base; opacity separate"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38badf71",
+          "name": "color.text.primary",
+          "type": "color",
+          "value": "{color.palette.graphite.50}",
+          "description": "Main text, titles and labels"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38bbc51c",
+          "name": "color.text.secondary",
+          "type": "color",
+          "value": "{color.palette.graphite.200}",
+          "description": "Supporting text and metadata"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38bcb8bb",
+          "name": "color.text.placeholder",
+          "type": "color",
+          "value": "{color.palette.graphite.200}",
+          "description": "Empty-field helper text"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38bd870a",
+          "name": "color.text.disabled",
+          "type": "color",
+          "value": "{color.palette.graphite.400}",
+          "description": "Unavailable controls only"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38be6a59",
+          "name": "color.text.inverse",
+          "type": "color",
+          "value": "{color.palette.graphite.900}",
+          "description": "Text on inverse backgrounds"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38bf61e3",
+          "name": "color.border.subtle",
+          "type": "color",
+          "value": "{color.palette.graphite.600}",
+          "description": "Decorative separators"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38c00ab5",
+          "name": "color.border.control",
+          "type": "color",
+          "value": "{color.palette.graphite.400}",
+          "description": "Essential input / control boundary"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38c0f091",
+          "name": "color.border.strong",
+          "type": "color",
+          "value": "{color.palette.graphite.300}",
+          "description": "Higher-contrast structural boundary"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38c1aeae",
+          "name": "color.border.focus",
+          "type": "color",
+          "value": "{color.choice.accent.dark.text.default}",
+          "description": "Visible keyboard focus indicator"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38c28737",
+          "name": "color.accent.base",
+          "type": "color",
+          "value": "{color.choice.accent.base}",
+          "description": "Original accent / brand anchor"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38c3487a",
+          "name": "color.accent.graphic",
+          "type": "color",
+          "value": "{color.choice.accent.dark.graphic}",
+          "description": "Selection stripe and highlights"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38c47cf3",
+          "name": "color.accent.text.default",
+          "type": "color",
+          "value": "{color.choice.accent.dark.text.default}",
+          "description": "Link or selected text"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38c505ef",
+          "name": "color.accent.text.hover",
+          "type": "color",
+          "value": "{color.choice.accent.dark.text.hover}",
+          "description": "Hovered accent text"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38c5f8bc",
+          "name": "color.accent.text.pressed",
+          "type": "color",
+          "value": "{color.choice.accent.dark.text.pressed}",
+          "description": "Pressed accent text"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38c68ecc",
+          "name": "color.accent.surface",
+          "type": "color",
+          "value": "{color.choice.accent.dark.surface}",
+          "description": "Tinted selection background"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38c76961",
+          "name": "color.accent.solid",
+          "type": "color",
+          "value": "{color.choice.accent.dark.solid}",
+          "description": "Optional solid accent action"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38c81ed0",
+          "name": "color.accent.on-solid",
+          "type": "color",
+          "value": "{color.choice.accent.dark.on-solid}",
+          "description": "Text on solid accent"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38c8b0b1",
+          "name": "color.action.primary.bg.default",
+          "type": "color",
+          "value": "{color.palette.graphite.50}",
+          "description": "Neutral primary action"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38c979bf",
+          "name": "color.action.primary.bg.hover",
+          "type": "color",
+          "value": "{color.palette.graphite.100}",
+          "description": "Primary hover"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38ca0959",
+          "name": "color.action.primary.bg.pressed",
+          "type": "color",
+          "value": "{color.palette.graphite.200}",
+          "description": "Primary pressed"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38cac13f",
+          "name": "color.action.primary.fg",
+          "type": "color",
+          "value": "{color.palette.graphite.900}",
+          "description": "Primary text and icons"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38cba7a6",
+          "name": "color.action.quiet.bg.hover",
+          "type": "color",
+          "value": "{color.palette.graphite.700}",
+          "description": "Outlined / ghost action hover"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38cc32ac",
+          "name": "color.action.quiet.bg.pressed",
+          "type": "color",
+          "value": "{color.palette.graphite.600}",
+          "description": "Outlined / ghost action pressed"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38cce658",
+          "name": "color.action.quiet.fg",
+          "type": "color",
+          "value": "{color.palette.graphite.50}",
+          "description": "Outlined / ghost text and icons"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38cd91d3",
+          "name": "color.action.disabled.bg",
+          "type": "color",
+          "value": "{color.palette.graphite.700}",
+          "description": "Disabled action background"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38ce62b2",
+          "name": "color.action.disabled.fg",
+          "type": "color",
+          "value": "{color.palette.graphite.400}",
+          "description": "Disabled action text"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38cf6f14",
+          "name": "color.status.success.text",
+          "type": "color",
+          "value": "{color.palette.success.300}",
+          "description": "Text and icon"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38d03145",
+          "name": "color.status.success.surface",
+          "type": "color",
+          "value": "{color.palette.success.950}",
+          "description": "Tinted feedback background"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38d0eb95",
+          "name": "color.status.success.border",
+          "type": "color",
+          "value": "{color.palette.success.300}",
+          "description": "Strong status boundary"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38d1ac17",
+          "name": "color.status.warning.text",
+          "type": "color",
+          "value": "{color.palette.warning.300}",
+          "description": "Text and icon"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38d25073",
+          "name": "color.status.warning.surface",
+          "type": "color",
+          "value": "{color.palette.warning.950}",
+          "description": "Tinted feedback background"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38d32394",
+          "name": "color.status.warning.border",
+          "type": "color",
+          "value": "{color.palette.warning.300}",
+          "description": "Strong status boundary"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38d3c0d2",
+          "name": "color.status.error.text",
+          "type": "color",
+          "value": "{color.palette.error.300}",
+          "description": "Text and icon"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38d4937f",
+          "name": "color.status.error.surface",
+          "type": "color",
+          "value": "{color.palette.error.950}",
+          "description": "Tinted feedback background"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38d55cf9",
+          "name": "color.status.error.border",
+          "type": "color",
+          "value": "{color.palette.error.300}",
+          "description": "Strong status boundary"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38d5cad9",
+          "name": "color.status.info.text",
+          "type": "color",
+          "value": "{color.palette.info.300}",
+          "description": "Text and icon"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38d6932d",
+          "name": "color.status.info.surface",
+          "type": "color",
+          "value": "{color.palette.info.950}",
+          "description": "Tinted feedback background"
+        },
+        {
+          "id": "f5220dbc-9e91-800e-8009-293d38d7a000",
+          "name": "color.status.info.border",
+          "type": "color",
+          "value": "{color.palette.info.300}",
+          "description": "Strong status boundary"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-296aafe3d24b",
+          "name": "elevation.none",
+          "type": "shadow",
+          "value": [
+            {
+              "offsetX": "0",
+              "offsetY": "0",
+              "blur": "0",
+              "spread": "0",
+              "color": "rgba(0, 0, 0, 0)",
+              "inset": false
+            }
+          ],
+          "description": "E0 — flat; visually no shadow"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-296aafe87bc7",
+          "name": "elevation.low",
+          "type": "shadow",
+          "value": [
+            {
+              "offsetX": "0",
+              "offsetY": "1",
+              "blur": "3",
+              "spread": "0",
+              "color": "rgba(0, 0, 0, 0.24)",
+              "inset": false
+            }
+          ],
+          "description": "E1 — restrained contact shadow"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-296aafed150a",
+          "name": "elevation.medium",
+          "type": "shadow",
+          "value": [
+            {
+              "offsetX": "0",
+              "offsetY": "4",
+              "blur": "12",
+              "spread": "0",
+              "color": "rgba(0, 0, 0, 0.32)",
+              "inset": false
+            }
+          ],
+          "description": "E2 — floating shadow"
+        },
+        {
+          "id": "68c87756-e445-80cf-8009-296aaff1cabc",
+          "name": "elevation.high",
+          "type": "shadow",
+          "value": [
+            {
+              "offsetX": "0",
+              "offsetY": "8",
+              "blur": "24",
+              "spread": "0",
+              "color": "rgba(0, 0, 0, 0.44)",
+              "inset": false
+            }
+          ],
+          "description": "E3 — high overlay shadow"
+        },
+        {
+          "id": "147f76d7-a6bc-8046-8009-29781f497cee",
+          "name": "color.action.soft.bg.pressed",
+          "type": "color",
+          "value": "{color.palette.graphite.500}",
+          "description": ""
+        },
+        {
+          "id": "147f76d7-a6bc-8046-8009-297a3a7f2c21",
+          "name": "focus.ring",
+          "type": "shadow",
+          "value": [
+            {
+              "offsetX": "0",
+              "offsetY": "0",
+              "blur": "0",
+              "spread": "4",
+              "color": "{color.border.focus}",
+              "inset": false
+            },
+            {
+              "offsetX": "0",
+              "offsetY": "0",
+              "blur": "0",
+              "spread": "2",
+              "color": "{color.bg.canvas}",
+              "inset": false
+            }
+          ],
+          "description": ""
+        },
+        {
+          "id": "2541e6eb-d571-8018-8009-2a9a52f56450",
+          "name": "opacity.scrim",
+          "type": "opacity",
+          "value": "0.56",
+          "description": ""
+        },
+        {
+          "id": "3836ed32-6936-803f-8009-2ac1605993b2",
+          "name": "color.accent.surface-hover",
+          "type": "color",
+          "value": "#422D27",
+          "description": ""
+        }
+      ]
+    }
+  ]
+}
