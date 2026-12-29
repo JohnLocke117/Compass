@@ -1,4 +1,4 @@
-import { Combobox } from "compass-ui"
+import { Combobox } from "@johnlocke117/compass-ui"
 const options = [
   { value: "en", label: "English" },
   { value: "fr", label: "French" },

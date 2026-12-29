@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import "../host.css"
-import "compass-ui/styles.css"
-import "compass-ui/fonts.css"
+import "@johnlocke117/compass-ui/styles.css"
+import "@johnlocke117/compass-ui/fonts.css"
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (

@@ -32,6 +32,24 @@ try {
   )
   const archive = join(temp, pack.filename)
   inspectArchive(pack, archive)
+  const minimum = join(temp, "react-minimum")
+  mkdirSync(minimum)
+  copyFileSync(join(fixtures, "shared/verify.mjs"), join(minimum, "verify.mjs"))
+  run(
+    minimum,
+    "npm",
+    "install",
+    "--prefix",
+    minimum,
+    "--ignore-scripts",
+    "--no-save",
+    "--no-audit",
+    "--no-fund",
+    archive,
+    "react@19.0.0",
+    "react-dom@19.0.0",
+  )
+  run(minimum, process.execPath, "verify.mjs")
   for (const name of apps) {
     const cwd = join(temp, name)
     install(name)

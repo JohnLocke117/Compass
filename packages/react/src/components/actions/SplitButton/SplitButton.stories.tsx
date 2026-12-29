@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { SplitButton } from "compass-ui"
+import { SplitButton } from "@johnlocke117/compass-ui"
 export default { title: "Components/Actions/SplitButton", component: SplitButton }
 function Exports() {
   const [result, setResult] = useState("")

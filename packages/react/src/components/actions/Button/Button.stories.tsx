@@ -2,7 +2,7 @@ import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ArrowRight, Plus, Save } from "lucide-react"
 import * as Dialog from "@radix-ui/react-dialog"
-import { Button, CompassScope } from "compass-ui"
+import { Button, CompassScope } from "@johnlocke117/compass-ui"
 import story from "./Button.stories.module.css"
 
 const appearances = ["primary", "secondary", "soft", "quiet"] as const

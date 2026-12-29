@@ -1,4 +1,4 @@
-import { Breadcrumbs } from "compass-ui"
+import { Breadcrumbs } from "@johnlocke117/compass-ui"
 export default { title: "Components/Navigation/Breadcrumbs" }
 const ancestors = [
   { label: "Home", href: "#home" },

@@ -1,4 +1,4 @@
-import { ToggleButton } from "compass-ui"
+import { ToggleButton } from "@johnlocke117/compass-ui"
 import { Pin } from "lucide-react"
 export default { title: "Components/Actions/ToggleButton", component: ToggleButton }
 export const Options = {

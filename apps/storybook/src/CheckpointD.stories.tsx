@@ -12,7 +12,7 @@ import {
   Toast,
   ToastProvider,
   useCompass,
-} from "compass-ui"
+} from "@johnlocke117/compass-ui"
 import { Folder } from "lucide-react"
 import s from "./Checkpoint.module.css"
 

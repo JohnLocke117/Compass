@@ -3,8 +3,8 @@
 Use IconButton for a single action with a familiar glyph, such as copying a link or refreshing a list. Use Button when a visible label would make the action clearer. Use a link for navigation.
 
 ```tsx
-import { IconButton } from "compass-ui"
-import "compass-ui/styles.css"
+import { IconButton } from "@johnlocke117/compass-ui"
+import "@johnlocke117/compass-ui/styles.css"
 import { RefreshCw } from "lucide-react"
 
 export function Refresh({ busy, onRefresh }: { busy: boolean; onRefresh: () => void }) {
@@ -21,7 +21,7 @@ export function Refresh({ busy, onRefresh }: { busy: boolean; onRefresh: () => v
 
 ## API
 
-Import `IconButtonProps` from `compass-ui`. The component renders a native button and forwards its ref, attributes, classes and handlers. It defaults to `type="button"`. Set `type="submit"` or `type="reset"` explicitly for form actions.
+Import `IconButtonProps` from `@johnlocke117/compass-ui`. The component renders a native button and forwards its ref, attributes, classes and handlers. It defaults to `type="button"`. Set `type="submit"` or `type="reset"` explicitly for form actions.
 
 | Prop | Supported values | Default |
 | --- | --- | --- |

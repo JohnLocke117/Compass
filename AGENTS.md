@@ -1,6 +1,6 @@
 # Working in Compass
 
-Compass defines reusable UI for multiple applications. Use the name `compass-ui` for the React package. Read [ARCHITECTURE.md](docs/ARCHITECTURE.md) for design decisions and [ROADMAP.md](docs/ROADMAP.md) for phase boundaries. For initial scaffolding follow [PHASE-4.2-HANDOFF.md](docs/PHASE-4.2-HANDOFF.md). These describe target behaviour. Inspect the current tree and scripts before assuming a feature exists.
+Compass defines reusable UI for multiple applications. Use the name `@johnlocke117/compass-ui` for the React package. Read [ARCHITECTURE.md](docs/ARCHITECTURE.md) for design decisions and [ROADMAP.md](docs/ROADMAP.md) for phase boundaries. For initial scaffolding follow [PHASE-4.2-HANDOFF.md](docs/PHASE-4.2-HANDOFF.md). These describe target behaviour. Inspect the current tree and scripts before assuming a feature exists.
 
 ## Before editing
 
@@ -11,7 +11,7 @@ Compass defines reusable UI for multiple applications. Use the name `compass-ui`
 ## Package rules
 
 - Keep tokens framework independent. Import reviewed Penpot snapshots and regenerate outputs. Do not hand-edit generated assets or depend on live Penpot in CI.
-- Only `packages/react` is intended for distribution. Externalize React, React DOM and runtime subpaths. Keep public imports rooted at `compass-ui` and documented CSS exports. Verify that private workspaces never leak into the archive.
+- Only `packages/react` is intended for distribution. Externalize React, React DOM and runtime subpaths. Keep public imports rooted at `@johnlocke117/compass-ui` and documented CSS exports. Verify that private workspaces never leak into the archive.
 - Write strict TypeScript. Use named exports and explicit supported prop types. Avoid implicit public re-exports of internals, Radix types that expose implementation details or private CSS classes.
 - Keep static modules server-compatible. Put `"use client"` at actual client boundaries. Never read browser state at module initialization. Test directive preservation in the package.
 - Prefer standard HTML and Radix Primitives as appropriate. Use CSS Modules, semantic `--compass-` variables and optional CVA. Avoid globally applied resets, consumer scanning requirements and undocumented design values.

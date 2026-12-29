@@ -1,4 +1,4 @@
-import { Skeleton } from "compass-ui"
+import { Skeleton } from "@johnlocke117/compass-ui"
 
 export default { title: "Components/Feedback/Skeleton", component: Skeleton }
 export const Examples = {

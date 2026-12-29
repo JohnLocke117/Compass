@@ -1,0 +1,83 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compass-release
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+  publish:
+    needs: ci
+    runs-on: ubuntu-24.04
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --global "$(node -p 'require("./package.json").packageManager')"
+      - uses: actions/download-artifact@v5
+        with:
+          name: npm-package
+          path: dist
+      - run: node scripts/release.mjs publish
+  verify:
+    needs: publish
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v5
+        with:
+          name: npm-package
+          path: dist
+      - run: node scripts/release.mjs verify
+      - name: Install and verify the published package outside the workspace
+        run: |
+          version=$(node -p 'require("./packages/react/package.json").version')
+          dir=$(mktemp -d)
+          cp tests/consumers/shared/verify.mjs "$dir/"
+          cd "$dir"
+          echo '{"private":true,"type":"module"}' > package.json
+          npm install --ignore-scripts --no-audit --no-fund --no-save "@johnlocke117/compass-ui@$version" react@19.0.0 react-dom@19.0.0
+          node verify.mjs
+  github-release:
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/download-artifact@v5
+        with:
+          name: npm-package
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(node -p 'require("./packages/react/package.json").version')"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            test "$(git rev-list -1 "$tag")" = "$GITHUB_SHA"
+          else
+            gh release create "$tag" dist/*.tgz --target "$GITHUB_SHA" --title "Compass $tag" --notes-file dist/release.md
+          fi

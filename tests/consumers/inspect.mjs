@@ -6,7 +6,13 @@ import { log } from "node:console"
 export function inspectArchive(pack, archive) {
   const read = (path) => execFileSync("tar", ["-xOf", archive, "package/" + path])
   const manifest = JSON.parse(read("package.json"))
-  assert.equal(manifest.name, "compass-ui")
+  assert.equal(manifest.name, "@johnlocke117/compass-ui")
+  assert.equal(manifest.version, pack.version)
+  assert.equal(manifest.license, "MIT")
+  assert.equal(manifest.private, undefined)
+  assert.equal(manifest.publishConfig.access, "public")
+  assert.match(read("LICENSE").toString(), /MIT License/)
+  assert.match(read("README.md").toString(), /@johnlocke117\/compass-ui/)
   assert.equal(manifest.type, "module")
   assert.deepEqual(manifest.peerDependencies, { react: "^19.0.0", "react-dom": "^19.0.0" })
   assert.deepEqual(manifest.exports, {
@@ -14,6 +20,12 @@ export function inspectArchive(pack, archive) {
     "./styles.css": "./dist/styles.css",
     "./fonts.css": "./dist/fonts.css",
   })
+  assert.equal(manifest.version, pack.version)
+  assert.equal(manifest.license, "MIT")
+  assert.equal(manifest.private, undefined)
+  assert.equal(manifest.publishConfig.access, "public")
+  assert.match(read("LICENSE").toString(), /MIT License/)
+  assert.match(read("README.md").toString(), /@johnlocke117\/compass-ui/)
   assert.equal(manifest.types, manifest.exports["."].types)
   assert.doesNotMatch(JSON.stringify(manifest), /@compass\/|workspace:/)
   assert.deepEqual(manifest.dependencies, {
@@ -135,6 +147,8 @@ export function inspectArchive(pack, archive) {
     files.sort(),
     [
       "package.json",
+      "LICENSE",
+      "README.md",
       ...js,
       ...declarations,
       "dist/styles.css",

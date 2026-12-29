@@ -22,7 +22,7 @@ sizes and Reduced motion to suppress preview animations. System motion respects 
 ## Authoring and builds
 
 Keep catalogue pages in `src` and component stories beside their React implementation as
-`Name.stories.tsx`. Import the supported API from `compass-ui`. The dev server aliases that
+`Name.stories.tsx`. Import the supported API from `@johnlocke117/compass-ui`. The dev server aliases that
 exact import to React source for live updates. CSS imports always resolve to the built files.
 The Storybook TypeScript project checks both sets of stories. Only this project skips dependency
 declaration checks because Storybook 11.1.2 declarations conflict with exact optional properties.

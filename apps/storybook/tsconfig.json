@@ -5,7 +5,7 @@
     "jsx": "react-jsx",
     "types": ["node", "react", "react-dom", "vite/client"],
     "resolveJsonModule": true,
-    "paths": { "compass-ui": ["../../packages/react/src/index.ts"] }
+    "paths": { "@johnlocke117/compass-ui": ["../../packages/react/src/index.ts"] }
   },
   "include": [".storybook", "src", "../../packages/react/src/**/*.stories.tsx"]
 }

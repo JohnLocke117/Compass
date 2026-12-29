@@ -1,4 +1,4 @@
-import { NavigationItem } from "compass-ui"
+import { NavigationItem } from "@johnlocke117/compass-ui"
 import { Folder } from "lucide-react"
 export default { title: "Components/Navigation/NavigationItem" }
 export const Examples = {

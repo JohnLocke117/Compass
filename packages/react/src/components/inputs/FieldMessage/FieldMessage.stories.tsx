@@ -1,4 +1,4 @@
-import { FieldMessage } from "compass-ui"
+import { FieldMessage } from "@johnlocke117/compass-ui"
 export default { title: "Components/Inputs/FieldMessage", component: FieldMessage }
 export const Feedback = {
   render: () => (

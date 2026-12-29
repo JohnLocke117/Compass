@@ -1,4 +1,4 @@
-import { Radio } from "compass-ui"
+import { Radio } from "@johnlocke117/compass-ui"
 import { useId } from "react"
 export default { title: "Components/Selection/Radio", component: Radio }
 function Controls() {

@@ -1,6 +1,6 @@
 # Compass · Phase 4.2 Codex handoff
 
-**Start here.** Phase 4.1 is complete. Implement only the engineering scaffold in [JohnLocke117/Compass](https://github.com/JohnLocke117/Compass). The React package is named `compass-ui`. The first eventual release is 0.1.0. No registry action is part of this task.
+**Start here.** Phase 4.1 is complete. Implement only the engineering scaffold in [JohnLocke117/Compass](https://github.com/JohnLocke117/Compass). The React package is named `@johnlocke117/compass-ui`. The first eventual release is 0.1.0. No registry action is part of this task.
 
 ## Prompt for Codex
 
@@ -19,10 +19,10 @@
 | --- | --- |
 | Repository root | Private orchestrator, explicit workspace list, shared configs, scripts and README |
 | `packages/tokens` | Private framework-independent TypeScript workspace. Establish the build boundary without fabricated Penpot data. |
-| `packages/react` | Private during scaffolding, named `compass-ui`, ESM library entry, React 19 peers, development dependencies and declarations |
+| `packages/react` | Private during scaffolding, named `@johnlocke117/compass-ui`, ESM library entry, React 19 peers, development dependencies and declarations |
 | `apps/storybook` | Private workspace manifest and purpose. Full Storybook setup comes in 4.5. |
 
-Use the explicit workspace paths above. Future isolated consumer fixtures stay outside them. Use private names distinct from `compass-ui` for the root and internal workspaces. An initial private version such as `0.0.0` is fine. Never fetch a public package named `compass-ui` to stand in for the local workspace.
+Use the explicit workspace paths above. Future isolated consumer fixtures stay outside them. Use private names distinct from `@johnlocke117/compass-ui` for the root and internal workspaces. An initial private version such as `0.0.0` is fine. Never fetch a public package named `@johnlocke117/compass-ui` to stand in for the local workspace.
 
 ## 3. Establish a real build
 

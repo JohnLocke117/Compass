@@ -19,7 +19,7 @@ for (const chunk of output) {
   if (chunk.type !== "chunk") continue
   log("Button-only import:", chunk.exports, gzipSync(chunk.code).length, "bytes gzip")
   for (const [id, info] of Object.entries(chunk.modules)) {
-    if (id.includes("/compass-ui/"))
-      log(id.split("/compass-ui/").at(-1), info.renderedLength, "bytes retained")
+    if (id.includes("/@johnlocke117/compass-ui/"))
+      log(id.split("/@johnlocke117/compass-ui/").at(-1), info.renderedLength, "bytes retained")
   }
 }

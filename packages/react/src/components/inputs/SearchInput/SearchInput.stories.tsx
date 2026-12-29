@@ -1,4 +1,4 @@
-import { SearchInput } from "compass-ui"
+import { SearchInput } from "@johnlocke117/compass-ui"
 export default { title: "Components/Inputs/SearchInput", component: SearchInput }
 export const Queries = {
   render: () => (

@@ -16,7 +16,7 @@ import {
   TableCell,
   TableHeaderCell,
   Tabs,
-} from "compass-ui"
+} from "@johnlocke117/compass-ui"
 
 export default { title: "Patterns/Checkpoint C" }
 const records = [

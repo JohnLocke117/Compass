@@ -1,5 +1,5 @@
-import { Dialog } from "compass-ui"
-import { Button, TextField, Select } from "compass-ui"
+import { Dialog } from "@johnlocke117/compass-ui"
+import { Button, TextField, Select } from "@johnlocke117/compass-ui"
 export default { title: "Components/Surfaces/Dialog", component: Dialog }
 export const Examples = {
   render: () => (

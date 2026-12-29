@@ -55,9 +55,9 @@ export function Overview() {
       </ol>
       <h2>Getting started</h2>
       <p>Load the stylesheet once. Add a provider to let users change modes.</p>
-      <pre>{`import { CompassProvider } from "compass-ui"
-import "compass-ui/styles.css"
-import "compass-ui/fonts.css" // optional
+      <pre>{`import { CompassProvider } from "@johnlocke117/compass-ui"
+import "@johnlocke117/compass-ui/styles.css"
+import "@johnlocke117/compass-ui/fonts.css" // optional
 
 <CompassProvider defaultMode="system">
   <App />

@@ -1,4 +1,4 @@
-import { ProgressBar } from "compass-ui"
+import { ProgressBar } from "@johnlocke117/compass-ui"
 
 export default { title: "Components/Feedback/ProgressBar", component: ProgressBar }
 export const Examples = {

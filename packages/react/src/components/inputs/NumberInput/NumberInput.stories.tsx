@@ -1,4 +1,4 @@
-import { NumberInput } from "compass-ui"
+import { NumberInput } from "@johnlocke117/compass-ui"
 export default { title: "Components/Inputs/NumberInput", component: NumberInput }
 export const Quantities = {
   render: () => (
