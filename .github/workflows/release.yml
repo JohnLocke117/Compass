@@ -29,7 +29,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm install --global "$(node -p 'require("./package.json").packageManager')"
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: npm-package
           path: dist
@@ -44,7 +44,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: npm-package
           path: dist
@@ -68,7 +68,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: npm-package
           path: dist
@@ -76,8 +76,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="v$(node -p 'require("./packages/react/package.json").version')"
-          if gh release view "$tag" >/dev/null 2>&1; then
+          if git show-ref --verify --quiet "refs/tags/$tag"; then
             test "$(git rev-list -1 "$tag")" = "$GITHUB_SHA"
-          else
+          fi
+          if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" dist/*.tgz --target "$GITHUB_SHA" --title "Compass $tag" --notes-file dist/release.md
           fi
+          gh release download "$tag" --pattern "*.tgz" --dir "$RUNNER_TEMP/release"
+          cmp dist/*.tgz "$RUNNER_TEMP"/release/*.tgz

@@ -44,16 +44,17 @@ export function Overview() {
           <strong>Foundations</strong>Compare colour roles, type styles, spacing and elevation.
         </li>
         <li>
-          <strong>Components</strong>Explore theme boundaries and how mode preferences work.
+          <strong>Components</strong>Browse seven component families and try their theme settings.
         </li>
         <li>
-          <strong>Patterns</strong>Keep a dialog in the same mode as its trigger.
+          <strong>Patterns</strong>Explore registration, navigation and table interactions.
         </li>
         <li>
           <strong>Playground</strong>Try your own copy at different widths and type scales.
         </li>
       </ol>
       <h2>Getting started</h2>
+      <pre>npm install --save-exact @johnlocke117/compass-ui</pre>
       <p>Load the stylesheet once. Add a provider to let users change modes.</p>
       <pre>{`import { CompassProvider } from "@johnlocke117/compass-ui"
 import "@johnlocke117/compass-ui/styles.css"

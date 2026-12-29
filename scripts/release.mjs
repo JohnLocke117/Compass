@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
 import { readFileSync, readdirSync, writeFileSync } from "node:fs"
 import { execFileSync } from "node:child_process"
-import { setTimeout as delay } from "node:timers/promises"
+import { registryReady, waitForRegistry } from "./registry.mjs"
 import process from "node:process"
 import { log } from "node:console"
 import manifest from "../packages/react/package.json" with { type: "json" }
@@ -32,26 +32,7 @@ writeFileSync(
 )
 log(name, version, integrity)
 
-async function registryVersion() {
-  const result = await globalThis.fetch(
-    `https://registry.npmjs.org/@johnlocke117%2fcompass-ui/${version}`,
-    {
-      signal: globalThis.AbortSignal.timeout(15000),
-    },
-  )
-  if (result.status === 404) return false
-  assert.equal(result.status, 200, "Registry lookup failed")
-  const published = await result.json()
-  assert.equal(published.name, name)
-  assert.equal(published.version, version)
-  assert.equal(
-    published.dist.integrity,
-    integrity,
-    "Registry version differs from the approved archive",
-  )
-  return true
-}
-
+const release = { name, version, integrity }
 const mode = process.argv[2]
 assert.ok(["check", "publish", "verify"].includes(mode))
 if (mode === "check" && process.argv[3]) {
@@ -64,7 +45,7 @@ if (mode === "check" && process.argv[3]) {
     "Promote a newer version than " + previous,
   )
 }
-if (mode === "publish" && !(await registryVersion())) {
+if (mode === "publish" && !(await registryReady(release))) {
   assert.equal(process.env.GITHUB_REPOSITORY, "JohnLocke117/Compass")
   assert.equal(process.env.GITHUB_REF, "refs/heads/main")
   assert.equal(process.env.GITHUB_EVENT_NAME, "push")
@@ -74,10 +55,7 @@ if (mode === "publish" && !(await registryVersion())) {
     { stdio: "inherit" },
   )
 }
-if (mode !== "check") {
-  for (let attempt = 0; !(await registryVersion()); attempt++) {
-    assert.ok(attempt < 12, "Release is missing from npm")
-    await delay(5000)
-  }
-  log("Verified published integrity")
+if (mode === "verify") {
+  await waitForRegistry(release)
+  log("Verified published integrity and latest tag")
 }
