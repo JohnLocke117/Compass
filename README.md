@@ -1,7 +1,7 @@
 # Compass
 
-Compass is a shared UI kit for React applications. Phase 4.3 adds the Penpot token pipeline.
-All workspaces are private. The local `compass-ui` entry intentionally exports no components yet.
+Compass is a shared UI kit for React applications. Phase 4.4 adds Minimal themes and optional fonts.
+All workspaces are private. The local `compass-ui` entry exports the theme API.
 
 ## Local development
 
@@ -15,6 +15,7 @@ Run these commands from the root using the single checked-in lockfile.
 npm ci
 npm run check
 npm run build
+npm run theme:check
 ```
 
 | Command                | Purpose                                                                         |
@@ -26,8 +27,9 @@ npm run build
 | `npm run check`        | Run formatting, lint, type and token checks                                     |
 | `npm run tokens:check` | Validate the snapshot and exercise token transforms and failure cases           |
 | `npm run build`        | Compile tokens, build React ESM and declarations, then verify the local package |
+| `npm run theme:check`  | Run the built package in installed Google Chrome using Playwright Core          |
 
-CI runs the clean install, checks and build on pull requests and pushes to dev and main.
+CI runs the clean install, checks, build and Chrome verification on pull requests and pushes to dev and main.
 
 ## Workspaces
 
@@ -37,12 +39,58 @@ CI runs the clean install, checks and build on pull requests and pushes to dev a
 
 Keep generated output out of Git. Future consumer fixtures will live outside the workspace list and install the local archive.
 
-## Phase 4.4 handoff
+## Using the theme
 
-Use the generated token CSS during the React build. Implement Minimal with Vermilion,
-Light, Dark and system preferences, provider-free defaults and scoped mode boundaries.
-Verify first paint, hydration, persistence and portal inheritance. Review font redistribution
-rights before including assets.
+Import the theme CSS once. It provides Minimal with Vermilion and follows the system preference
+without a provider. Only Compass custom properties are set on the document. The host owns
+page styling. Add a provider for interactive mode switching.
+
+```tsx
+import { CompassProvider, CompassScope, useCompass } from "compass-ui"
+import "compass-ui/styles.css"
+import "compass-ui/fonts.css" // optional
+
+function ModeSwitch() {
+  const { mode, resolvedMode, setMode } = useCompass()
+  return (
+    <button type="button" onClick={() => setMode(resolvedMode === "light" ? "dark" : "light")}>
+      Current preference is {mode}
+    </button>
+  )
+}
+
+export function App() {
+  return (
+    <CompassProvider theme="minimal" accent="vermilion" defaultMode="system" storageKey="app.mode">
+      <ModeSwitch />
+      <CompassScope mode="dark">Dark preview</CompassScope>
+    </CompassProvider>
+  )
+}
+```
+
+- Set the preference to `light`, `dark` or `system`. The hook reports a resolved Light or Dark mode.
+  System preference listeners are removed when the preference changes or the boundary unmounts.
+- Persistence is opt-in. A nonempty `storageKey` enables local storage and a pre-paint script
+  inside the provider. Pass a CSP `nonce` when required. Blocked storage falls back to memory.
+  CSS applies system colors before hydration. Server-rendered hook text uses a Light fallback
+  for system mode, so avoid relying on it for first-paint content.
+- For a controlled provider, use `mode` and `onModeChange`. Supply the same initial mode on server
+  and client. The host handles persistence. Outside a provider and in fixed scopes, the hook is
+  read-only and `setMode` has no effect.
+- Each provider or scope renders a div with theme, resolved mode and accent data attributes.
+  For a portal, wrap its contents **inside** the portal with an inheriting scope, for example
+  `createPortal(<CompassScope>{children}</CompassScope>, container)`. This copies the originating
+  React context to the portal DOM boundary. An explicit scope mode overrides that preference.
+- The optional stylesheet self-hosts normal Latin faces for Instrument Sans (400/500/600),
+  Newsreader (400/500) and IBM Plex Mono (400/500). The Fontsource WOFF2 files and their
+  [SIL Open Font License](https://openfontlicense.org/open-font-license-official-text/) notices
+  ship together in `dist/files`. Keep the notices with redistributed fonts.
+
+## Phase 4.5 handoff
+
+Configure Storybook to load the built styles, preview both modes side by side and demonstrate
+provider-free usage, persistence and scoped portals.
 
 See the [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md) and
 [scaffold acceptance criteria](docs/PHASE-4.2-HANDOFF.md).
