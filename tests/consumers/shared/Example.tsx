@@ -1,4 +1,10 @@
 import {
+  Status,
+  InlineMessage,
+  Spinner,
+  ProgressBar,
+  Alert,
+  Skeleton,
   ButtonGroup,
   Checkbox,
   Radio,
@@ -38,6 +44,12 @@ export function Example() {
           }
         />
         <Controls />
+        <Status>Ready</Status>
+        <InlineMessage>Online</InlineMessage>
+        <Spinner />
+        <ProgressBar aria-label="Upload" value={60} />
+        <Skeleton />
+        <Alert heading="Update available" />
         <ButtonGroup
           type="single"
           aria-label="View"

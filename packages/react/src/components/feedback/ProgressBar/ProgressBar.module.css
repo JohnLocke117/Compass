@@ -1,0 +1,67 @@
+.root {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  height: var(--compass-size-icon-sm);
+  color: var(--compass-color-text-primary);
+}
+.paused {
+  color: var(--compass-color-text-secondary);
+}
+.error {
+  color: var(--compass-color-status-error-text);
+}
+.complete {
+  color: var(--compass-color-status-success-text);
+}
+.segment {
+  position: relative;
+  height: 100%;
+  display: grid;
+  align-items: center;
+  --_gap: calc(var(--compass-space-4) + var(--compass-space-2));
+}
+.linear,
+.segment::after,
+.indeterminate .segment::before {
+  height: var(--compass-space-4);
+  border-radius: var(--compass-radius-full);
+  background: currentColor;
+}
+.segment::after,
+.indeterminate .segment::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(100% + var(--_gap));
+  width: 100cqi;
+  background: var(--compass-color-border-subtle);
+}
+.root[data-empty] .segment::after {
+  inset-inline-start: 0;
+}
+.indeterminate .segment {
+  inset-inline-start: 33.333%;
+}
+.indeterminate .segment::before {
+  inset-inline-start: auto;
+  inset-inline-end: calc(100% + var(--_gap));
+}
+.wave {
+  height: 100%;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='16'%3E%3Cpath d='M-18 8 C-12 4 -6 4 0 8 S12 12 18 8 S30 4 36 8 S48 12 54 8' fill='none' stroke='black' stroke-width='4'/%3E%3C/svg%3E")
+    repeat-x center left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .indeterminate .segment {
+    animation: slide 1.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes slide {
+  from {
+    inset-inline-start: 0;
+  }
+  to {
+    inset-inline-start: 66.666%;
+  }
+}

@@ -1,0 +1,34 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  box-sizing: border-box;
+  gap: var(--compass-space-4);
+  padding: var(--compass-space-2) var(--compass-space-8);
+  border-radius: var(--compass-radius-full);
+  color: var(--_ink);
+  background: var(--_surface);
+  overflow-wrap: anywhere;
+  font:
+    var(--compass-type-label-default-font-weight)
+      var(--compass-type-label-default-font-size)/var(--compass-type-label-default-line-height)
+      var(--compass-type-label-default-font-family),
+    sans-serif;
+  letter-spacing: var(--compass-type-label-default-letter-spacing);
+}
+.small {
+  font:
+    var(--compass-type-label-small-font-weight)
+      var(--compass-type-label-small-font-size)/var(--compass-type-label-small-line-height)
+      var(--compass-type-label-small-font-family),
+    sans-serif;
+  letter-spacing: var(--compass-type-label-small-letter-spacing);
+}
+.root::before {
+  content: "";
+  flex: none;
+  width: calc(var(--compass-space-4) + var(--compass-space-2));
+  aspect-ratio: 1;
+  background: currentColor;
+  border-radius: 50%;
+}

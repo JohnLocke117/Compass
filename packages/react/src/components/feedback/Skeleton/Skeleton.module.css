@@ -1,0 +1,20 @@
+.root {
+  display: block;
+  max-width: 100%;
+  background: var(--compass-color-border-subtle);
+  border-radius: var(--compass-radius-md);
+}
+/* Intrinsic placeholder dimensions from the Feedback set. */
+.text {
+  width: 180px;
+  height: var(--compass-space-12);
+}
+.rectangle {
+  width: 240px;
+  height: 72px;
+}
+.circle {
+  width: 36px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}

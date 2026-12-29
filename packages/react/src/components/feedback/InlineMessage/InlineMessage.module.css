@@ -1,0 +1,13 @@
+.root {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--compass-space-8);
+  color: var(--_ink);
+  overflow-wrap: anywhere;
+  font:
+    var(--compass-type-body-compact-font-weight)
+      var(--compass-type-body-compact-font-size)/var(--compass-type-body-compact-line-height)
+      var(--compass-type-body-compact-font-family),
+    sans-serif;
+  letter-spacing: var(--compass-type-body-compact-letter-spacing);
+}

@@ -2,7 +2,15 @@
 
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
-import { Button, IconButton, CompassScope, useCompass, type ButtonProps } from "compass-ui"
+import {
+  Toast,
+  ToastProvider,
+  Button,
+  IconButton,
+  CompassScope,
+  useCompass,
+  type ButtonProps,
+} from "compass-ui"
 
 export function Controls() {
   const { resolvedMode, setMode } = useCompass()
@@ -15,6 +23,9 @@ export function Controls() {
   }
   return (
     <>
+      <ToastProvider>
+        <Toast open={false} heading="Ready" />
+      </ToastProvider>
       <Button {...toggle}>Switch mode</Button>
       {ready &&
         createPortal(

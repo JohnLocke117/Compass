@@ -12,6 +12,7 @@ export default defineConfig({
       external: [
         "@floating-ui/react-dom",
         "@radix-ui/react-select",
+        "@radix-ui/react-toast",
         "@radix-ui/react-dropdown-menu",
         "./client.js",
         /^react(-dom)?(\/|$)/,
