@@ -1,0 +1,16 @@
+import assert from "node:assert/strict"
+import { createRequire } from "node:module"
+import { realpathSync } from "node:fs"
+import { resolve } from "node:path"
+import { fileURLToPath } from "node:url"
+import * as compass from "compass-ui"
+
+const entry = import.meta.resolve("compass-ui")
+assert.equal(realpathSync(fileURLToPath(entry)), resolve("node_modules/compass-ui/dist/index.js"))
+assert.deepEqual(Object.keys(compass), ["Button", "CompassProvider", "CompassScope", "useCompass"])
+assert.throws(() => import.meta.resolve("compass-ui/dist/index.js"), {
+  code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
+})
+for (const peer of ["react", "react-dom", "react/jsx-runtime"]) {
+  assert.equal(createRequire(entry).resolve(peer), createRequire(import.meta.url).resolve(peer))
+}

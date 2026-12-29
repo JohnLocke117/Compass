@@ -14,7 +14,30 @@ Linux machines that need system libraries.
 - Install the release engines with `npx playwright install firefox webkit`. Run
   `npm run test:release` to rebuild and run all three Playwright projects.
   CI adds Firefox and WebKit on pushes to main. On macOS the runner gives Firefox its own
-  app-data directory under `node_modules/.cache` to avoid [profile startup failures](https://github.com/microsoft/playwright/issues/42768).
+  app-data directory under `.cache/compass-firefox` outside the npm install tree to avoid [profile startup failures](https://github.com/microsoft/playwright/issues/42768).
+
+## Packed consumers
+
+Run `npm run test:consumers` with Chromium installed and ports 6121 and 6122 free. CI
+runs `node tests/consumers/check.mjs` after the library build. Both paths pack the React
+workspace once, inspect the archive, and install it offline by absolute file path. Each host
+uses a separate temporary directory outside the workspace. The fixture lockfiles pin only
+host dependencies and the Tailwind compiler. Their initial `npm ci` can require network access.
+Regenerate a fixture lock with `npm install --prefix tests/consumers/vite --package-lock-only`
+or substitute `next` or `tailwind`. Never add a registry dependency for `compass-ui`.
+
+The Vite app checks declarations with strict TypeScript and prerenders its server bundle.
+Next.js runs its production type check and renders the App Router page on request. Its
+generated configuration skips library declaration checking. Vite can warn about ignoring
+client directives when bundling. The archive check verifies the directive before bundling
+and Next.js exercises the server and client boundary. The runner logs the archive integrity,
+compressed sizes and modules retained by a Button-only Vite import.
+
+Chromium checks styled HTML with JavaScript disabled, then hydration, keyboard interactions,
+font loading, both modes and portal inheritance. Both apps rebuild with Tailwind Preflight
+and a host padding utility compiled separately without scanning Compass. A successful run
+copies the tested archive to the root `dist/` directory. Temporary installs are removed even
+on failure. Use only the archive from a successful run on the intended revision.
 
 ## Accessibility and interaction
 

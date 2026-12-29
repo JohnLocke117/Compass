@@ -17,7 +17,9 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-          cache-dependency-path: package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            tests/consumers/*/package-lock.json
       - run: npm install --global "$(node -p 'require("./package.json").packageManager')"
       - run: npm ci
       - run: npm run check
@@ -31,6 +33,7 @@ jobs:
       - run: npx playwright test --project=chromium
       - if: github.ref == 'refs/heads/main'
         run: npx playwright test --project=firefox --project=webkit
+      - run: node tests/consumers/check.mjs
       - name: Save browser report, traces and image comparisons
         if: failure()
         uses: actions/upload-artifact@v4

@@ -1,6 +1,6 @@
 # Compass
 
-Compass is a shared UI kit for React applications. Phase 4.7 introduces Button.
+Compass is a shared UI kit for React applications. Phase 4.8 validates the packed library in standalone Vite and Next.js apps.
 All workspaces are private. The local `compass-ui` entry exports Button and the theme API.
 
 ## Local development
@@ -32,6 +32,7 @@ npm test
 | `npm run test:unit`       | Run Vitest and React Testing Library                                            |
 | `npm run test:browser`    | Build Storybook and run Chromium interactions, axe and visual checks            |
 | `npm run test:release`    | Build Storybook and run Chromium, Firefox and WebKit                            |
+| `npm run test:consumers`  | Pack once and verify Vite and Next.js with and without Tailwind                 |
 | `npm run storybook`       | Build Compass and start [Storybook](http://127.0.0.1:6006/)                     |
 | `npm run storybook:build` | Build Compass and the static catalogue                                          |
 
@@ -43,7 +44,7 @@ CI runs the checks and Chromium tests on pull requests and pushes to dev and mai
 - `packages/react` owns `compass-ui`, the only planned distribution. Vite builds `dist/index.js` with React 19 and React DOM external. TypeScript then emits `dist/index.d.ts`. The smoke check resolves the local package by name and checks for private workspace references.
 - `apps/storybook` hosts the [catalogue and interactive examples](apps/storybook/README.md).
 
-Keep generated output out of Git. Future consumer fixtures will live outside the workspace list and install the local archive.
+Keep generated output out of Git. The [consumer fixtures](tests/README.md#packed-consumers) install the local archive outside the workspace.
 
 ## Using the theme
 
@@ -118,10 +119,11 @@ Keep interactive children out of the button. Loading sets `aria-busy` and disabl
 button, taking it out of the tab order. Focus does not automatically return when loading ends.
 To keep the original width and accessible name, the spinner replaces an icon or covers the label.
 
-## Phase 4.8 handoff
+## Phase 4.9 handoff
 
-Inspect package contents and install the same local archive in isolated Vite and Next.js
-fixtures. Verify production builds, SSR, hydration and optional Tailwind coexistence.
+Use the validated `dist/compass-ui-0.0.0.tgz` from a successful `npm run test:consumers` run
+for the Xenon and Project Halo pilots. Confirm the target branches and workflows in each
+product before integration. Keep product-specific changes in those repositories.
 
 See the [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md) and
 [scaffold acceptance criteria](docs/PHASE-4.2-HANDOFF.md).

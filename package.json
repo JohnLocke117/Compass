@@ -27,7 +27,8 @@
     "test": "npm run test:unit && npm run test:browser && npm run theme:check",
     "test:unit": "npm test -w packages/react",
     "test:browser": "npm run storybook:build && playwright test --project=chromium",
-    "test:release": "npm run storybook:build && playwright test"
+    "test:release": "npm run storybook:build && playwright test",
+    "test:consumers": "npm run build && node tests/consumers/check.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
