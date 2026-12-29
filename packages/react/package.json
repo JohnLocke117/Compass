@@ -17,7 +17,8 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "vite build && tsc -p tsconfig.build.json && node build-styles.mjs"
+    "build": "vite build && tsc -p tsconfig.build.json && node build-styles.mjs",
+    "test": "vitest run"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -27,10 +28,15 @@
     "@fontsource/ibm-plex-mono": "6.0.1",
     "@fontsource/instrument-sans": "6.0.0",
     "@fontsource/newsreader": "6.0.2",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "jsdom": "31.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "vite": "8.4.6"
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
   }
 }

@@ -21,7 +21,7 @@ const result = await build({
 const files = result.output
 const css = files.find((f) => f.fileName.endsWith(".css")).source
 const js = files.find((f) => f.type === "chunk" && f.isEntry).code
-const browser = await chromium.launch({ channel: "chrome" })
+const browser = await chromium.launch({ channel: "chromium" })
 const light = "rgb(250, 250, 250)",
   dark = "rgb(23, 23, 23)"
 try {

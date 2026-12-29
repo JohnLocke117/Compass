@@ -16,6 +16,7 @@
   "scripts": {
     "dev": "storybook dev --host 127.0.0.1 --port 6006 --disable-telemetry",
     "build": "storybook build --disable-telemetry",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --outDir storybook-static --host 127.0.0.1 --port 6107 --strictPort"
   }
 }
