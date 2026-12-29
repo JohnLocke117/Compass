@@ -14,7 +14,7 @@ export default defineConfig({
       checks: { moduleLevelDirective: false },
       output: {
         entryFileNames: "[name].js",
-        chunkFileNames: "shared-[name].js",
+        chunkFileNames: "shared.js",
       },
     },
   },

@@ -29,11 +29,12 @@ export function inspectArchive(pack, archive) {
   const licenses = ["instrument-sans", "newsreader", "ibm-plex-mono"].map(
     (name) => "dist/files/" + name + "-LICENSE.txt",
   )
-  const js = ["dist/index.js", "dist/theme.js", "dist/client.js", "dist/shared-IconButton.js"]
+  const js = ["dist/index.js", "dist/theme.js", "dist/client.js", "dist/shared.js"]
   const declarations = [
     "index",
     "theme/Compass",
     "client",
+    "components/inputs/Field",
     "components/actions/Button/index",
     "components/actions/Button/Button",
     "components/actions/IconButton/index",
@@ -46,6 +47,20 @@ export function inspectArchive(pack, archive) {
     "components/actions/ButtonGroup/ButtonGroup",
     "components/actions/SplitButton/index",
     "components/actions/SplitButton/SplitButton",
+    "components/inputs/FieldLabel/index",
+    "components/inputs/FieldLabel/FieldLabel",
+    "components/inputs/FieldMessage/index",
+    "components/inputs/FieldMessage/FieldMessage",
+    "components/inputs/TextField/index",
+    "components/inputs/TextField/TextField",
+    "components/inputs/TextArea/index",
+    "components/inputs/TextArea/TextArea",
+    "components/inputs/PasswordInput/index",
+    "components/inputs/PasswordInput/PasswordInput",
+    "components/inputs/SearchInput/index",
+    "components/inputs/SearchInput/SearchInput",
+    "components/inputs/NumberInput/index",
+    "components/inputs/NumberInput/NumberInput",
   ].map((path) => "dist/" + path + ".d.ts")
   assert.deepEqual(
     files.sort(),

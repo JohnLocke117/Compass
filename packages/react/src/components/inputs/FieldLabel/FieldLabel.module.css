@@ -1,0 +1,9 @@
+.label {
+  color: var(--compass-color-text-primary);
+  font:
+    var(--compass-type-label-default-font-weight)
+      var(--compass-type-label-default-font-size)/var(--compass-type-label-default-line-height)
+      var(--compass-type-label-default-font-family),
+    sans-serif;
+  overflow-wrap: anywhere;
+}
