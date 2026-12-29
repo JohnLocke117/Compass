@@ -1,0 +1,56 @@
+name: Storybook
+
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Optional release tag, for example v0.1.0
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  catalogue:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Select catalogue source
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          cp scripts/storybook-pack.mjs "$RUNNER_TEMP/"
+          if [[ -n "$TAG" ]]; then
+            [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            git checkout --detach "refs/tags/$TAG"
+            test "$TAG" = "v$(node -p 'require("./packages/react/package.json").version')"
+          fi
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm install --global "$(node -p 'require("./package.json").packageManager')"
+      - run: npm ci
+      - run: npm run storybook:build
+      - run: node "$RUNNER_TEMP/storybook-pack.mjs"
+      - name: Verify and serve the extracted site
+        run: |
+          (cd dist && sha256sum -c compass-storybook-*.sha256)
+          mv apps/storybook/storybook-static "$RUNNER_TEMP/original-site"
+          mkdir apps/storybook/storybook-static
+          tar -xzf dist/compass-storybook-*.tar.gz -C apps/storybook/storybook-static
+          npx playwright install --with-deps --no-shell chromium
+          npx playwright test tests/browser/stories.spec.ts --project=chromium
+      - uses: actions/upload-artifact@v7
+        with:
+          name: compass-storybook
+          path: dist/compass-storybook-*
+          if-no-files-found: error
+          retention-days: 30

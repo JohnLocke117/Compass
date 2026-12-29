@@ -67,3 +67,35 @@ it("names the popup from rich label content and discards edits when disabled", a
   expect(screen.queryByRole("listbox")).toBeNull()
   expect(input.value).toBe("Alpine")
 })
+
+it("validates and submits only resolved keys, restoring a temporarily missing choice", async () => {
+  const change = vi.fn()
+  const field = (available: boolean) => (
+    <form>
+      <Combobox
+        required
+        label="Team"
+        name="team"
+        value="a"
+        onValueChange={change}
+        options={available ? [{ label: "Alpha", value: "a" }] : []}
+      />
+    </form>
+  )
+  const { rerender } = render(field(true))
+  const input = screen.getByRole<HTMLInputElement>("combobox")
+  const submitted = () => new FormData(input.form!).get("team")
+  const user = userEvent.setup()
+  await user.clear(input)
+  expect(input.checkValidity()).toBe(true)
+  expect(submitted()).toBe("a")
+  rerender(field(false))
+  await user.type(input, "Alpha")
+  expect(input.checkValidity()).toBe(false)
+  expect(submitted()).toBe("")
+  await user.keyboard("{Escape}")
+  rerender(field(true))
+  expect(input.value).toBe("Alpha")
+  expect(input.checkValidity()).toBe(true)
+  expect(change).not.toHaveBeenCalled()
+})

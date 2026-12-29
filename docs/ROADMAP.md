@@ -1,6 +1,6 @@
 # Compass roadmap
 
-**Phase 6 in progress · Checkpoint D manual review pending**
+**Phase 7 · Checkpoint B · Implementation and local verification**
 
 Build Compass independently as the source of truth for shared UI. The first milestone is complete. The same packed `@johnlocke117/compass-ui` Button works in isolated Vite and Next.js consumers. All seven families are implemented in Minimal Light and Dark with Vermilion. See the [Checkpoint D review](CHECKPOINT-D.md) for migration notes and remaining manual checks.
 
@@ -13,8 +13,8 @@ Build Compass independently as the source of truth for shared UI. The first mile
 | 3 · Component design | Seven Penpot families and cross-family consolidation | Complete |
 | 4 · Engineering foundations | Build and verify the packed Button in isolated consumers | Complete |
 | 5 · Component implementation | Implement and review seven component families | Engineering complete |
-| 6 · Distribution and automation | Make versioning, publishing and consumer updates repeatable | In progress |
-| 7 · Adoption and stability | Rewrite both product UIs with Compass and stabilize 1.0 | Deferred until maturity |
+| 6 · Distribution and automation | Make versioning, publishing and consumer updates repeatable | Complete |
+| 7 · Adoption and stability | Rewrite both product UIs with Compass and stabilize 1.0 | In progress |
 | 8 · Additional themes | Use ASCII to validate presentation boundaries | Deferred |
 | 9 · Expansion | Add patterns, components and themes from demonstrated needs | Future |
 
@@ -53,24 +53,38 @@ Apply the [component checklist](../AGENTS.md) to each batch. Demonstrate support
 
 ## Phase 6 · Distribution and automation
 
-Release **@johnlocke117/compass-ui 0.1.0** on public npm under MIT. Keep the library on 0.x until the Xenon and Halo adoption review. See [the release procedure](RELEASE.md).
+Published [@johnlocke117/compass-ui 0.1.0](https://www.npmjs.com/package/@johnlocke117/compass-ui/v/0.1.0) on public npm under MIT. Keep the library on 0.x until the Xenon and Halo adoption review. See [the release procedure](RELEASE.md).
 
 - [x] Scope the package, document installation and include the MIT licence and font notices. Configure Changesets and generate the initial changelog.
 - [x] Prepare releases on feature branches. Check PRs and dev. Run full CI on main before publishing the tested archive. Keep release authority out of PR jobs.
-- [ ] Verify npm scope ownership, maintainer 2FA and initial registration. Configure the trusted publisher for direct publication from main.
-- [ ] Verify the first published version, integrity, GitHub release and consumer installation. Record the run and confirm the release changes are in dev.
-- [ ] Keep Storybook independent. Start local, then consider internal `compass.home.arpa` and a public stable catalogue.
+- [x] Verify npm scope ownership, maintainer 2FA and initial registration. Configure the trusted publisher for direct publication from main.
+- [x] Verify the first published version, integrity, GitHub release and consumer installation. Record the run and confirm the release changes are in dev.
+- [x] Build and test [versioned Storybook archives](../apps/storybook/README.md#distributing-the-catalogue) independently of npm. Keep local preview available. Internal hosting at `compass.home.arpa` and a public site remain separate deployment decisions.
 
 ## Phase 7 · Product rewrites and stability
+
+### Checkpoint sequence
+
+| Checkpoint | Scope | Status |
+| --- | --- | --- |
+| A · 7.1 | Review 41 components, seven families and representative workflows | Conditionally ready for adoption |
+| B · 7.2 | [Corrections, five additions, patterns and distribution checks](PHASE-7-B.md) | Implemented locally |
+| C | Discover product tasks and design the flows in Penpot | Next |
+| D | Rebuild Xenon using the shared package | Pending |
+| E | Rebuild Project Halo, including chart rendering | Pending |
+| F | Collect upgrade, rollback and accessibility evidence and review 1.0 | Pending |
+
+Do not block Xenon on hypothetical Halo requirements. Keep FileInput and MultiSelect deferred. Manual acceptance remains open and does not gate the engineering work in B.
 
 ### Compass maturity review
 
 Review Compass against the following criteria before starting either rewrite. A version number alone does not establish readiness.
 
-- [ ] All seven families support representative flows such as completing a form, navigating a view and acting on tabular data. Review missing components and unresolved API decisions.
-- [ ] Public APIs, tokens and composition patterns are documented and consistent. Storybook examples cover both modes, common states and interactions.
-- [ ] Visual and automated checks pass. Manual accessibility review covers keyboard and focus, screen readers, zoom, touch and reduced motion.
-- [ ] The packed library passes production, SSR and hydration checks in the isolated consumers. Versioning, distribution and upgrade guidance are repeatable.
+- [x] All seven families support representative flows such as completing a form, navigating a view and acting on tabular data. Review missing components and unresolved API decisions.
+- [x] Public APIs, tokens and composition patterns are documented and consistent. Storybook examples cover both modes, common states and interactions.
+- [x] Visual and automated checks pass locally.
+- [ ] Manual accessibility review covers keyboard and focus, screen readers, zoom, touch and reduced motion.
+- [x] The packed library passes production, SSR and hydration checks in the isolated consumers. Versioning, distribution and upgrade guidance are repeatable.
 
 Once ready, plan a complete UI rewrite for each of Xenon and Project Halo. Start from user tasks and domain requirements, then compose new interfaces using Compass. Discard assumptions about the existing layouts, styling and control APIs. Keep product logic and deployment decisions in each product repository.
 

@@ -45,6 +45,7 @@
 }
 .group[data-size="sm"] .option {
   font-size: var(--compass-type-label-small-font-size);
+  line-height: var(--compass-type-label-small-line-height);
 }
 .option input {
   position: absolute;

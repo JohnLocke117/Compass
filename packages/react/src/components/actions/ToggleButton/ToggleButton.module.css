@@ -31,6 +31,7 @@
   padding-inline: var(--compass-space-12);
   gap: var(--compass-space-4);
   font-size: var(--compass-type-label-small-font-size);
+  line-height: var(--compass-type-label-small-line-height);
 }
 .lg {
   --_height: var(--compass-size-control-lg);

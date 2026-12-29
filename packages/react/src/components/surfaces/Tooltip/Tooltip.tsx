@@ -3,18 +3,15 @@ import type { ReactElement, ComponentPropsWithRef } from "react"
 import * as T from "@radix-ui/react-tooltip"
 import { CompassScope } from "../../../theme/Compass"
 import s from "./Tooltip.module.css"
-export type TooltipProps = Omit<
-  ComponentPropsWithRef<"div">,
-  "children" | "role" | "dangerouslySetInnerHTML"
-> & {
-  children: ReactElement
-  label: string
-  side?: "top" | "right" | "bottom" | "left"
-  delay?: number
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-}
+import type { Ownership } from "../../ownership"
+export type TooltipProps = Ownership<"open", boolean> &
+  Omit<ComponentPropsWithRef<"div">, "children" | "role" | "dangerouslySetInnerHTML"> & {
+    children: ReactElement
+    label: string
+    side?: "top" | "right" | "bottom" | "left"
+    delay?: number
+    onOpenChange?: (open: boolean) => void
+  }
 export function Tooltip({
   label,
   children,

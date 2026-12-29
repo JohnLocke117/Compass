@@ -1,4 +1,5 @@
 "use client"
+import type { Ownership } from "../../ownership"
 import { NotificationQueue, useNotification } from "../NotificationQueue"
 import * as T from "@radix-ui/react-toast"
 import { createPortal } from "react-dom"
@@ -30,20 +31,16 @@ export function ToastProvider({ children, viewportLabel, ...props }: ToastProvid
     </T.Provider>
   )
 }
-export type ToastProps = Omit<
-  ComponentPropsWithRef<"li">,
-  "dangerouslySetInnerHTML" | "type" | "role" | "onPause"
-> & {
-  heading: string
-  tone?: FeedbackTone
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-  duration?: number
-  priority?: "foreground" | "background"
-  dismissLabel?: string
-  action?: { label: string; altText: string; onClick: () => void }
-}
+export type ToastProps = Ownership<"open", boolean> &
+  Omit<ComponentPropsWithRef<"li">, "dangerouslySetInnerHTML" | "type" | "role" | "onPause"> & {
+    heading: string
+    tone?: FeedbackTone
+    onOpenChange?: (open: boolean) => void
+    duration?: number
+    priority?: "foreground" | "background"
+    dismissLabel?: string
+    action?: { label: string; altText: string; onClick: () => void }
+  }
 export function Toast({
   tone = "neutral",
   heading,

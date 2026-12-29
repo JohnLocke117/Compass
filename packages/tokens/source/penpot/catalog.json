@@ -1,7 +1,7 @@
 {
-  "baseline": "Compass · 3.8 · Consolidated and verified",
+  "baseline": "Compass · Phase 7.2 · Visualization",
   "fileId": "f58314f6-2d68-802a-8009-291c5539265f",
-  "exportedAt": "2026-12-29T10:11:19.768Z",
+  "exportedAt": "2026-12-29T20:38:08.962Z",
   "themes": [
     {
       "id": "f5220dbc-9e91-800e-8009-293d4874f5cf",
@@ -1747,6 +1747,36 @@
           "type": "color",
           "value": "#FADFD9",
           "description": ""
+        },
+        {
+          "id": "a1971836-fd85-803d-8009-2c25a03973a1",
+          "name": "color.viz.series-1",
+          "type": "color",
+          "value": "{color.accent.text.default}"
+        },
+        {
+          "id": "a1971836-fd85-803d-8009-2c25a0410d66",
+          "name": "color.viz.series-2",
+          "type": "color",
+          "value": "{color.palette.info.700}"
+        },
+        {
+          "id": "a1971836-fd85-803d-8009-2c25a04738fd",
+          "name": "color.viz.series-3",
+          "type": "color",
+          "value": "{color.text.primary}"
+        },
+        {
+          "id": "a1971836-fd85-803d-8009-2c25a04ccf49",
+          "name": "color.viz.axis",
+          "type": "color",
+          "value": "{color.text.secondary}"
+        },
+        {
+          "id": "a1971836-fd85-803d-8009-2c25a0527a4c",
+          "name": "color.viz.grid",
+          "type": "color",
+          "value": "{color.border.subtle}"
         }
       ]
     },
@@ -2178,6 +2208,36 @@
           "type": "color",
           "value": "#422D27",
           "description": ""
+        },
+        {
+          "id": "a1971836-fd85-803d-8009-2c25a0578163",
+          "name": "color.viz.series-1",
+          "type": "color",
+          "value": "{color.accent.text.default}"
+        },
+        {
+          "id": "a1971836-fd85-803d-8009-2c25a05cca86",
+          "name": "color.viz.series-2",
+          "type": "color",
+          "value": "{color.palette.info.300}"
+        },
+        {
+          "id": "a1971836-fd85-803d-8009-2c25a0623096",
+          "name": "color.viz.series-3",
+          "type": "color",
+          "value": "{color.text.primary}"
+        },
+        {
+          "id": "a1971836-fd85-803d-8009-2c25a0676708",
+          "name": "color.viz.axis",
+          "type": "color",
+          "value": "{color.text.secondary}"
+        },
+        {
+          "id": "a1971836-fd85-803d-8009-2c25a06cd260",
+          "name": "color.viz.grid",
+          "type": "color",
+          "value": "{color.border.subtle}"
         }
       ]
     }

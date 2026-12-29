@@ -31,14 +31,14 @@ return {
 }
 ```
 
-The 3.8 baseline contains 252 definitions in eight sets. Treat counts in the generator
+The Phase 7.2 snapshot contains 262 definitions in eight sets. Treat counts in the generator
 and tests as review checkpoints when migrating to a new baseline.
 Use raw references because Penpot's resolved values can reflect the active mode even
 when inspecting the other set. Build each mode with its own core and Minimal sets plus Vermilion.
 
 ## Output contract
 
-- `dist/tokens.css` scopes 325 custom properties per mode to `[data-compass-mode="light"]`
+- `dist/tokens.css` scopes 330 custom properties per mode to `[data-compass-mode="light"]`
   and `[data-compass-mode="dark"]`. Each boundary declares its full set so aliases resolve locally.
 - `dist/tokens.ts` and its compiled `.js` and `.d.ts` expose `tokens`, `TokenMode` and
   `TokenVariable`. For example, `tokens.dark["--compass-color-accent-solid"]` contains

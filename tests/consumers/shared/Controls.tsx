@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import {
+  DropdownMenu,
   Combobox,
   Dialog,
   NavigationGroup,
@@ -81,6 +82,11 @@ export function Controls() {
             <NavigationGroup label="Browse">
               <Pagination next="#more" />
             </NavigationGroup>
+            <DropdownMenu
+              trigger={<Button>File actions</Button>}
+              menuLabel="File actions"
+              commands={[{ id: "focus", label: "Use dark mode", onSelect: () => setMode("dark") }]}
+            />
             <Tabs
               label="Sections"
               items={[

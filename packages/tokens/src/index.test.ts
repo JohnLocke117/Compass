@@ -11,7 +11,7 @@ test("the reviewed snapshot produces stable, matching mode keys", () => {
   const [light, dark] = css.trim().split("\n\n")
   assert(light && dark)
   const keys = (block: string) => block.match(/--compass-[\w-]+:/g)
-  assert.equal(keys(light)?.length, 325)
+  assert.equal(keys(light)?.length, 330)
   assert.deepEqual(keys(light), keys(dark))
   assert.match(light, /--compass-color-accent-surface-hover: #FADFD9;/)
   assert.match(dark, /--compass-color-accent-surface-hover: #422D27;/)
@@ -23,6 +23,8 @@ test("the reviewed snapshot produces stable, matching mode keys", () => {
     dark,
     /--compass-color-accent-solid: var\(--compass-color-choice-accent-dark-solid\);/,
   )
+  assert(light.includes("--compass-color-viz-series-2: var(--compass-color-palette-info-700)"))
+  assert(dark.includes("--compass-color-viz-series-2: var(--compass-color-palette-info-300)"))
   assert.match(light, /--compass-opacity-scrim: 0\.32;/)
   assert.match(dark, /--compass-opacity-scrim: 0\.56;/)
 })

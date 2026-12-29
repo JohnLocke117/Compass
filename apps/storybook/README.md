@@ -30,3 +30,34 @@ declaration checks because Storybook 11.1.2 declarations conflict with exact opt
 Run `npm run storybook:build` to produce `apps/storybook/storybook-static/` using the built
 workspace entry, fonts and licence notices. CI runs the workspace build after the library
 checks. Generated site files stay out of Git. Deployment is a separate decision.
+
+## Distributing the catalogue
+
+Run `npm run storybook:pack` from the root, then `npm run storybook:preview` and visit
+[the static preview](http://127.0.0.1:6107/). The archive and checksum are in `dist/`.
+A clean checkout tagged with the matching package version produces a name like
+`compass-storybook-v0.1.0.tar.gz`. Previews include the commit prefix and mark local edits
+with `-dirty`. Check `compass.json` inside the site for the exact source revision, version,
+tag and story count. Use a tagged build when referring to a published package.
+
+The [Storybook workflow](../../.github/workflows/storybook.yml) builds PRs and pushes to dev
+and main with read-only repository access. It checks the archive, extracts it and runs the
+Chromium story and accessibility suite against the extracted files. Download the
+`compass-storybook` artifact within 30 days. Once the workflow is on the default branch,
+use Run workflow with a release tag to rebuild historical catalogues, including v0.1.0.
+It has no npm publication or deployment permissions.
+
+After unzipping the workflow artifact, verify its checksum and extract into an empty directory.
+For a tagged build on macOS, substitute the desired version in these commands.
+
+```sh
+shasum -a 256 -c compass-storybook-v0.1.0.tar.gz.sha256
+mkdir catalogue-v0.1.0
+tar -xzf compass-storybook-v0.1.0.tar.gz -C catalogue-v0.1.0
+python3 -m http.server 6107 --bind 127.0.0.1 --directory catalogue-v0.1.0
+```
+
+For future internal hosting, serve the complete extracted directory at the site root, including
+the iframe, assets and notices. Keep the previous verified directory for rollback. Check
+the manager, a direct story URL, both modes and fonts before switching traffic. Internal
+DNS, TLS and access controls for `compass.home.arpa` must be arranged separately.

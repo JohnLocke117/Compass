@@ -1,6 +1,6 @@
 {
   "name": "@johnlocke117/compass-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "files": [
     "dist"
@@ -16,7 +16,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "vite build && tsc -p tsconfig.build.json && node build-styles.mjs",
+    "build": "vite build && tsc -p tsconfig.build.json && node build-types.mjs && node build-styles.mjs",
     "test": "vitest run"
   },
   "peerDependencies": {

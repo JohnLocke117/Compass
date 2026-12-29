@@ -40,7 +40,7 @@ jobs:
       - run: node tests/consumers/check.mjs
       - name: Save browser report, traces and image comparisons
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-failures
           path: |
@@ -52,7 +52,7 @@ jobs:
         run: |
           git show HEAD^1:packages/react/package.json > dist/previous.json
           node scripts/release.mjs check dist/previous.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' || github.base_ref == 'main'
         with:
           name: npm-package

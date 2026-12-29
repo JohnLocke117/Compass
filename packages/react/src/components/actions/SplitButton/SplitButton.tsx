@@ -1,18 +1,14 @@
 "use client"
-import * as Menu from "@radix-ui/react-dropdown-menu"
-import { useState, type ComponentPropsWithRef, type ReactNode } from "react"
-import { CompassScope } from "../../../theme/Compass"
+import type { Ownership } from "../../ownership"
+import { DropdownMenu, type DropdownMenuCommand } from "../DropdownMenu"
+import { type ComponentPropsWithRef, type ReactNode } from "react"
 import { Button, type ButtonSize } from "../Button"
 import { IconButton } from "../IconButton"
 import styles from "./SplitButton.module.css"
 
-export interface SplitButtonCommand {
-  id: string
-  label: string
-  disabled?: boolean
-  onSelect: () => void
-}
-export interface SplitButtonProps extends Omit<
+export type SplitButtonCommand = DropdownMenuCommand
+export type SplitButtonProps = Ownership<"open", boolean> & SplitButtonOptions
+interface SplitButtonOptions extends Omit<
   ComponentPropsWithRef<"button">,
   "dangerouslySetInnerHTML"
 > {
@@ -21,8 +17,6 @@ export interface SplitButtonProps extends Omit<
   size?: ButtonSize
   menuLabel: string
   commands: readonly SplitButtonCommand[]
-  open?: boolean
-  defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
 }
 
@@ -39,9 +33,6 @@ export function SplitButton({
   className,
   ...action
 }: SplitButtonProps) {
-  const unavailable = disabled || !commands.length
-  const [local, setLocal] = useState(!unavailable && !!defaultOpen)
-  if (unavailable && local) setLocal(false)
   return (
     <span className={styles.split} data-tone={appearance}>
       <Button
@@ -53,20 +44,17 @@ export function SplitButton({
       >
         {children}
       </Button>
-      <Menu.Root
-        modal={false}
-        open={!unavailable && (open ?? local)}
-        onOpenChange={(next) => {
-          if (open === undefined) setLocal(next)
-          onOpenChange?.(next)
-        }}
-      >
-        <Menu.Trigger asChild>
+      <DropdownMenu
+        menuLabel={menuLabel}
+        commands={commands}
+        disabled={!!disabled}
+        {...(open === undefined ? { defaultOpen: !!defaultOpen } : { open })}
+        onOpenChange={(next) => onOpenChange?.(next)}
+        trigger={
           <IconButton
             size={size}
             appearance={appearance}
             className={styles.trigger}
-            disabled={unavailable}
             aria-label={menuLabel}
             icon={
               <svg
@@ -81,24 +69,8 @@ export function SplitButton({
               </svg>
             }
           />
-        </Menu.Trigger>
-        <Menu.Portal>
-          <CompassScope>
-            <Menu.Content className={styles.menu} align="end" aria-label={menuLabel}>
-              {commands.map((command) => (
-                <Menu.Item
-                  className={styles.item}
-                  key={command.id}
-                  disabled={!!command.disabled}
-                  onSelect={command.onSelect}
-                >
-                  {command.label}
-                </Menu.Item>
-              ))}
-            </Menu.Content>
-          </CompassScope>
-        </Menu.Portal>
-      </Menu.Root>
+        }
+      />
     </span>
   )
 }

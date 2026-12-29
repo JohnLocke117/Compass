@@ -1,0 +1,39 @@
+.root {
+  min-width: 0;
+  margin: 0;
+  padding: var(--compass-space-12) var(--compass-space-16) var(--compass-space-16);
+  border-radius: var(--compass-radius-sm);
+  background: var(--compass-color-bg-subtle);
+  color: var(--compass-color-text-secondary);
+  font:
+    var(--compass-type-label-default-font-weight)
+      var(--compass-type-label-default-font-size)/var(--compass-type-label-default-line-height)
+      var(--compass-type-label-default-font-family),
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.root > figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--compass-space-8);
+}
+.root > figcaption > span:first-child {
+  margin-inline-end: auto;
+}
+.root > pre {
+  margin: var(--compass-space-16) 0 0;
+  overflow: auto;
+  color: var(--compass-color-text-primary);
+}
+.root > pre:focus-visible {
+  outline: var(--compass-border-width-strong) solid var(--compass-color-border-focus);
+  outline-offset: var(--compass-space-2);
+}
+.root > pre,
+.root code {
+  font:
+    var(--compass-type-mono-code-font-size)/var(--compass-type-mono-code-line-height)
+      var(--compass-type-mono-code-font-family),
+    monospace;
+}

@@ -1,7 +1,7 @@
 "use client"
 import { useImperativeHandle, useLayoutEffect, useRef } from "react"
 import { Indicator, type IndicatorProps } from "../Indicator"
-export interface CheckboxProps extends IndicatorProps {
+export type CheckboxProps = IndicatorProps & {
   indeterminate?: boolean
 }
 export function Checkbox({ ref, indeterminate = false, onChange, ...props }: CheckboxProps) {

@@ -23,6 +23,7 @@ export const Groups = {
       <p>
         <ButtonGroup
           type="multiple"
+          size="sm"
           aria-label="Formats"
           options={[
             { label: "Bold", value: "bold" },

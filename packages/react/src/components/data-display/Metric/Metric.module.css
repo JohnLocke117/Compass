@@ -1,0 +1,27 @@
+.root {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  gap: var(--compass-space-8);
+  align-content: start;
+  padding: var(--compass-space-20);
+  border-radius: var(--compass-radius-sm);
+  background: var(--compass-color-bg-surface);
+  color: var(--compass-color-text-secondary);
+  overflow-wrap: anywhere;
+  font:
+    var(--compass-type-body-compact-font-size)/var(--compass-type-body-compact-line-height)
+      var(--compass-type-body-compact-font-family),
+    sans-serif;
+}
+.root > figcaption {
+  font-weight: var(--compass-type-label-default-font-weight);
+}
+.value {
+  color: var(--compass-color-text-primary);
+  font:
+    var(--compass-type-mono-metric-font-weight)
+      var(--compass-type-mono-metric-font-size)/var(--compass-type-mono-metric-line-height)
+      var(--compass-type-mono-metric-font-family),
+    monospace;
+}
