@@ -6,7 +6,7 @@ import { resolve } from "node:path"
 // Give only the test browser a separate home, outside the uploaded reports.
 function firefoxOptions() {
   if (process.platform !== "darwin") return {}
-  const home = resolve("node_modules/.cache/compass-firefox")
+  const home = resolve(".cache/compass-firefox")
   mkdirSync(resolve(home, "Library/Application Support/Firefox/Profiles"), { recursive: true })
   return { env: { HOME: home, CFFIXED_USER_HOME: home } }
 }

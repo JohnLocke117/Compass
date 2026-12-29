@@ -1,0 +1,54 @@
+import { test, expect } from "@playwright/test"
+
+const mode = process.env.CONSUMER_MODE
+const light = "rgb(25, 25, 25)"
+const dark = "rgb(240, 236, 232)"
+
+test.describe(mode + " server render", () => {
+  test.use({ javaScriptEnabled: false })
+  test("ships styled HTML before hydration", async ({ page }) => {
+    const response = await page.goto("/")
+    expect(response?.status()).toBe(200)
+    await expect(page.getByRole("button", { name: "Server rendered" })).toBeDisabled()
+    const toggle = page.getByRole("button", { name: "Switch mode" })
+    await expect(toggle).toHaveCSS("background-color", light)
+    await expect(toggle).toHaveCSS("height", "40px")
+    await expect(page.locator("main")).toHaveCSS(
+      "padding-top",
+      mode === "tailwind" ? "24px" : "0px",
+    )
+    await expect(page.getByRole("button", { name: "Return focus" })).toHaveCount(0)
+  })
+})
+
+test(mode + " hydration, keyboard and portal inheritance", async ({ page }) => {
+  const errors: string[] = []
+  page.on("pageerror", (error) => errors.push(error.message))
+  page.on("console", (message) => {
+    if (message.type() === "error" || /hydrat/i.test(message.text())) errors.push(message.text())
+  })
+  await page.goto("/")
+  const toggle = page.getByRole("button", { name: "Switch mode" })
+  const portal = page
+    .locator("body > [data-compass-mode]")
+    .getByRole("button", { name: "Return focus" })
+  await expect(portal).toHaveCSS("background-color", light)
+  await expect(toggle).toHaveCSS("font-family", /Instrument Sans/)
+  expect(
+    await page.evaluate(async () => {
+      const faces = await document.fonts.load('600 14px "Instrument Sans"')
+      return faces.some((face) => face.status === "loaded")
+    }),
+  ).toBe(true)
+  await page.keyboard.press("Tab")
+  await expect(toggle).toBeFocused()
+  await page.keyboard.press("Enter")
+  for (const button of [toggle, portal]) await expect(button).toHaveCSS("background-color", dark)
+  await page.keyboard.press("Tab")
+  await expect(portal).toBeFocused()
+  await page.keyboard.press("Enter")
+  await expect(toggle).toBeFocused()
+  await page.keyboard.press("Space")
+  for (const button of [toggle, portal]) await expect(button).toHaveCSS("background-color", light)
+  expect(errors).toEqual([])
+})

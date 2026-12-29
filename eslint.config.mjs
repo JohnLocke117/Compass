@@ -4,6 +4,7 @@ import tseslint from "typescript-eslint"
 
 export default defineConfig(
   globalIgnores([
+    ".cache/compass-firefox/**",
     "**/dist/**",
     "**/coverage/**",
     "**/generated/**",
