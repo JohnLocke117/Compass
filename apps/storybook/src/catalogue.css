@@ -1,0 +1,237 @@
+.catalogue {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  min-height: 100vh;
+}
+.sheet,
+.portal {
+  color: var(--compass-color-text-primary);
+  font:
+    var(--compass-type-body-default-font-size)/var(--compass-type-body-default-line-height)
+      var(--compass-type-body-default-font-family),
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.sheet {
+  background: var(--compass-color-bg-canvas);
+  container-type: inline-size;
+  min-width: 0;
+}
+.guide *,
+.legend,
+.portal * {
+  box-sizing: border-box;
+}
+.guide,
+.legend {
+  max-width: var(--compass-size-reading-max);
+  margin: auto;
+  padding: var(--compass-space-32) clamp(16px, 7cqw, 48px);
+}
+.legend,
+.guide code,
+.guide pre,
+.guide output {
+  font:
+    var(--compass-type-mono-meta-font-size)/1.5 var(--compass-type-mono-meta-font-family),
+    monospace;
+}
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-block: var(--compass-space-16);
+  border-bottom: 1px solid var(--compass-color-border-subtle);
+  color: var(--compass-color-text-secondary);
+}
+.legend span {
+  color: var(--compass-color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.legend span::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: var(--compass-color-accent-graphic);
+  border-radius: 50%;
+}
+.guide h1,
+.guide h2,
+.portal h2 {
+  font:
+    500 var(--compass-type-heading-page-font-size)/1.2 var(--compass-type-heading-page-font-family),
+    serif;
+  margin: 0;
+  letter-spacing: var(--compass-type-heading-page-letter-spacing);
+}
+.guide h2,
+.portal h2 {
+  font-size: var(--compass-type-heading-subsection-font-size);
+  margin: 32px 0 16px;
+}
+.guide p,
+.portal p {
+  color: var(--compass-color-text-secondary);
+  margin: 12px 0 24px;
+}
+.guide .hero {
+  text-align: center;
+  padding: 8px 0 32px;
+  border-bottom: 1px solid var(--compass-color-border-subtle);
+}
+.hero h1 {
+  font-size: clamp(40px, 13cqw, 72px);
+  letter-spacing: -0.045em;
+  margin-top: 16px;
+}
+.hero p {
+  max-width: 34ch;
+  margin: 4px auto 0;
+}
+.dial {
+  width: min(46cqw, 216px);
+  display: block;
+  margin: auto;
+}
+.directory {
+  margin: 0;
+  padding: 0;
+  counter-reset: item;
+}
+.directory li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 16px;
+  list-style: none;
+  padding: 16px 0;
+  border-top: 1px solid var(--compass-color-border-subtle);
+  color: var(--compass-color-text-secondary);
+}
+.directory li::before {
+  counter-increment: item;
+  content: counter(item, decimal-leading-zero);
+  grid-row: span 2;
+  font: 500 14px/24px var(--compass-type-mono-meta-font-family);
+  color: var(--compass-color-accent-text-default);
+}
+.directory strong {
+  color: var(--compass-color-text-primary);
+  font-weight: 600;
+}
+.guide pre,
+.surface,
+.raised {
+  background: var(--compass-color-bg-surface);
+  color: var(--compass-color-text-primary);
+  border: 1px solid var(--compass-color-border-subtle);
+  border-radius: var(--compass-radius-lg);
+  padding: var(--compass-space-24);
+  margin: 24px 0;
+  white-space: pre-wrap;
+}
+.guide code,
+.guide output {
+  color: var(--compass-color-text-secondary);
+}
+.row,
+.measure,
+.sample {
+  padding: 12px 0;
+  border-top: 1px solid var(--compass-color-border-subtle);
+}
+.row,
+.measure {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.chip {
+  flex: none;
+  width: 48px;
+  height: 32px;
+  border-radius: var(--compass-radius-md);
+  border: 1px solid var(--compass-color-border-subtle);
+}
+.measure {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.measure div {
+  height: 8px;
+  max-width: 100%;
+  background: var(--compass-color-accent-graphic);
+  margin-right: auto;
+  order: -1;
+}
+.sample div,
+.surface div {
+  margin-top: 12px;
+}
+.guide :is(button, select),
+.portal button {
+  font: inherit;
+  color: var(--compass-color-action-primary-fg);
+  background: var(--compass-color-action-primary-bg-default);
+  border: 0;
+  border-radius: var(--compass-radius-md);
+  min-height: var(--compass-size-control-md);
+  padding: 0 16px;
+  cursor: pointer;
+}
+.guide :is(button, select):hover,
+.portal button:hover {
+  background: var(--compass-color-action-primary-bg-hover);
+}
+.guide :focus-visible,
+.portal :focus-visible {
+  outline: 2px solid var(--compass-color-border-focus);
+  outline-offset: 2px;
+}
+.portal dialog {
+  margin: auto;
+  width: min(400px, 90vw);
+}
+.portal h2 {
+  margin-top: 0;
+}
+.portal dialog::backdrop {
+  background: var(--compass-color-bg-scrim);
+  opacity: var(--compass-opacity-scrim);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .catalogue[data-motion="system"] .dial {
+    animation: orient 0.6s ease-out;
+  }
+}
+@keyframes orient {
+  from {
+    transform: rotate(-32deg);
+  }
+}
+.catalogue[data-motion="reduce"] *,
+.catalogue[data-motion="reduce"] *::before,
+.catalogue[data-motion="reduce"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.row output {
+  margin-left: auto;
+}
+.sample div,
+.surface div {
+  text-transform: var(--case, none);
+}
+.row {
+  flex-wrap: wrap;
+}
+
+.accent-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: var(--compass-size-control-lg);
+}

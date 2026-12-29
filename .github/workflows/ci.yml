@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/consumers/*/package-lock.json
+      - run: npm install --global "$(node -p 'require("./package.json").packageManager')"
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:unit
+      - run: npx playwright install --with-deps --no-shell chromium
+      - if: github.ref == 'refs/heads/main'
+        run: npx playwright install --with-deps firefox webkit
+      - run: npm run build
+      - run: npm run theme:check
+      - run: npm run build -w apps/storybook
+      - run: npx playwright test --project=chromium
+      - if: github.ref == 'refs/heads/main'
+        run: npx playwright test --project=firefox --project=webkit
+      - run: node tests/consumers/check.mjs
+      - name: Save browser report, traces and image comparisons
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-failures
+          path: |
+            playwright-report/
+            test-results/
+            tests/visual/baselines/
+          retention-days: 7

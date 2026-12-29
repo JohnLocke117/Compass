@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "declaration": true, "lib": ["ES2022"] },
+  "files": ["dist/tokens.ts"]
+}

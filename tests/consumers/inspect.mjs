@@ -1,0 +1,62 @@
+import assert from "node:assert/strict"
+import { execFileSync } from "node:child_process"
+import { gzipSync } from "node:zlib"
+import { log } from "node:console"
+
+export function inspectArchive(pack, archive) {
+  const read = (path) => execFileSync("tar", ["-xOf", archive, "package/" + path])
+  const manifest = JSON.parse(read("package.json"))
+  assert.equal(manifest.name, "compass-ui")
+  assert.equal(manifest.type, "module")
+  assert.deepEqual(manifest.peerDependencies, { react: "^19.0.0", "react-dom": "^19.0.0" })
+  assert.deepEqual(manifest.exports, {
+    ".": { types: "./dist/index.d.ts", import: "./dist/index.js" },
+    "./styles.css": "./dist/styles.css",
+    "./fonts.css": "./dist/fonts.css",
+  })
+  assert.equal(manifest.types, manifest.exports["."].types)
+  assert.doesNotMatch(JSON.stringify(manifest), /@compass\/|workspace:/)
+  for (const field of ["dependencies", "optionalDependencies", "bundledDependencies"]) {
+    assert.equal(manifest[field], undefined, "Review runtime dependencies before packing")
+  }
+  const files = pack.files.map((file) => file.path)
+  const fonts = read("dist/fonts.css").toString()
+  const assets = [...fonts.matchAll(/url\(\.\/(files\/[\w-]+\.woff2)\)/g)].map(
+    ([, path]) => "dist/" + path,
+  )
+  assert.equal(assets.length, 7)
+  const licenses = ["instrument-sans", "newsreader", "ibm-plex-mono"].map(
+    (name) => "dist/files/" + name + "-LICENSE.txt",
+  )
+  const js = ["dist/index.js", "dist/theme.js"]
+  const declarations = [
+    "index",
+    "theme/Compass",
+    "components/actions/Button/index",
+    "components/actions/Button/Button",
+  ].map((path) => "dist/" + path + ".d.ts")
+  assert.deepEqual(
+    files.sort(),
+    [
+      "package.json",
+      ...js,
+      ...declarations,
+      "dist/styles.css",
+      "dist/fonts.css",
+      ...assets,
+      ...licenses,
+    ].sort(),
+  )
+  for (const path of assets) assert.equal(read(path).toString("ascii", 0, 4), "wOF2")
+  for (const path of licenses) assert.match(read(path).toString(), /SIL OPEN FONT LICENSE/i)
+  for (const path of [...js, ...declarations, "dist/styles.css", "dist/fonts.css"]) {
+    assert.doesNotMatch(read(path).toString(), /@compass\/|workspace:/, path)
+  }
+  const entry = read(js[0]).toString()
+  assert.doesNotMatch(entry, /^\s*["']use client["']/)
+  assert.match(entry, /from ["']react\/jsx-runtime["']/)
+  assert.match(read(js[1]).toString(), /^["']use client["']/)
+  log(pack.filename, pack.integrity, pack.size, "bytes packed")
+  for (const path of [...js, "dist/styles.css"])
+    log(path, gzipSync(read(path)).length, "bytes gzip")
+}

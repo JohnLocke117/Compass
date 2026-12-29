@@ -1,1 +1,11 @@
-.idea
+.idea/
+node_modules/
+dist/
+coverage/
+storybook-static/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+.DS_Store
+/.cache/compass-firefox/

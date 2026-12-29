@@ -1,0 +1,22 @@
+{
+  "name": "@compass/storybook",
+  "version": "0.0.0",
+  "private": true,
+  "devDependencies": {
+    "@storybook/react-vite": "11.1.2",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "storybook": "11.1.2",
+    "vite": "8.4.6",
+    "compass-ui": "file:../../packages/react"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev --host 127.0.0.1 --port 6006 --disable-telemetry",
+    "build": "storybook build --disable-telemetry",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --outDir storybook-static --host 127.0.0.1 --port 6107 --strictPort"
+  }
+}
