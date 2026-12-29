@@ -25,6 +25,12 @@ assert.deepEqual(
     "PasswordInput",
     "SearchInput",
     "NumberInput",
+    "Checkbox",
+    "Radio",
+    "Switch",
+    "ChoiceRow",
+    "Select",
+    "Combobox",
     "useCompass",
   ].sort(),
 )

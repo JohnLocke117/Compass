@@ -1,0 +1,49 @@
+import { render, screen } from "@testing-library/react"
+import { expect, it, vi } from "vitest"
+import userEvent from "@testing-library/user-event"
+import { Combobox } from "./Combobox"
+it("filters and skips disabled results without committing until Enter", async () => {
+  const user = userEvent.setup()
+  const change = vi.fn()
+  render(
+    <Combobox
+      label="Language"
+      options={[
+        { label: "English", value: "en", disabled: true },
+        { label: "French", value: "fr" },
+      ]}
+      onValueChange={change}
+    />,
+  )
+  const input = screen.getByRole("combobox")
+  await user.type(input, "en")
+  await user.keyboard("{ArrowDown}")
+  expect(change).not.toHaveBeenCalled()
+  await user.keyboard("{Enter}")
+  expect(change).toHaveBeenCalledExactlyOnceWith("fr")
+  expect(document.activeElement).toBe(input)
+})
+
+it("preserves the controlled value and ignores an uncommitted query in form data", async () => {
+  const change = vi.fn()
+  const { container } = render(
+    <form>
+      <Combobox
+        name="lang"
+        label="Language"
+        value="fr"
+        options={[
+          { label: "English", value: "en" },
+          { label: "French", value: "fr" },
+        ]}
+        onValueChange={change}
+      />
+    </form>,
+  )
+  const user = userEvent.setup()
+  await user.type(screen.getByRole("combobox"), "eng")
+  expect(new FormData(container.querySelector("form")!).get("lang")).toBe("fr")
+  await user.keyboard("{ArrowDown}{Enter}")
+  expect(change).toHaveBeenCalledWith("en")
+  expect(screen.getByDisplayValue("French")).toBeTruthy()
+})

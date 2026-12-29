@@ -1,0 +1,15 @@
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--compass-space-8);
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: start;
+}
+.trigger[data-placeholder] > span {
+  color: var(--compass-color-text-placeholder);
+}
+.panel {
+  width: var(--radix-select-trigger-width);
+  max-height: min(var(--radix-select-content-available-height), calc(6 * var(--_side)));
+}

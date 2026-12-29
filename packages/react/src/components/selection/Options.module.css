@@ -1,0 +1,77 @@
+.list {
+  --_side: var(--compass-size-control-md);
+  --_icon: var(--compass-size-icon-md);
+  box-sizing: border-box;
+  color: var(--compass-color-text-primary);
+  font:
+    var(--compass-type-body-default-font-size)/var(--compass-type-body-default-line-height)
+      var(--compass-type-body-default-font-family),
+    sans-serif;
+  background: var(--compass-color-bg-surface);
+  border: var(--compass-border-width-default) solid var(--compass-color-border-subtle);
+  border-radius: var(--compass-radius-sm);
+  box-shadow: var(--compass-elevation-medium);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.list[data-size="sm"] {
+  --_side: var(--compass-size-control-sm);
+  --_icon: var(--compass-size-icon-sm);
+  font-size: var(--compass-type-body-compact-font-size);
+  line-height: var(--compass-type-body-compact-line-height);
+}
+.list[data-size="lg"] {
+  --_side: var(--compass-size-control-lg);
+  --_icon: var(--compass-size-icon-lg);
+}
+.option {
+  position: relative;
+  box-sizing: border-box;
+  min-height: var(--_side);
+  display: flex;
+  align-items: center;
+  gap: var(--compass-space-8);
+  padding-inline: var(--compass-space-12);
+  outline: 0;
+  cursor: pointer;
+}
+.option:hover {
+  background: var(--compass-color-bg-subtle);
+}
+.option[data-highlighted] {
+  background: var(--compass-color-action-quiet-bg-pressed);
+}
+.option[data-highlighted]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 0;
+  width: var(--compass-border-width-strong);
+  background: var(--compass-color-text-primary);
+}
+.option:is([data-disabled], [aria-disabled="true"]) {
+  cursor: not-allowed;
+  background: transparent;
+  color: var(--compass-color-action-disabled-fg);
+}
+.mark {
+  width: var(--_icon);
+  flex: none;
+}
+.chevron {
+  width: var(--_glyph);
+  flex: none;
+  pointer-events: none;
+}
+.label,
+.option > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (forced-colors: active) {
+  .option[data-highlighted] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

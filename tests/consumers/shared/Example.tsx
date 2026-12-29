@@ -1,5 +1,11 @@
 import {
   ButtonGroup,
+  Checkbox,
+  Radio,
+  Switch,
+  ChoiceRow,
+  Select,
+  Combobox,
   FieldLabel,
   FieldMessage,
   TextField,
@@ -59,6 +65,21 @@ export function Example() {
         <PasswordInput label="Password" disabled />
         <SearchInput label="Find" disabled />
         <NumberInput label="Quantity" stepper disabled defaultValue={1} />
+        <ChoiceRow control={<Checkbox disabled indeterminate />}>Mixed</ChoiceRow>
+        <Radio aria-label="Weekly" disabled defaultChecked />
+        <Switch disabled aria-label="Preview" />
+        <Select
+          label="Format"
+          options={[{ value: "text", label: "Text" }]}
+          disabled
+          defaultValue="text"
+        />
+        <Combobox
+          label="Locale"
+          disabled
+          options={[{ value: "fr", label: "French" }]}
+          defaultValue="fr"
+        />
       </CompassProvider>
     </main>
   )

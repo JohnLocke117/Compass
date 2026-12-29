@@ -16,7 +16,11 @@ export function inspectArchive(pack, archive) {
   })
   assert.equal(manifest.types, manifest.exports["."].types)
   assert.doesNotMatch(JSON.stringify(manifest), /@compass\/|workspace:/)
-  assert.deepEqual(manifest.dependencies, { "@radix-ui/react-dropdown-menu": "2.3.3" })
+  assert.deepEqual(manifest.dependencies, {
+    "@radix-ui/react-dropdown-menu": "2.3.3",
+    "@radix-ui/react-select": "2.5.3",
+    "@floating-ui/react-dom": "2.1.10",
+  })
   for (const field of ["optionalDependencies", "bundledDependencies"]) {
     assert.equal(manifest[field], undefined, "Review runtime dependencies before packing")
   }
@@ -34,6 +38,8 @@ export function inspectArchive(pack, archive) {
     "index",
     "theme/Compass",
     "client",
+    "components/selection/Indicator",
+    "components/selection/Options",
     "components/inputs/Field",
     "components/actions/Button/index",
     "components/actions/Button/Button",
@@ -61,6 +67,18 @@ export function inspectArchive(pack, archive) {
     "components/inputs/SearchInput/SearchInput",
     "components/inputs/NumberInput/index",
     "components/inputs/NumberInput/NumberInput",
+    "components/selection/Checkbox/index",
+    "components/selection/Checkbox/Checkbox",
+    "components/selection/Radio/index",
+    "components/selection/Radio/Radio",
+    "components/selection/Switch/index",
+    "components/selection/Switch/Switch",
+    "components/selection/ChoiceRow/index",
+    "components/selection/ChoiceRow/ChoiceRow",
+    "components/selection/Select/index",
+    "components/selection/Select/Select",
+    "components/selection/Combobox/index",
+    "components/selection/Combobox/Combobox",
   ].map((path) => "dist/" + path + ".d.ts")
   assert.deepEqual(
     files.sort(),
