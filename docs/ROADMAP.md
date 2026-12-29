@@ -1,6 +1,6 @@
 # Compass roadmap
 
-**Phase 5.1–5.3 implemented · Checkpoint A review before 5.4**
+**Phase 5.1–5.4 implemented · Checkpoint B in progress**
 
 Build Compass independently as the source of truth for shared UI. The first milestone is complete. The same packed `compass-ui` Button works in isolated Vite and Next.js consumers. The next milestone is a cohesive library across all seven families in Minimal Light and Dark with Vermilion.
 
@@ -41,7 +41,7 @@ The former 4.9 pilots are retired, including local experiments in product reposi
 | 5.1 | [Actions](ACTIONS.md) including [IconButton](ICON-BUTTON.md) · implemented |
 | 5.2 | [Inputs](INPUTS.md) · implemented |
 | 5.3 | [Selection](SELECTION.md) · implemented |
-| 5.4 | Feedback and Status |
+| 5.4 | [Feedback and Status](FEEDBACK.md) · implemented |
 | 5.5 | Surfaces and Overlays |
 | 5.6 | Navigation |
 | 5.7 | Data Display |

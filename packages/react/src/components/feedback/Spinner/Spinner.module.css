@@ -1,0 +1,28 @@
+.root {
+  vertical-align: middle;
+  color: var(--compass-color-text-primary);
+  width: var(--_size);
+  height: var(--_size);
+}
+.inverse {
+  color: var(--compass-color-text-inverse);
+}
+.sm {
+  --_size: var(--compass-size-icon-sm);
+}
+.md {
+  --_size: var(--compass-size-icon-md);
+}
+.lg {
+  --_size: var(--compass-size-icon-lg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root {
+    animation: spin 0.8s linear infinite;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

@@ -19,6 +19,7 @@ export function inspectArchive(pack, archive) {
   assert.deepEqual(manifest.dependencies, {
     "@radix-ui/react-dropdown-menu": "2.3.3",
     "@radix-ui/react-select": "2.5.3",
+    "@radix-ui/react-toast": "1.3.8",
     "@floating-ui/react-dom": "2.1.10",
   })
   for (const field of ["optionalDependencies", "bundledDependencies"]) {
@@ -38,6 +39,7 @@ export function inspectArchive(pack, archive) {
     "index",
     "theme/Compass",
     "client",
+    "components/feedback/Notice",
     "components/selection/Indicator",
     "components/selection/Options",
     "components/inputs/Field",
@@ -79,6 +81,20 @@ export function inspectArchive(pack, archive) {
     "components/selection/Select/Select",
     "components/selection/Combobox/index",
     "components/selection/Combobox/Combobox",
+    "components/feedback/Status/index",
+    "components/feedback/Status/Status",
+    "components/feedback/InlineMessage/index",
+    "components/feedback/InlineMessage/InlineMessage",
+    "components/feedback/Spinner/index",
+    "components/feedback/Spinner/Spinner",
+    "components/feedback/ProgressBar/index",
+    "components/feedback/ProgressBar/ProgressBar",
+    "components/feedback/Skeleton/index",
+    "components/feedback/Skeleton/Skeleton",
+    "components/feedback/Alert/index",
+    "components/feedback/Alert/Alert",
+    "components/feedback/Toast/index",
+    "components/feedback/Toast/Toast",
   ].map((path) => "dist/" + path + ".d.ts")
   assert.deepEqual(
     files.sort(),

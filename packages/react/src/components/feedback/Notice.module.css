@@ -1,0 +1,62 @@
+.neutral {
+  --_ink: var(--compass-color-text-secondary);
+  --_surface: var(--compass-color-bg-subtle);
+}
+.success {
+  --_ink: var(--compass-color-status-success-text);
+  --_surface: var(--compass-color-status-success-surface);
+}
+.info {
+  --_ink: var(--compass-color-status-info-text);
+  --_surface: var(--compass-color-status-info-surface);
+}
+.warning {
+  --_ink: var(--compass-color-status-warning-text);
+  --_surface: var(--compass-color-status-warning-surface);
+}
+.error {
+  --_ink: var(--compass-color-status-error-text);
+  --_surface: var(--compass-color-status-error-surface);
+}
+.mark {
+  flex: none;
+  width: var(--compass-size-icon-md);
+  height: var(--compass-size-icon-md);
+  color: var(--_ink);
+}
+.notice {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--compass-space-12);
+  padding: var(--compass-space-16);
+  border-radius: var(--compass-radius-lg);
+  background: var(--_surface);
+  color: var(--compass-color-text-primary);
+  overflow-wrap: anywhere;
+  font:
+    var(--compass-type-label-default-font-weight)
+      var(--compass-type-label-default-font-size)/var(--compass-type-label-default-line-height)
+      var(--compass-type-label-default-font-family),
+    sans-serif;
+  letter-spacing: var(--compass-type-label-default-letter-spacing);
+}
+.content {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: var(--compass-space-4);
+}
+.detail {
+  font:
+    var(--compass-type-body-compact-font-weight)
+      var(--compass-type-body-compact-font-size)/var(--compass-type-body-compact-line-height)
+      var(--compass-type-body-compact-font-family),
+    sans-serif;
+  letter-spacing: var(--compass-type-body-compact-letter-spacing);
+  color: var(--compass-color-text-secondary);
+}
+.actions {
+  padding-block: var(--compass-space-4);
+  display: flex;
+}
