@@ -22,6 +22,16 @@ test.describe(mode + " server render", () => {
       "60",
     )
     await expect(page.getByText("Version history")).toBeVisible()
+    await expect(page.getByRole("link", { name: "Overview" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    )
+    await expect(page.getByRole("table", { name: "Activity" }).getByRole("cell")).toHaveCSS(
+      "text-align",
+      "end",
+    )
+    await expect(page.getByRole("definition")).toHaveText("East")
+    await expect(page.getByRole("listitem").filter({ hasText: "December" })).toBeVisible()
     const add = page.getByRole("button", { name: "Add" })
     await expect(add).toBeDisabled()
     await expect(add).toHaveCSS("width", "40px")
@@ -61,6 +71,8 @@ test(mode + " hydration, keyboard and portal inheritance", async ({ page }) => {
   await page.keyboard.press("Enter")
   for (const button of [toggle, portal]) await expect(button).toHaveCSS("background-color", dark)
   await page.keyboard.press("Tab")
+  await expect(page.getByRole("region", { name: "Activity" })).toBeFocused()
+  await page.keyboard.press("Tab")
   await expect(portal).toBeFocused()
   await page.keyboard.press("Enter")
   await expect(toggle).toBeFocused()
@@ -71,5 +83,9 @@ test(mode + " hydration, keyboard and portal inheritance", async ({ page }) => {
   await expect(page.getByRole("dialog", { name: "Settings" })).toBeVisible()
   await page.keyboard.press("Escape")
   await expect(opener).toBeFocused()
+  await page.getByRole("tab", { name: "Summary" }).press("End")
+  await expect(page.getByRole("tab", { name: "History" })).toBeFocused()
+  await page.keyboard.press("Enter")
+  await expect(page.getByRole("tabpanel")).toHaveText("Recent changes")
   expect(errors).toEqual([])
 })

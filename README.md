@@ -1,7 +1,7 @@
 # Compass
 
 Compass is a shared UI kit for React applications. The packed library is verified in standalone Vite and Next.js apps.
-All workspaces are private. The local `compass-ui` entry exports Actions, Inputs, Selection, Feedback, Surfaces and the theme API.
+All workspaces are private. The local `compass-ui` entry exports Actions, Inputs, Selection, Feedback, Surfaces, Navigation, Data Display and the theme API.
 
 ## Local development
 
@@ -121,6 +121,6 @@ To keep the original width and accessible name, the spinner replaces an icon or 
 
 ## Component guides
 
-See the [Actions](docs/ACTIONS.md), [Inputs](docs/INPUTS.md), [Selection](docs/SELECTION.md), [Feedback](docs/FEEDBACK.md) and [Surfaces](docs/SURFACES.md)
-guides. Open Patterns in Storybook to review registration, report settings, search, export activity and access settings.
+See the [Actions](docs/ACTIONS.md), [Inputs](docs/INPUTS.md), [Selection](docs/SELECTION.md), [Feedback](docs/FEEDBACK.md), [Surfaces](docs/SURFACES.md), [Navigation](docs/NAVIGATION.md) and [Data Display](docs/DATA-DISPLAY.md)
+guides. Open Patterns in Storybook to review registration, report settings, search, export activity, access settings, queues and collections.
 See the [architecture](docs/ARCHITECTURE.md) and [roadmap](docs/ROADMAP.md) for the next phases.

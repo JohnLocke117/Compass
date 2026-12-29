@@ -10,6 +10,7 @@ export default defineConfig({
     rolldownOptions: {
       // Keep the client entry intact when re-exporting it from the server-safe root.
       external: [
+        "@radix-ui/react-tabs",
         "@radix-ui/react-dialog",
         "@radix-ui/react-popover",
         "@radix-ui/react-tooltip",

@@ -52,3 +52,11 @@ const unknownProgress: ProgressBarProps = {
 // @ts-expect-error A progress indicator needs an accessible name.
 const unnamedProgress: ProgressBarProps = { value: 60 }
 void [nested, unknownProgress, unnamedProgress]
+import type { NavigationItemProps, TableHeaderCellProps, TableCellProps } from "compass-ui"
+// @ts-expect-error Rail destinations require an icon.
+const rail: NavigationItemProps = { layout: "rail", label: "Files", href: "/files" }
+// @ts-expect-error Sortable headers need a callback.
+const inert: TableHeaderCellProps = { sort: "ascending", children: "Price" }
+// @ts-expect-error A missing value cannot contain a number.
+const missing: TableCellProps = { kind: "missing", children: 0 }
+void [rail, inert, missing]
