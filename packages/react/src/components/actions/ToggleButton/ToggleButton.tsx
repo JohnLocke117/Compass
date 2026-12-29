@@ -3,15 +3,12 @@ import { useState, type ComponentPropsWithRef, type ReactElement, type ReactNode
 import type { ButtonSize } from "../Button"
 import styles from "./ToggleButton.module.css"
 
-export type ToggleButtonProps = Omit<
-  ComponentPropsWithRef<"button">,
-  "aria-pressed" | "children" | "dangerouslySetInnerHTML"
-> & {
-  size?: ButtonSize
-  pressed?: boolean
-  defaultPressed?: boolean
-  onPressedChange?: (pressed: boolean) => void
-} & (
+import type { Ownership } from "../../ownership"
+export type ToggleButtonProps = Ownership<"pressed", boolean> &
+  Omit<ComponentPropsWithRef<"button">, "aria-pressed" | "children" | "dangerouslySetInnerHTML"> & {
+    size?: ButtonSize
+    onPressedChange?: (pressed: boolean) => void
+  } & (
     | { children: ReactNode; leadingIcon?: ReactElement; icon?: never }
     | ({ icon: ReactElement; children?: never; leadingIcon?: never } & (
         { "aria-label": string } | { "aria-labelledby": string }

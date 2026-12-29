@@ -1,6 +1,7 @@
 "use client"
 import {
   useEffect,
+  useLayoutEffect,
   useId,
   useImperativeHandle,
   useRef,
@@ -17,7 +18,9 @@ import { Chevron, OptionMark, optionOffset, type SelectionOption } from "../Opti
 import list from "../Options.module.css"
 import styles from "./Combobox.module.css"
 
-export interface ComboboxProps
+import type { Ownership } from "../../ownership"
+export type ComboboxProps = Ownership<"value", string> & ComboboxOptions
+interface ComboboxOptions
   extends
     Omit<
       ComponentPropsWithRef<"input">,
@@ -33,9 +36,8 @@ export interface ComboboxProps
     >,
     FieldOptions {
   options: readonly SelectionOption[]
-  value?: string
-  defaultValue?: string
   onValueChange?: (value: string) => void
+  requiredMessage?: string
   emptyMessage?: string
   clearLabel?: string
 }
@@ -45,6 +47,7 @@ export function Combobox({
   value,
   defaultValue = "",
   onValueChange,
+  requiredMessage = "Choose an option.",
   emptyMessage = "No matching options",
   clearLabel = "Clear selection",
   ref,
@@ -65,6 +68,12 @@ export function Combobox({
   const [expanded, setExpanded] = useState(false)
   const current = value ?? local
   const selected = options.find((option) => option.value === current)
+  // Native required checks the search text. Only a resolved option can satisfy the field.
+  useLayoutEffect(() => {
+    input.current?.setCustomValidity(
+      props.required && !selected ? requiredMessage || "Choose an option." : "",
+    )
+  }, [props.required, selected, requiredMessage])
   const shown =
     query === null
       ? options
@@ -135,6 +144,8 @@ export function Combobox({
         <input
           {...control}
           ref={input}
+          aria-required={props.required}
+          required={!!props.required && !selected}
           autoComplete={autoComplete}
           type="text"
           role="combobox"
@@ -190,7 +201,7 @@ export function Combobox({
           <input
             type="hidden"
             name={name}
-            value={current}
+            value={selected?.value ?? ""}
             disabled={props.disabled}
             form={props.form}
           />
@@ -199,6 +210,7 @@ export function Combobox({
           <IconButton
             disabled={props.disabled}
             aria-label={clearLabel}
+            tabIndex={selected ? 0 : -1}
             size={frame.size}
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => choose("")}
@@ -256,8 +268,8 @@ export function Combobox({
                       if (!option.disabled) choose(option.value)
                     }}
                   >
-                    <OptionMark selected={option === selected} />
                     <span title={option.label}>{option.label}</span>
+                    <OptionMark selected={option === selected} />
                   </div>
                 ))}
               </div>

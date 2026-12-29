@@ -27,9 +27,11 @@ Use strict TypeScript with `noUncheckedIndexedAccess`, `exactOptionalPropertyTyp
 
 ## 2. Design token flow
 
-The [Compass Design Kit](https://design.penpot.app/?screen=workspace&team-id=f58314f6-2d68-802a-8009-281d3dc9986d&file-id=f58314f6-2d68-802a-8009-291c5539265f&page-id=147f76d7-a6bc-8046-8009-29a501d8a556) baseline is **Compass · 3.8 · Consolidated and verified**. Its 19 pages include Foundations, the Components directory, seven families and their playground studies. The audit recorded 49 sets, 719 variants and 252 definitions. Treat counts as migration checks, not permanent limits.
+The [Compass Design Kit](https://design.penpot.app/?screen=workspace&team-id=f58314f6-2d68-802a-8009-281d3dc9986d&file-id=f58314f6-2d68-802a-8009-291c5539265f&page-id=147f76d7-a6bc-8046-8009-29a501d8a556) original baseline was **Compass · 3.8 · Consolidated and verified**. Its 19 pages include Foundations, the Components directory, seven families and their playground studies. The audit recorded 49 sets, 719 variants and 252 definitions. Treat counts as migration checks, not permanent limits.
 
-| Baseline set | Count |
+Phase 7.2 adds five visualization roles per mode. The current snapshot has 262 definitions.
+
+| Current set | Count |
 | --- | ---: |
 | Core colour | 62 |
 | Typography | 21 |
@@ -37,8 +39,8 @@ The [Compass Design Kit](https://design.penpot.app/?screen=workspace&team-id=f58
 | Sizing | 18 |
 | Geometry | 10 |
 | Vermilion | 15 |
-| Minimal Light | 53 |
-| Minimal Dark | 53 |
+| Minimal Light | 58 |
+| Minimal Dark | 58 |
 
 1. Review the visual change in Penpot. Initiate an export and preserve the raw JSON structure in `packages/tokens/source/penpot/` with file ID, baseline, export date and set selection. Retain theme metadata.
 2. Normalize into a consistent token format in memory. Evaluate Style Dictionary against real aliases, composite typography, shadows, colour values and units. Keep custom transforms small and tested. Never invent values to fill gaps.
@@ -75,7 +77,7 @@ Use Instrument Sans for controls and body, Newsreader for editorial headings and
 
 Use native HTML for standard controls. Prefer Radix Primitives for supported interactive patterns such as Dialog, Tooltip, Switch, Select, Tabs and Dropdown Menu. Compass owns styling, names, state contracts and final accessibility. Avoid Radix Themes. Use Lucide as the default icon source and accept caller-provided nodes. Introduce dependencies as their use cases arrive.
 
-Organize components by family under `packages/react/src/components/`. Use `actions`, `inputs`, `selection`, `feedback`, `surfaces`, `navigation` and `data-display`. Keep theme code, styles and internal utilities separate. Colocate implementation, CSS Module, tests, stories and explicit exports. Split types or CVA variants when useful. Use compound APIs such as `Dialog.Root`, `Dialog.Trigger` and `Dialog.Content` for complex layouts. Support controlled and uncontrolled state where meaningful. Native inputs retain `onChange`.
+Organize components by family under `packages/react/src/components/`. Use `actions`, `inputs`, `selection`, `feedback`, `surfaces`, `navigation` and `data-display`. Keep theme code, styles and internal utilities separate. Colocate implementation, CSS Module, tests, stories and explicit exports. Split types or CVA variants when useful. Use compound APIs such as `Dialog.Root`, `Dialog.Trigger` and `Dialog.Content` for complex layouts. Support controlled and uncontrolled state where meaningful. Enforce mutually exclusive live and default props with the shared internal Ownership type. Native inputs retain `onChange`.
 
 ### Button reference contract
 
@@ -104,7 +106,7 @@ Keep primary actions monochrome and Vermilion selective. Current routes use acce
 
 ## 5. Build and public surface
 
-Use Vite Library Mode for ESM and CSS Modules, with `tsc --emitDeclarationOnly` for public types. Consider tsdown only if measured Vite output fails requirements. Build tokens before React. Clean output once before both JS and type generation. Ensure CSS remains available when tree shaking. Start with one `styles.css` and optional `fonts.css`. Expose named imports and reviewed types at the root. Block undocumented deep imports. Preserve client directives at interactive boundaries and keep static components server-compatible. Test the resulting artifact in Next.js.
+Use Vite Library Mode for ESM and CSS Modules, with `tsc --emitDeclarationOnly` for public types. Consider tsdown only if measured Vite output fails requirements. Build tokens before React. Normalize relative declaration specifiers to explicit ESM paths after declaration emit. Verify the packed root with strict NodeNext and Bundler resolution. Clean output once before both JS and type generation. Ensure CSS remains available when tree shaking. Start with one `styles.css` and optional `fonts.css`. Expose named imports and reviewed types at the root. Block undocumented deep imports. Preserve client directives at interactive boundaries and keep static components server-compatible. Test the resulting artifact in Next.js.
 
 Development Storybook uses workspace source for quick feedback. Production verification runs `npm pack` on the React workspace and installs that exact archive outside workspace resolution. Inspect JS, declarations, CSS, fonts, licences and metadata. Exclude source snapshots, private dependencies, stories, tests and tooling. Track compressed size and unused imports before setting budgets.
 

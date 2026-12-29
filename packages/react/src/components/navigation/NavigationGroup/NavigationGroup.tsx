@@ -9,17 +9,17 @@ import {
   type ReactNode,
 } from "react"
 import s from "./NavigationGroup.module.css"
-export type NavigationGroupProps = Omit<
-  ComponentPropsWithRef<"button">,
-  "type" | "aria-expanded" | "aria-controls" | "dangerouslySetInnerHTML"
-> & {
-  label: string
-  icon?: ReactElement
-  children: ReactNode
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-}
+import type { Ownership } from "../../ownership"
+export type NavigationGroupProps = Ownership<"open", boolean> &
+  Omit<
+    ComponentPropsWithRef<"button">,
+    "type" | "aria-expanded" | "aria-controls" | "dangerouslySetInnerHTML"
+  > & {
+    label: string
+    icon?: ReactElement
+    children: ReactNode
+    onOpenChange?: (open: boolean) => void
+  }
 export function NavigationGroup({
   label,
   icon,

@@ -2,9 +2,14 @@
 import { useState, type ComponentPropsWithRef } from "react"
 import { FieldFrame, useField, type FieldOptions } from "../Field"
 import { IconButton } from "../../actions/IconButton"
-export interface PasswordInputProps
+import type { Ownership } from "../../ownership"
+export type PasswordInputProps = Ownership<"value", number | string> & PasswordInputOptions
+interface PasswordInputOptions
   extends
-    Omit<ComponentPropsWithRef<"input">, "size" | "type" | "children" | "dangerouslySetInnerHTML">,
+    Omit<
+      ComponentPropsWithRef<"input">,
+      "size" | "type" | "children" | "dangerouslySetInnerHTML" | "value" | "defaultValue"
+    >,
     Omit<FieldOptions, "size"> {
   size?: "sm" | "md"
 }

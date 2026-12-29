@@ -54,6 +54,7 @@
   background: var(--compass-color-action-quiet-bg-pressed);
 }
 .item:focus-visible {
+  background: var(--compass-color-bg-surface);
   outline: var(--compass-border-width-strong) solid var(--compass-color-border-focus);
   outline-offset: var(--compass-border-width-strong);
 }

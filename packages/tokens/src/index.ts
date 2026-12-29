@@ -16,8 +16,8 @@ const baseline = {
   "core/sizing": 18,
   "core/geometry": 10,
   "accent/vermilion": 15,
-  "minimal/light": 53,
-  "minimal/dark": 53,
+  "minimal/light": 58,
+  "minimal/dark": 58,
 }
 
 function select(catalog: Catalog, mode: "Light" | "Dark") {

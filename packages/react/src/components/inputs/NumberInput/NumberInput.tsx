@@ -4,7 +4,9 @@ import { FieldFrame, useField, type FieldOptions } from "../Field"
 import { IconButton } from "../../actions/IconButton"
 import field from "../Field.module.css"
 import styles from "./NumberInput.module.css"
-export interface NumberInputProps
+import type { Ownership } from "../../ownership"
+export type NumberInputProps = Ownership<"value", number | string> & NumberInputOptions
+interface NumberInputOptions
   extends
     Omit<
       ComponentPropsWithRef<"input">,
@@ -13,8 +15,6 @@ export interface NumberInputProps
     FieldOptions {
   unit?: string
   stepper?: boolean
-  value?: number | string
-  defaultValue?: number | string
 }
 export function NumberInput({
   unit,

@@ -1,4 +1,5 @@
 "use client"
+import type { Ownership } from "../../ownership"
 import {
   useId,
   useState,
@@ -31,22 +32,18 @@ export type ButtonGroupProps = Omit<
     | { type?: "actions"; layout?: Exclude<Layout, "joined">; children: ReactNode }
     | (Selection &
         (
-          | {
+          | (Ownership<"value", string> & {
               type: "single"
               name?: string
               layout?: Layout
-              value?: string
-              defaultValue?: string
               onValueChange?: (value: string) => void
-            }
-          | {
+            })
+          | (Ownership<"value", readonly string[]> & {
               type: "multiple"
               name?: never
               layout?: "compact"
-              value?: readonly string[]
-              defaultValue?: readonly string[]
               onValueChange?: (value: string[]) => void
-            }
+            })
         ))
   )
 

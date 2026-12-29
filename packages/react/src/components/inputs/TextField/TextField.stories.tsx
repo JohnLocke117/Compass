@@ -24,6 +24,7 @@ export const Fields = {
         message="Name available"
         defaultValue="Studio"
       />
+      <TextField label="Alias" feedback="warning" message="Similar name in use" />
       <TextField label="Organization" disabled defaultValue="Compass" />
     </div>
   ),

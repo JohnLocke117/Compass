@@ -1,0 +1,29 @@
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--compass-space-16);
+  padding: var(--compass-space-20);
+  background: var(--compass-color-bg-surface);
+  border-radius: var(--compass-radius-sm);
+  color: var(--compass-color-text-secondary);
+  font:
+    var(--compass-type-body-compact-font-size)/var(--compass-type-body-compact-line-height)
+      var(--compass-type-body-compact-font-family),
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.copy {
+  display: grid;
+  min-width: 0;
+  gap: var(--compass-space-12);
+}
+.copy > strong {
+  font:
+    var(--compass-type-title-ui-font-weight)
+      var(--compass-type-title-ui-font-size)/var(--compass-type-title-ui-line-height)
+      var(--compass-type-title-ui-font-family),
+    sans-serif;
+  color: var(--compass-color-text-primary);
+}

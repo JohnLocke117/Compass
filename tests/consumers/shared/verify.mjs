@@ -57,6 +57,11 @@ assert.deepEqual(
     "Drawer",
     "Tooltip",
     "Popover",
+    "DropdownMenu",
+    "Disclosure",
+    "EmptyState",
+    "CodeBlock",
+    "Metric",
     "useCompass",
   ].sort(),
 )

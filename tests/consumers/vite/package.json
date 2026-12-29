@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc --noEmit && vite build && vite build --ssr server.tsx --outDir build-server && node build-server/server.js"
+    "build": "tsc --noEmit && tsc --noEmit --strict --module NodeNext --moduleResolution NodeNext --target ES2022 contract.mts && vite build && vite build --ssr server.tsx --outDir build-server && node build-server/server.js"
   },
   "dependencies": {
     "react": "19.3.1",

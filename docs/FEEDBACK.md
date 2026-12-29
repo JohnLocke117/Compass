@@ -1,5 +1,7 @@
 # Feedback and Status
 
+See [Phase 7.2](PHASE-7-B.md) for EmptyState.
+
 Use visible, meaningful text for each state. A Status pill labels a record. InlineMessage adds context and Alert keeps recovery in place. These are quiet by default. Set role="status" for polite updates or role="alert" for urgent interruptions. Use FieldMessage for input associations.
 
 ```tsx
