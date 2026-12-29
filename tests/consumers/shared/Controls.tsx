@@ -18,7 +18,7 @@ import {
   CompassScope,
   useCompass,
   type ButtonProps,
-} from "compass-ui"
+} from "@johnlocke117/compass-ui"
 
 export function Controls() {
   const { resolvedMode, setMode } = useCompass()

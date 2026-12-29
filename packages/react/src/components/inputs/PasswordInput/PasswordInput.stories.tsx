@@ -1,4 +1,4 @@
-import { PasswordInput } from "compass-ui"
+import { PasswordInput } from "@johnlocke117/compass-ui"
 export default { title: "Components/Inputs/PasswordInput", component: PasswordInput }
 export const Visibility = {
   render: () => (

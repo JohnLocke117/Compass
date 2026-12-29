@@ -30,7 +30,10 @@ export default {
       plugins: [fontNotices],
       resolve: {
         dedupe: ["react", "react-dom"],
-        alias: configType === "DEVELOPMENT" ? [{ find: /^compass-ui$/, replacement: source }] : [],
+        alias:
+          configType === "DEVELOPMENT"
+            ? [{ find: /^@johnlocke117\/compass-ui$/, replacement: source }]
+            : [],
       },
     })
   },

@@ -1,5 +1,5 @@
-import { Tooltip } from "compass-ui"
-import { Button } from "compass-ui"
+import { Tooltip } from "@johnlocke117/compass-ui"
+import { Button } from "@johnlocke117/compass-ui"
 export default { title: "Components/Surfaces/Tooltip", component: Tooltip }
 export const Examples = {
   render: () => (

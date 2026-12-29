@@ -1,9 +1,9 @@
-import type { ButtonSize, IconButtonProps } from "compass-ui"
+import type { ButtonSize, IconButtonProps } from "@johnlocke117/compass-ui"
 // @ts-expect-error Only supported sizes belong in the public contract.
 const invalid: ButtonSize = "xl"
 void invalid
 // @ts-expect-error Internal files must be blocked by the export map.
-export type { ButtonProps } from "compass-ui/dist/components/actions/Button/Button"
+export type { ButtonProps } from "@johnlocke117/compass-ui/dist/components/actions/Button/Button"
 
 declare const icon: IconButtonProps["icon"]
 // @ts-expect-error An icon alone is not an accessible name.
@@ -22,7 +22,7 @@ import type {
   ComboboxProps,
   TextFieldProps,
   ButtonGroupProps,
-} from "compass-ui"
+} from "@johnlocke117/compass-ui"
 // @ts-expect-error Links require a destination.
 const destination: LinkProps = { children: "Guide" }
 // @ts-expect-error Icon-only toggles require an accessible name.
@@ -40,7 +40,7 @@ const options: readonly SelectionOption[] = [{ value: "a", label: "Alpha" }]
 const fixed: SelectProps = { label: "Format", options }
 const editable: ComboboxProps = { label: "Region", options }
 void [destination, toggle, input, group, fixed, editable]
-import type { CardProps, ProgressBarProps } from "compass-ui"
+import type { CardProps, ProgressBarProps } from "@johnlocke117/compass-ui"
 // @ts-expect-error Whole-card links cannot wrap other controls.
 const nested: CardProps = { href: "/", heading: "Home", destination: "Go", children: "Invalid" }
 // @ts-expect-error Unknown progress cannot report a percentage.
@@ -52,7 +52,11 @@ const unknownProgress: ProgressBarProps = {
 // @ts-expect-error A progress indicator needs an accessible name.
 const unnamedProgress: ProgressBarProps = { value: 60 }
 void [nested, unknownProgress, unnamedProgress]
-import type { NavigationItemProps, TableHeaderCellProps, TableCellProps } from "compass-ui"
+import type {
+  NavigationItemProps,
+  TableHeaderCellProps,
+  TableCellProps,
+} from "@johnlocke117/compass-ui"
 // @ts-expect-error Rail destinations require an icon.
 const rail: NavigationItemProps = { layout: "rail", label: "Files", href: "/files" }
 // @ts-expect-error Sortable headers need a callback.
@@ -67,7 +71,7 @@ import type {
   DialogContentProps,
   TextAreaProps,
   SplitButtonProps,
-} from "compass-ui"
+} from "@johnlocke117/compass-ui"
 // Component-owned markup and void controls must not accept a second content source.
 type NoRawMarkup<T> = "dangerouslySetInnerHTML" extends keyof T ? never : true
 const safeContent: NoRawMarkup<ButtonProps> &

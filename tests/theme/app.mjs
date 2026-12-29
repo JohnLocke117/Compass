@@ -1,6 +1,6 @@
 import { createElement as h, useEffect, useState } from "react"
 import { createPortal } from "react-dom"
-import { CompassProvider, CompassScope, useCompass } from "compass-ui"
+import { CompassProvider, CompassScope, useCompass } from "@johnlocke117/compass-ui"
 
 function Probe({ id }) {
   const { mode, resolvedMode, setMode } = useCompass()

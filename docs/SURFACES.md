@@ -8,7 +8,7 @@ Use the compound exports in a client component. Root accepts open, defaultOpen a
 
 ```tsx
 "use client"
-import { Button, Dialog, TextField } from "compass-ui"
+import { Button, Dialog, TextField } from "@johnlocke117/compass-ui"
 
 export function Rename() {
   return (

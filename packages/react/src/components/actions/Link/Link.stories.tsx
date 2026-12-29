@@ -1,4 +1,4 @@
-import { Link } from "compass-ui"
+import { Link } from "@johnlocke117/compass-ui"
 export default { title: "Components/Actions/Link", component: Link }
 export const Destinations = {
   render: () => (

@@ -1,4 +1,4 @@
-import { Status } from "compass-ui"
+import { Status } from "@johnlocke117/compass-ui"
 
 export default { title: "Components/Feedback/Status", component: Status }
 export const Examples = {

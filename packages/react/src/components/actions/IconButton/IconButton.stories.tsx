@@ -1,7 +1,7 @@
 import { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Copy, Plus, RefreshCw, Settings, Trash2 } from "lucide-react"
-import { Button, IconButton } from "compass-ui"
+import { Button, IconButton } from "@johnlocke117/compass-ui"
 import styles from "./IconButton.stories.module.css"
 
 const appearances = ["primary", "secondary", "soft", "quiet"] as const

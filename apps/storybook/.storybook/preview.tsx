@@ -1,7 +1,7 @@
 import type { Preview } from "@storybook/react-vite"
-import { CompassProvider, type CompassMode } from "compass-ui"
-import "compass-ui/styles.css"
-import "compass-ui/fonts.css"
+import { CompassProvider, type CompassMode } from "@johnlocke117/compass-ui"
+import "@johnlocke117/compass-ui/styles.css"
+import "@johnlocke117/compass-ui/fonts.css"
 import "../src/catalogue.css"
 
 const preview: Preview = {

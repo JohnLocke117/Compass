@@ -1,4 +1,4 @@
-import { Drawer, Button, NavigationGroup, NavigationItem } from "compass-ui"
+import { Drawer, Button, NavigationGroup, NavigationItem } from "@johnlocke117/compass-ui"
 export default { title: "Components/Navigation/NavigationGroup" }
 export const Examples = {
   render: () => (

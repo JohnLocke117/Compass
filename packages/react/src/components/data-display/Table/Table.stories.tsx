@@ -1,4 +1,4 @@
-import { Table, TableHeaderCell, TableCell, Link, Status } from "compass-ui"
+import { Table, TableHeaderCell, TableCell, Link, Status } from "@johnlocke117/compass-ui"
 export default { title: "Components/Data Display/Table" }
 export const Examples = {
   render: () => (

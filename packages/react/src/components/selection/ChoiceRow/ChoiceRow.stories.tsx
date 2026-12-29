@@ -1,4 +1,4 @@
-import { ChoiceRow, Checkbox, Radio, Switch } from "compass-ui"
+import { ChoiceRow, Checkbox, Radio, Switch } from "@johnlocke117/compass-ui"
 import { useId } from "react"
 export default { title: "Components/Selection/ChoiceRow", component: ChoiceRow }
 function Choices() {

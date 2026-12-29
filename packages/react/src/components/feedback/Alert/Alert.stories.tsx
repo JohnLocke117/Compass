@@ -1,4 +1,4 @@
-import { Alert } from "compass-ui"
+import { Alert } from "@johnlocke117/compass-ui"
 
 import { useState } from "react"
 function ExamplesList() {

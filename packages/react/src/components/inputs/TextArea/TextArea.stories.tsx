@@ -1,4 +1,4 @@
-import { TextArea } from "compass-ui"
+import { TextArea } from "@johnlocke117/compass-ui"
 export default { title: "Components/Inputs/TextArea", component: TextArea }
 export const Notes = {
   render: () => (

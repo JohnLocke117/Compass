@@ -1,6 +1,6 @@
 # Data Display
 
-Import from `compass-ui` and load `compass-ui/styles.css` once. The 03.7 live examples and Light and Dark studies cover table headers and values, property pairs and records. These components render semantic HTML on the server. Put interactive callbacks in a client component.
+Import from `@johnlocke117/compass-ui` and load `@johnlocke117/compass-ui/styles.css` once. The 03.7 live examples and Light and Dark studies cover table headers and values, property pairs and records. These components render semantic HTML on the server. Put interactive callbacks in a client component.
 
 ## Tables
 

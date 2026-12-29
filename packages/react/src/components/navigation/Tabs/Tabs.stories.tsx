@@ -1,4 +1,4 @@
-import { Tabs } from "compass-ui"
+import { Tabs } from "@johnlocke117/compass-ui"
 export default { title: "Components/Navigation/Tabs" }
 export const Examples = {
   render: () => (

@@ -1,4 +1,4 @@
-import { KeyValueItem, Link, Status } from "compass-ui"
+import { KeyValueItem, Link, Status } from "@johnlocke117/compass-ui"
 export default { title: "Components/Data Display/KeyValueItem" }
 export const Examples = {
   render: () => (

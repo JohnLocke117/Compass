@@ -1,4 +1,4 @@
-import { Pagination } from "compass-ui"
+import { Pagination } from "@johnlocke117/compass-ui"
 export default { title: "Components/Navigation/Pagination" }
 export const Examples = {
   render: () => (

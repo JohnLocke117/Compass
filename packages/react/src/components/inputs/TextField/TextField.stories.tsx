@@ -1,4 +1,4 @@
-import { TextField } from "compass-ui"
+import { TextField } from "@johnlocke117/compass-ui"
 export default { title: "Components/Inputs/TextField", component: TextField }
 export const Fields = {
   render: () => (
