@@ -16,7 +16,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "vite build && tsc -p tsconfig.build.json && node build-styles.mjs",
+    "build": "vite build && tsc -p tsconfig.build.json && node build-types.mjs && node build-styles.mjs",
     "test": "vitest run"
   },
   "peerDependencies": {

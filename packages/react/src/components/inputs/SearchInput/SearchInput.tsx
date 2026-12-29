@@ -3,9 +3,14 @@ import type { ComponentPropsWithRef, ReactNode } from "react"
 import { FieldFrame, useField, type FieldOptions } from "../Field"
 import { IconButton } from "../../actions/IconButton"
 import styles from "./SearchInput.module.css"
-export interface SearchInputProps
+import type { Ownership } from "../../ownership"
+export type SearchInputProps = Ownership<"value", number | string> & SearchInputOptions
+interface SearchInputOptions
   extends
-    Omit<ComponentPropsWithRef<"input">, "size" | "type" | "children" | "dangerouslySetInnerHTML">,
+    Omit<
+      ComponentPropsWithRef<"input">,
+      "size" | "type" | "children" | "dangerouslySetInnerHTML" | "value" | "defaultValue"
+    >,
     FieldOptions {
   shortcut?: ReactNode
   clearLabel?: string

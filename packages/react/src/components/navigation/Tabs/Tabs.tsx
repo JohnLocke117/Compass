@@ -1,4 +1,5 @@
 "use client"
+import type { Ownership } from "../../ownership"
 import * as T from "@radix-ui/react-tabs"
 import { useEffect, useRef, useState, type ComponentPropsWithRef, type ReactNode } from "react"
 import { Button } from "../../actions/Button"
@@ -10,19 +11,18 @@ export interface TabItem {
   panel: ReactNode
   disabled?: boolean
 }
-export type TabsProps = Omit<
-  ComponentPropsWithRef<"div">,
-  "children" | "defaultValue" | "dangerouslySetInnerHTML" | "dir"
-> & {
-  label: string
-  overflowLabel?: string
-  items: readonly TabItem[]
-  value?: string
-  defaultValue?: string
-  onValueChange?: (value: string) => void
-  activationMode?: "automatic" | "manual"
-  dir?: "ltr" | "rtl"
-}
+export type TabsProps = Ownership<"value", string> &
+  Omit<
+    ComponentPropsWithRef<"div">,
+    "children" | "defaultValue" | "dangerouslySetInnerHTML" | "dir"
+  > & {
+    label: string
+    overflowLabel?: string
+    items: readonly TabItem[]
+    onValueChange?: (value: string) => void
+    activationMode?: "automatic" | "manual"
+    dir?: "ltr" | "rtl"
+  }
 export function Tabs({
   label,
   items,

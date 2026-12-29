@@ -14,10 +14,10 @@ import { useModalNotifications } from "../feedback/NotificationQueue"
 import { Dismiss } from "../Dismiss"
 import s from "./Modal.module.css"
 
-export interface ModalProps {
+import type { Ownership } from "../ownership"
+export type ModalProps = Ownership<"open", boolean> & ModalOptions
+interface ModalOptions {
   children: ReactNode
-  open?: boolean
-  defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
 }
 export function Root(props: ModalProps) {

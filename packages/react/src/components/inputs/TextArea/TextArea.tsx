@@ -2,16 +2,13 @@
 
 import { useEffect, useRef, useImperativeHandle, useState, type ComponentPropsWithRef } from "react"
 import { FieldFrame, useField, type FieldOptions } from "../Field"
-export interface TextAreaProps
-  extends
-    Omit<
-      ComponentPropsWithRef<"textarea">,
-      "children" | "dangerouslySetInnerHTML" | "value" | "defaultValue"
-    >,
-    Omit<FieldOptions, "size"> {
-  value?: string
-  defaultValue?: string
-}
+import type { Ownership } from "../../ownership"
+export type TextAreaProps = Ownership<"value", string> &
+  Omit<
+    ComponentPropsWithRef<"textarea">,
+    "children" | "dangerouslySetInnerHTML" | "value" | "defaultValue"
+  > &
+  Omit<FieldOptions, "size">
 export function TextArea({
   value,
   defaultValue,

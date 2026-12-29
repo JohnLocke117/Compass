@@ -1,4 +1,5 @@
 .list {
+  --_inset: var(--compass-space-12);
   --_side: var(--compass-size-control-md);
   --_icon: var(--compass-size-icon-md);
   box-sizing: border-box;
@@ -15,12 +16,14 @@
   overscroll-behavior: contain;
 }
 .list[data-size="sm"] {
+  --_inset: var(--compass-space-8);
   --_side: var(--compass-size-control-sm);
   --_icon: var(--compass-size-icon-sm);
   font-size: var(--compass-type-body-compact-font-size);
   line-height: var(--compass-type-body-compact-line-height);
 }
 .list[data-size="lg"] {
+  --_inset: var(--compass-space-16);
   --_side: var(--compass-size-control-lg);
   --_icon: var(--compass-size-icon-lg);
 }
@@ -31,10 +34,12 @@
   display: flex;
   align-items: center;
   gap: var(--compass-space-8);
-  padding-inline: var(--compass-space-12);
+  padding-inline: var(--_inset);
   outline: 0;
   cursor: pointer;
 }
+.option[aria-selected="true"],
+.option[data-state="checked"],
 .option:hover {
   background: var(--compass-color-bg-subtle);
 }
@@ -55,6 +60,7 @@
   color: var(--compass-color-action-disabled-fg);
 }
 .mark {
+  margin-inline-start: auto;
   width: var(--_icon);
   flex: none;
 }

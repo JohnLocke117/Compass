@@ -27,7 +27,7 @@ host dependencies and the Tailwind compiler. Their initial `npm ci` can require 
 Regenerate a fixture lock with `npm install --prefix tests/consumers/vite --package-lock-only`
 or substitute `next` or `tailwind`. Never add a registry dependency for `@johnlocke117/compass-ui`.
 
-The Vite app checks declarations with strict TypeScript and prerenders its server bundle.
+The Vite app checks declarations with strict TypeScript in Bundler and NodeNext modes and prerenders its server bundle.
 Next.js runs its production type check and renders the App Router page on request. Its
 generated configuration skips library declaration checking. Vite can warn about ignoring
 client directives when bundling. The archive check verifies the directive before bundling

@@ -2,9 +2,11 @@ import type { ComponentPropsWithRef } from "react"
 import type { ButtonSize } from "../actions/Button"
 import styles from "./Indicator.module.css"
 
-export interface IndicatorProps extends Omit<
+import type { Ownership } from "../ownership"
+export type IndicatorProps = Ownership<"checked", boolean> & IndicatorOptions
+interface IndicatorOptions extends Omit<
   ComponentPropsWithRef<"input">,
-  "size" | "children" | "dangerouslySetInnerHTML" | "type" | "role"
+  "size" | "children" | "dangerouslySetInnerHTML" | "checked" | "defaultChecked" | "type" | "role"
 > {
   size?: ButtonSize
 }

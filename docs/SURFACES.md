@@ -1,5 +1,7 @@
 # Surfaces and Overlays
 
+See [Phase 7.2](PHASE-7-B.md) for Disclosure.
+
 Card is a server-compatible summary. Pass a heading and optional description, metadata and status. Children are commands in the footer. For one destination, supply href and destination instead. That form renders a single anchor and excludes children so commands cannot be nested in it.
 
 ## Interactive surfaces

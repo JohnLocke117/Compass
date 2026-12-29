@@ -37,12 +37,21 @@
   background: var(--compass-color-bg-subtle);
   box-shadow: inset 0 calc(-1 * var(--_weight)) var(--_baseline);
 }
-.row:hover {
+.row:hover,
+.row:has(:focus) {
   --_baseline: var(--compass-color-border-strong);
 }
 .row:has(:is(input, textarea, select, [role="combobox"]):focus) {
   outline: var(--compass-border-width-strong) solid var(--compass-color-border-focus);
   outline-offset: var(--compass-space-2);
+  --_weight: var(--compass-border-width-strong);
+}
+.row:where(:has([role="combobox"])):is(:hover, :focus-within, :has([aria-expanded="true"])) {
+  --_baseline: var(--compass-color-text-primary);
+}
+.row:has([role="combobox"][aria-expanded="true"]),
+.row[data-feedback="warning"],
+.row[data-feedback="success"] {
   --_weight: var(--compass-border-width-strong);
 }
 .row[data-feedback="warning"] {

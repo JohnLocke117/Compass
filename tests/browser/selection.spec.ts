@@ -118,3 +118,25 @@ test("search combines text and toolbar filters", async ({ page }) => {
   await sheet.getByRole("button", { name: "Clear search" }).click()
   await expect(sheet.getByRole("listitem")).toHaveText("Launch notes")
 })
+
+test("option insets scale with control size and highlight stays independent of the saved mark", async ({
+  page,
+}) => {
+  await openStory(page, "components-selection-select--visibility")
+  await page.getByRole("combobox", { name: "Default access" }).first().press("Enter")
+  await expect(page.getByRole("option").first()).toHaveCSS("padding-inline-start", "8px")
+  await page.keyboard.press("Escape")
+  await openStory(page, "components-selection-combobox--filter")
+  const input = page.getByRole("combobox", { name: "Language" }).first()
+  await input.press("ArrowDown")
+  await input.press("ArrowDown")
+  const saved = page.getByRole("option", { name: "English" })
+  await expect(saved).toHaveCSS("padding-inline-start", "12px")
+  await expect(saved).toHaveCSS("background-color", "rgb(245, 245, 245)")
+  await expect(saved.locator("svg:last-child")).toBeVisible()
+  const active = page.getByRole("option", { name: "French" })
+  expect(await active.evaluate((el) => getComputedStyle(el, "::before").width)).toBe("2px")
+  await input.press("Escape")
+  await page.getByRole("combobox", { name: "Translation" }).first().press("ArrowDown")
+  await expect(page.getByRole("option").first()).toHaveCSS("padding-inline-start", "16px")
+})

@@ -1,4 +1,8 @@
 import {
+  Metric,
+  EmptyState,
+  Disclosure,
+  CodeBlock,
   Table,
   TableCell,
   TableHeaderCell,
@@ -121,6 +125,11 @@ export function Example() {
           options={[{ value: "fr", label: "French" }]}
           defaultValue="fr"
         />
+        <Metric label="Completed exports" value={0} />
+        <EmptyState heading="No files">Upload a document</EmptyState>
+        <Disclosure label="File details">
+          <CodeBlock label="File name">plan.txt</CodeBlock>
+        </Disclosure>
       </CompassProvider>
     </main>
   )

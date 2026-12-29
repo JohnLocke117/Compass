@@ -4,10 +4,10 @@ import { useId, type ComponentPropsWithRef, type ReactElement, type ReactNode } 
 import { CompassScope } from "../../../theme/Compass"
 import { Dismiss } from "../../Dismiss"
 import s from "./Popover.module.css"
-export interface PopoverProps {
+import type { Ownership } from "../../ownership"
+export type PopoverProps = Ownership<"open", boolean> & PopoverOptions
+interface PopoverOptions {
   children: ReactNode
-  open?: boolean
-  defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
 }
 function Root(props: PopoverProps) {

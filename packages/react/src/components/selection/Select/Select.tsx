@@ -10,7 +10,9 @@ import { Chevron, OptionMark, optionOffset, type SelectionOption } from "../Opti
 import styles from "./Select.module.css"
 import list from "../Options.module.css"
 
-export interface SelectProps
+import type { Ownership } from "../../ownership"
+export type SelectProps = Ownership<"value", string> & SelectOptions
+interface SelectOptions
   extends
     Omit<
       ComponentPropsWithRef<"button">,
@@ -24,8 +26,6 @@ export interface SelectProps
     >,
     FieldOptions {
   options: readonly SelectionOption[]
-  value?: string
-  defaultValue?: string
   onValueChange?: (value: string) => void
   required?: boolean
   placeholder?: string
@@ -71,7 +71,7 @@ export function Select({
         {...(form ? { form } : {})}
         disabled={disabled}
         required={required}
-        value={current}
+        value={selected?.value ?? ""}
         onValueChange={(next) => {
           if (value === undefined) setLocal(next)
           onValueChange?.(next)
@@ -109,8 +109,8 @@ export function Select({
                     disabled={!!option.disabled}
                     title={option.label}
                   >
-                    <OptionMark selected={current === option.value} />
                     <Primitive.ItemText>{option.label}</Primitive.ItemText>
+                    <OptionMark selected={current === option.value} />
                   </Primitive.Item>
                 ))}
               </Primitive.Viewport>
