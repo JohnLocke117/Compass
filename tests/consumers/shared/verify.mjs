@@ -18,6 +18,13 @@ assert.deepEqual(
     "ToggleButton",
     "ButtonGroup",
     "SplitButton",
+    "FieldLabel",
+    "FieldMessage",
+    "TextField",
+    "TextArea",
+    "PasswordInput",
+    "SearchInput",
+    "NumberInput",
     "useCompass",
   ].sort(),
 )

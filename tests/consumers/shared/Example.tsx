@@ -1,5 +1,12 @@
 import {
   ButtonGroup,
+  FieldLabel,
+  FieldMessage,
+  TextField,
+  TextArea,
+  PasswordInput,
+  SearchInput,
+  NumberInput,
   SplitButton,
   Button,
   CompassProvider,
@@ -44,6 +51,14 @@ export function Example() {
         <Link href="#details" tabIndex={-1}>
           Details
         </Link>
+        <FieldLabel htmlFor="tag">Tag</FieldLabel>
+        <input disabled id="tag" aria-describedby="hint" />
+        <FieldMessage id="hint">Internal</FieldMessage>
+        <TextField label="Title" disabled defaultValue="Draft" />
+        <TextArea label="Notes" disabled maxLength={60} />
+        <PasswordInput label="Password" disabled />
+        <SearchInput label="Find" disabled />
+        <NumberInput label="Quantity" stepper disabled defaultValue={1} />
       </CompassProvider>
     </main>
   )

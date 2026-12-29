@@ -1,0 +1,14 @@
+.hint {
+  margin-inline-end: var(--compass-space-12);
+  font:
+    var(--compass-type-mono-meta-font-size)/var(--compass-type-mono-meta-line-height)
+      var(--compass-type-mono-meta-font-family),
+    monospace;
+}
+input:not(:placeholder-shown) + .hint,
+input:placeholder-shown ~ .clear {
+  display: none;
+}
+input:has(~ .clear)::-webkit-search-cancel-button {
+  display: none;
+}
