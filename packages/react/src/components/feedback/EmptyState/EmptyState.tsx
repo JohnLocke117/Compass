@@ -2,7 +2,7 @@ import type { ComponentPropsWithRef, ReactNode } from "react"
 import s from "./EmptyState.module.css"
 export type EmptyStateProps = Omit<ComponentPropsWithRef<"div">, "dangerouslySetInnerHTML"> & {
   icon?: ReactNode
-  layout?: "inline" | "centered"
+  layout?: "inline" | "centered" | "onboarding"
   heading: string
   action?: ReactNode
 }
