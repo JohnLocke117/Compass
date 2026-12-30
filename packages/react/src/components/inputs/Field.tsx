@@ -53,13 +53,26 @@ export function FieldFrame({
   message,
   children,
   counter,
-}: FieldOptions & { id: string; children: ReactNode; counter?: ReactNode }) {
+  hideLabel,
+  plain,
+}: FieldOptions & {
+  id: string
+  children: ReactNode
+  counter?: ReactNode
+  hideLabel?: boolean
+  plain?: boolean
+}) {
   return (
     <div className={styles.field} data-size={size}>
-      <FieldLabel id={id + "-label"} htmlFor={id} optional={!!optional}>
+      <FieldLabel
+        className={hideLabel ? styles.hidden : undefined}
+        id={id + "-label"}
+        htmlFor={id}
+        optional={!!optional}
+      >
         {label}
       </FieldLabel>
-      <div className={styles.row} data-feedback={feedback}>
+      <div className={styles.row} data-plain={plain || undefined} data-feedback={feedback}>
         {children}
       </div>
       {hasMessage(message) && (

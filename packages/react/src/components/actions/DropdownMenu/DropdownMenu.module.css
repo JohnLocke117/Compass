@@ -28,3 +28,29 @@
   color: var(--compass-color-action-disabled-fg);
   cursor: not-allowed;
 }
+.item[data-intent="destructive"]:not([data-disabled]) {
+  color: var(--compass-color-status-error-text);
+}
+.item:has(.icon) {
+  display: flex;
+  align-items: center;
+  gap: var(--compass-space-12);
+}
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+.icon svg {
+  width: var(--compass-size-icon-md);
+  height: var(--compass-size-icon-md);
+}
+.separator {
+  height: var(--compass-border-width-default);
+  background: var(--compass-color-border-subtle);
+  margin-block: var(--compass-space-4);
+}
+.heading {
+  padding: var(--compass-space-8) var(--compass-space-12);
+  font-weight: var(--compass-type-label-strong-font-weight);
+  overflow-wrap: anywhere;
+}

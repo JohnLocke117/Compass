@@ -27,3 +27,21 @@
     sans-serif;
   color: var(--compass-color-text-primary);
 }
+.root[data-layout="centered"] {
+  flex-direction: column;
+  text-align: center;
+  justify-content: center;
+}
+.root[data-layout="centered"] .copy {
+  max-width: 100%;
+  justify-items: center;
+}
+.icon {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-inline-end: var(--compass-space-8);
+}
+.icon svg {
+  width: var(--compass-size-icon-md);
+  height: var(--compass-size-icon-md);
+}
