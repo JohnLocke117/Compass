@@ -4,7 +4,7 @@
 
 ## Adoption map
 
-Use the exact 0.3.0 package and documented CSS exports. Keep Minimal, Vermilion and Light, Dark and System preferences. See Patterns / Composition / Compact in Storybook for a working keyboard example.
+Use the exact 0.4.0 package and documented CSS exports. Keep Minimal, Vermilion and Light, Dark and System preferences. See Patterns / Composition / Compact in Storybook for a working keyboard example.
 
 | Surface | Compass controls and behaviour |
 | --- | --- |
@@ -21,6 +21,17 @@ DropdownMenu accepts side, align and heading. Command icons are decorative. Use 
 
 Select supports quiet appearance, leadingIcon, side, align and panelWidth (a CSS width constrained by available space). TextArea supports embedded appearance and autoGrow. Browsers supporting field-sizing grow to six medium control heights and then scroll. Other browsers retain native rows and manual resizing. Both controls require a label even with hideLabel. Keep the parent surface and its positioning in application CSS using semantic tokens.
 
-EmptyState accepts a decorative icon and centered layout. Keep actions independently focusable. Existing default presentations remain supported.
+## C4 visual reference
+
+Use [Compact controls](https://design.penpot.app/?screen=workspace&team-id=f58314f6-2d68-802a-8009-281d3dc9986d&file-id=f58314f6-2d68-802a-8009-291c5539265f&page-id=1615bda9-1b41-80e2-8009-2c8e8303c858) with the Patterns / Composition / Compact story. Version 0.4.0 changes the following visual defaults. Check wrapping and overlay placement when upgrading.
+
+- DropdownMenu uses medium corners, surface colour and 14 px medium labels. At the default type scale the icon menu starts at 224 px wide and the headed menu at 240 px. Longer content and viewport collision handling can change their bounds.
+- Quiet Select uses an intrinsic trigger with a 16 px leading icon and strong 14 px label. Use medium size for a 40 px control. Selected options use the Vermilion surface and checkmark. Focus remains independently visible. The form Select and Combobox retain their existing list styling.
+- The embedded TextArea uses secondary placeholder text. The application owns the editor layout. Use a single initial row, a right-aligned toolbar and a named square IconButton. The example is 112 px tall before growth.
+- For 35 and 36 use EmptyState with `layout="centered"` for a 24 px Newsreader heading and inline 20 px icon. For 04A and 39 use `layout="onboarding"` for a 32 px heading and 40 px icon above it. Both use 16 px body text. Let translated copy wrap and size the application slot for the available space.
+
+The cross-browser regression checks in `tests/browser/compact-parity.spec.ts` measure the rendered geometry and colours in both modes. They include keyboard and accessibility checks. Reference dimensions assume the sample copy and root font size.
+
+EmptyState accepts a decorative icon. Keep actions independently focusable. Existing default presentations remain supported.
 
 Before shipping the web rewrite, review real keyboard and screen reader behaviour, touch, zoom, high contrast, reduced motion and Light/Dark parity. Include narrow and wide layouts, long identifiers, modal focus restoration, duplicate model labels and interrupted requests. Run real dependency upgrade and rollback exercises before 1.0.

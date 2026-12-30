@@ -11,3 +11,18 @@ it("keeps recovery actions separate from the explanation", () => {
   expect(screen.getByText("Choose a file")).toBeTruthy()
   expect(screen.getByRole("button", { name: "Upload" })).toBeTruthy()
 })
+it("keeps onboarding artwork decorative and the action named", () => {
+  render(
+    <EmptyState
+      layout="onboarding"
+      icon={<svg role="img" aria-label="Source" />}
+      heading="Connect a source"
+      action={<button>Connect</button>}
+    >
+      Choose a source.
+    </EmptyState>,
+  )
+  expect(screen.queryByRole("img")).toBeNull()
+  expect(screen.getByText("Connect a source")).toBeTruthy()
+  expect(screen.getByRole("button", { name: "Connect" })).toBeTruthy()
+})

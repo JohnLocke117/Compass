@@ -102,6 +102,7 @@ export function Select({
         <Primitive.Trigger
           {...control}
           ref={trigger}
+          data-appearance={appearance}
           form={form}
           className={[styles.trigger, className].filter(Boolean).join(" ")}
         >
@@ -123,7 +124,8 @@ export function Select({
               side={side}
               align={align}
               style={{ width: panelWidth }}
-              sideOffset={optionOffset}
+              data-appearance={appearance}
+              sideOffset={appearance === "quiet" ? 8 : optionOffset}
               className={[list.list, styles.panel].join(" ")}
               data-size={frame.size}
               aria-labelledby={control.id + "-label"}
