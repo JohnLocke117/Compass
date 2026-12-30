@@ -68,8 +68,8 @@ Published [@johnlocke117/compass-ui 0.1.0](https://www.npmjs.com/package/@johnlo
 | Checkpoint | Scope | Status |
 | --- | --- | --- |
 | A · 7.1 | Review 41 components, seven families and representative workflows | Conditionally ready for adoption |
-| B · 7.2 | [Corrections, five additions, patterns and distribution checks](PHASE-7-B.md) | Implemented locally |
-| C | Discover product tasks and design the flows in Penpot | Next |
+| B · 7.2 | [Corrections, five additions, patterns and distribution checks](PHASE-7-B.md) | Published in 0.2.0 |
+| C | Discover product tasks and design the flows in Penpot | [Xenon design handoff](PHASE-7-C.md), Halo deferred |
 | D | Rebuild Xenon using the shared package | Pending |
 | E | Rebuild Project Halo, including chart rendering | Pending |
 | F | Collect upgrade, rollback and accessibility evidence and review 1.0 | Pending |

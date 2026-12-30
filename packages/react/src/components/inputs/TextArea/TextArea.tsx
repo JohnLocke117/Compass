@@ -8,10 +8,17 @@ export type TextAreaProps = Ownership<"value", string> &
     ComponentPropsWithRef<"textarea">,
     "children" | "dangerouslySetInnerHTML" | "value" | "defaultValue"
   > &
-  Omit<FieldOptions, "size">
+  Omit<FieldOptions, "size"> & {
+    appearance?: "default" | "embedded"
+    hideLabel?: boolean
+    autoGrow?: boolean
+  }
 export function TextArea({
   value,
   defaultValue,
+  appearance,
+  hideLabel,
+  autoGrow,
   rows = 3,
   onChange,
   ref,
@@ -32,9 +39,15 @@ export function TextArea({
     return () => form.removeEventListener("reset", reset)
   }, [props.form, max, value])
   return (
-    <FieldFrame {...frame} counter={max == null ? null : (value?.length ?? length) + " / " + max}>
+    <FieldFrame
+      {...frame}
+      hideLabel={!!hideLabel}
+      plain={appearance === "embedded"}
+      counter={max == null ? null : (value?.length ?? length) + " / " + max}
+    >
       <textarea
         {...control}
+        data-grow={autoGrow || undefined}
         aria-describedby={
           [control["aria-describedby"], max != null && control.id + "-counter"]
             .filter(Boolean)
