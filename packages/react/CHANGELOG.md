@@ -1,5 +1,11 @@
 # @johnlocke117/compass-ui
 
+## 0.4.0
+
+### Minor Changes
+
+- 71c6afc: Add an onboarding layout to EmptyState and align centered messages, quiet Select, DropdownMenu and embedded TextArea with the Compact controls reference. Check menu dimensions and wrapping when upgrading.
+
 ## 0.3.0
 
 ### Minor Changes
