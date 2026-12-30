@@ -154,3 +154,11 @@
     overflow-y: auto;
   }
 }
+.row[data-plain] textarea::placeholder {
+  color: var(--compass-color-text-secondary);
+}
+
+.field:has([role="combobox"][data-appearance="quiet"]) {
+  width: fit-content;
+  max-width: 100%;
+}

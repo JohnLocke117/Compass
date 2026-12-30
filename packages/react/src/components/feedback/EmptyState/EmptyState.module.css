@@ -27,12 +27,19 @@
     sans-serif;
   color: var(--compass-color-text-primary);
 }
-.root[data-layout="centered"] {
+.root:is([data-layout="centered"], [data-layout="onboarding"]) {
+  padding: 0;
+  gap: var(--compass-space-24);
+  font:
+    var(--compass-type-body-default-font-weight)
+      var(--compass-type-body-default-font-size)/var(--compass-type-body-default-line-height)
+      var(--compass-type-body-default-font-family),
+    sans-serif;
   flex-direction: column;
   text-align: center;
   justify-content: center;
 }
-.root[data-layout="centered"] .copy {
+.root:is([data-layout="centered"], [data-layout="onboarding"]) .copy {
   max-width: 100%;
   justify-items: center;
 }
@@ -44,4 +51,45 @@
 .icon svg {
   width: var(--compass-size-icon-md);
   height: var(--compass-size-icon-md);
+}
+.root:is([data-layout="centered"], [data-layout="onboarding"]) .copy > strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  gap: calc(var(--compass-space-8) + var(--compass-space-2));
+  font:
+    var(--compass-type-heading-subsection-font-weight)
+      var(--compass-type-heading-subsection-font-size)/var(
+        --compass-type-heading-subsection-line-height
+      )
+      var(--compass-type-heading-subsection-font-family),
+    serif;
+  letter-spacing: var(--compass-type-heading-subsection-letter-spacing);
+}
+.root[data-layout="centered"] .icon,
+.root[data-layout="onboarding"] .icon {
+  margin: 0;
+  flex: none;
+}
+.root[data-layout="onboarding"] {
+  background: var(--compass-color-bg-canvas);
+  gap: calc(var(--compass-space-32) + var(--compass-space-2));
+}
+.root[data-layout="onboarding"] .copy {
+  gap: calc(var(--compass-space-16) + var(--compass-space-2));
+}
+.root[data-layout="onboarding"] .copy > strong {
+  flex-direction: column;
+  gap: var(--compass-space-24);
+  font:
+    var(--compass-type-heading-section-font-weight)
+      var(--compass-type-heading-section-font-size)/var(--compass-type-heading-section-line-height)
+      var(--compass-type-heading-section-font-family),
+    serif;
+  letter-spacing: var(--compass-type-heading-section-letter-spacing);
+}
+.root[data-layout="onboarding"] .icon svg {
+  width: var(--compass-size-control-md);
+  height: var(--compass-size-control-md);
 }

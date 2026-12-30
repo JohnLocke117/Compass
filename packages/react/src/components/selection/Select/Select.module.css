@@ -12,8 +12,6 @@
 .panel {
   width: var(--radix-select-trigger-width);
   max-height: min(var(--radix-select-content-available-height), calc(6 * var(--_side)));
-}
-.panel {
   max-width: var(--radix-select-content-available-width);
 }
 .icon {
@@ -23,4 +21,41 @@
 .icon svg {
   width: var(--_glyph);
   height: var(--_glyph);
+}
+.trigger[data-appearance="quiet"] {
+  padding-inline: var(--compass-space-8);
+  font:
+    var(--compass-type-label-strong-font-weight)
+      var(--compass-type-label-strong-font-size)/var(--compass-type-label-strong-line-height)
+      var(--compass-type-label-strong-font-family),
+    sans-serif;
+}
+.trigger[data-appearance="quiet"] .icon svg {
+  width: var(--compass-size-icon-sm);
+  height: var(--compass-size-icon-sm);
+}
+.panel[data-appearance="quiet"] {
+  border-radius: var(--compass-radius-md);
+  padding: calc(var(--compass-space-8) - var(--compass-border-width-default));
+  box-shadow: none;
+  font:
+    var(--compass-type-label-default-font-weight)
+      var(--compass-type-label-default-font-size)/var(--compass-type-label-default-line-height)
+      var(--compass-type-label-default-font-family),
+    sans-serif;
+}
+.panel[data-appearance="quiet"] [role="option"] {
+  border-radius: var(--compass-radius-sm);
+}
+.panel[data-appearance="quiet"] [data-state="checked"]:not([data-disabled]) {
+  background: var(--compass-color-accent-surface);
+  color: var(--compass-color-accent-text-default);
+  font-weight: var(--compass-type-label-strong-font-weight);
+}
+.panel[data-appearance="quiet"] [data-state="checked"][data-highlighted]::before {
+  display: none;
+}
+.panel[data-appearance="quiet"] [data-state="checked"]:focus-visible {
+  outline: var(--compass-border-width-default) solid var(--compass-color-border-focus);
+  outline-offset: calc(-1 * var(--compass-border-width-default));
 }
