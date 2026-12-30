@@ -1,7 +1,15 @@
 "use client"
 import { useInertBackground } from "../../useInertBackground"
 
-import { useState, useRef, useImperativeHandle, useEffect, type ComponentPropsWithRef } from "react"
+import {
+  useState,
+  useRef,
+  useImperativeHandle,
+  useEffect,
+  type ReactElement,
+  type CSSProperties,
+  type ComponentPropsWithRef,
+} from "react"
 
 import * as Primitive from "@radix-ui/react-select"
 import { CompassScope } from "../../../theme/Compass"
@@ -25,6 +33,12 @@ interface SelectOptions
       | "onChange"
     >,
     FieldOptions {
+  appearance?: "default" | "quiet"
+  hideLabel?: boolean
+  leadingIcon?: ReactElement
+  side?: "top" | "bottom"
+  align?: "start" | "center" | "end"
+  panelWidth?: CSSProperties["width"]
   options: readonly SelectionOption[]
   onValueChange?: (value: string) => void
   required?: boolean
@@ -32,6 +46,12 @@ interface SelectOptions
 }
 export function Select({
   options,
+  appearance,
+  hideLabel,
+  leadingIcon,
+  side,
+  align,
+  panelWidth,
   value,
   defaultValue = "",
   onValueChange,
@@ -65,7 +85,7 @@ export function Select({
   const current = value ?? local
   const selected = options.find((option) => option.value === current)
   return (
-    <FieldFrame {...frame}>
+    <FieldFrame {...frame} hideLabel={!!hideLabel} plain={appearance === "quiet"}>
       <Primitive.Root
         {...(name ? { name } : {})}
         {...(form ? { form } : {})}
@@ -85,6 +105,11 @@ export function Select({
           form={form}
           className={[styles.trigger, className].filter(Boolean).join(" ")}
         >
+          {leadingIcon && (
+            <span aria-hidden="true" className={styles.icon}>
+              {leadingIcon}
+            </span>
+          )}
           <span className={list.label}>{selected?.label ?? placeholder}</span>
           <Chevron open={open} />
         </Primitive.Trigger>
@@ -95,6 +120,9 @@ export function Select({
             <Primitive.Content
               ref={setContent}
               position="popper"
+              side={side}
+              align={align}
+              style={{ width: panelWidth }}
               sideOffset={optionOffset}
               className={[list.list, styles.panel].join(" ")}
               data-size={frame.size}

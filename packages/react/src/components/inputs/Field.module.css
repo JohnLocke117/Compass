@@ -125,3 +125,32 @@
     outline-color: Highlight;
   }
 }
+.field .hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.row[data-plain]:not(:has([aria-invalid="true"])):not(
+    [data-feedback="warning"],
+    [data-feedback="success"]
+  ) {
+  background: transparent;
+  box-shadow: none;
+}
+.row[data-plain] textarea {
+  padding-inline: 0;
+}
+.row[data-plain]:has(button:enabled:hover) {
+  background: var(--compass-color-bg-subtle);
+}
+@supports (field-sizing: content) {
+  .row textarea[data-grow] {
+    field-sizing: content;
+    max-height: calc(6 * var(--_height));
+    resize: none;
+    overflow-y: auto;
+  }
+}

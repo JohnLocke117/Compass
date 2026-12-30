@@ -1,10 +1,13 @@
 "use client"
 import * as Menu from "@radix-ui/react-dropdown-menu"
-import { useState, type ReactElement, type Ref } from "react"
+import { Fragment, useState, type ReactElement, type Ref } from "react"
 import { CompassScope } from "../../../theme/Compass"
 import type { Ownership } from "../../ownership"
 import styles from "./DropdownMenu.module.css"
 export interface DropdownMenuCommand {
+  icon?: ReactElement
+  intent?: "default" | "destructive"
+  separatorBefore?: boolean
   id: string
   label: string
   disabled?: boolean
@@ -14,8 +17,10 @@ export interface DropdownMenuCommand {
 export type DropdownMenuProps = Ownership<"open", boolean> & {
   trigger: ReactElement
   menuLabel: string
+  heading?: string
   commands: readonly DropdownMenuCommand[]
   disabled?: boolean
+  side?: "top" | "bottom" | "left" | "right"
   align?: "start" | "center" | "end"
   onOpenChange?: (open: boolean) => void
   ref?: Ref<HTMLDivElement>
@@ -24,8 +29,10 @@ export type DropdownMenuProps = Ownership<"open", boolean> & {
 export function DropdownMenu({
   trigger,
   menuLabel,
+  heading,
   commands,
   disabled,
+  side = "bottom",
   align = "end",
   open,
   defaultOpen,
@@ -53,19 +60,37 @@ export function DropdownMenu({
           <Menu.Content
             className={[styles.menu, className].filter(Boolean).join(" ")}
             align={align}
+            side={side}
             ref={ref}
             sideOffset={4}
             aria-label={menuLabel}
           >
-            {commands.map((command) => (
-              <Menu.Item
-                className={styles.item}
-                key={command.id}
-                disabled={!!command.disabled}
-                onSelect={command.onSelect}
-              >
-                {command.label}
-              </Menu.Item>
+            {heading && (
+              <>
+                <Menu.Label className={styles.heading}>{heading}</Menu.Label>
+                <Menu.Separator className={styles.separator} />
+              </>
+            )}
+            {commands.map((command, index) => (
+              <Fragment key={command.id}>
+                {index > 0 && command.separatorBefore && (
+                  <Menu.Separator className={styles.separator} />
+                )}
+                <Menu.Item
+                  className={styles.item}
+                  data-intent={command.intent}
+                  textValue={command.label}
+                  disabled={!!command.disabled}
+                  onSelect={command.onSelect}
+                >
+                  {command.icon && (
+                    <span aria-hidden="true" className={styles.icon}>
+                      {command.icon}
+                    </span>
+                  )}
+                  {command.label}
+                </Menu.Item>
+              </Fragment>
             ))}
           </Menu.Content>
         </CompassScope>
